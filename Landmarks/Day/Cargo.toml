@@ -1,0 +1,38 @@
+[package]
+name = "landmarks-day"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["mock"]
+mock = ["day/mock"]
+material = ["day/material", "day-piece-map-google/material"]
+uikit = ["day/uikit", "dep:day-toolkit-uikit", "dep:objc2-ui-kit", "dep:objc2", "dep:objc2-foundation", "day-piece-map-apple/uikit"]
+
+[lib]
+name = "dayapp"
+
+[dependencies]
+day = { package = "day-app", version = "0.*" }
+day-piece-map = "0.*"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+day-piece-map-google = "0.*"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+day-piece-map-apple = "0.*"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+day-toolkit-uikit = { version = "0.*", optional = true }
+objc2 = { version = "0.6", optional = true }
+objc2-foundation = { version = "0.3", optional = true, default-features = false, features = ["NSString", "NSDate", "NSDateFormatter", "NSCalendar", "NSTimeZone", "NSFormatter", "NSArray"] }
+objc2-ui-kit = { version = "0.3", optional = true, default-features = false, features = [
+    "UIView", "UIColor", "UIImage", "UIImageView", "UIResponder", "UIWindow", "UIControl", "UITextField",
+    "UIDatePicker", "UITextInput", "UILabel", "UIFont", "UIInterface", "UIGeometry", "UIBezierPath", "UIImageConfiguration", "UIImageSymbolConfiguration"
+] }
+
+[build-dependencies]
+day-build = "0.*"

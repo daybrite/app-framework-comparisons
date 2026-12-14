@@ -1,0 +1,5 @@
+device,trial,app,frames,janky,jank_pct,p95_ms,downs,wheels,moves,move_gap_p50_ms,move_gap_p95_ms,flushes,rects_per_flush,tree_cpu_ms,flush_cpu_ms,swap_cpu_ms,flush_wall_p95_ms
+emulator-5580,1,day,225,39,17.33,42,4,0,125,18.69,31.94,226,29.03,0.148,0.836,2.427,2.31
+emulator-5580,2,compose,244,14,5.74,29,4,0,137,17.68,30.75,244,15.66,0.065,0.883,1.433,1.96
+emulator-5582,1,day,243,26,10.7,34,4,0,128,18.19,35.91,244,28.69,0.16,0.978,1.428,2.3
+emulator-5582,2,compose,240,14,5.83,28,4,0,134,17.2,29.82,241,15.44,0.059,0.895,1.229,2.01

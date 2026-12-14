@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Build or launch the comparison apps from any directory."""
+
+import argparse
+import fcntl
+import json
+import os
+import platform
+import plistlib
+import re
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from contextlib import ExitStack, contextmanager
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLES = json.loads((ROOT / "scripts/samples.json").read_text())
+SOURCE = Path(os.getenv("DAY_CHECKOUT", ROOT.parent / "day")).resolve()
+CLI = SOURCE / "target/debug/day"
+ABI = os.getenv("DAY_ANDROID_ABI") or (
+    "arm64-v8a" if platform.machine() in ("arm64", "aarch64") else "x86_64"
+)
+os.environ.setdefault("ANDROID_HOME", str(Path.home() / "Library/Android/sdk"))
+
+
+def run(*args, cwd=ROOT, **kwargs):
+    print("+", *args, flush=True)
+    subprocess.run(args, cwd=cwd, check=True, **kwargs)
+
+
+def build_day(folder, target):
+    android = target == "android"
+    toolkit = "android-material" if android else "ios-uikit"
+    triple = (
+        {"x86_64": "x86_64-linux-android", "arm64-v8a": "aarch64-linux-android"}[ABI]
+        if android
+        else "aarch64-apple-ios-sim"
+    )
+    lock = folder / "Cargo.lock"
+    before = lock.read_bytes()
+    run(
+        "cargo",
+        "metadata",
+        "--locked",
+        "--format-version",
+        "1",
+        "--filter-platform",
+        triple,
+        cwd=folder,
+        stdout=subprocess.DEVNULL,
+    )
+    run(
+        CLI,
+        "build",
+        "-t",
+        toolkit,
+        "--day-src",
+        SOURCE,
+        cwd=folder,
+        env=dict(os.environ, DAY_ANDROID_ABI=ABI),
+    )
+    if lock.read_bytes() != before:
+        sys.exit(f"{lock} changed during the development build")
+    if android:
+        return folder / "build/android/app/build/outputs/apk/debug/app-debug.apk"
+    # The Day CLI records the actual product under a checkout-specific path.
+    paths = (folder / "build/day/day-src").glob("*/artifacts/ios-uikit-debug.path")
+    return Path(max(paths, key=lambda p: p.stat().st_mtime_ns).read_text().strip())
+
+
+def build_swift(folder, sample):
+    project = "InterfacingWithUIKit" if sample == "Landmarks" else sample
+    derived = folder / "build/reference"
+    run(
+        "xcodebuild",
+        "-quiet",
+        "-project",
+        project + ".xcodeproj",
+        "-scheme",
+        sample,
+        "-configuration",
+        "Debug",
+        "-destination",
+        "generic/platform=iOS Simulator",
+        "-derivedDataPath",
+        derived,
+        "CODE_SIGNING_ALLOWED=NO",
+        "build",
+        cwd=folder,
+    )
+    return derived / f"Build/Products/Debug-iphonesimulator/{sample}.app"
+
+
+def build(sample, variant, target):
+    folder = ROOT / sample / variant
+    if variant == "Day":
+        # --day-src temporarily resolves local crates in this app. Serialize
+        # concurrent Android and iOS builds until the registry lock is restored.
+        (folder / "build").mkdir(exist_ok=True)
+        with (folder / "build/comparison.lock").open("a") as guard:
+            fcntl.flock(guard, fcntl.LOCK_EX)
+            product = build_day(folder, target)
+    elif variant == "SwiftUI":
+        product = build_swift(folder, sample)
+    else:
+        run("./gradlew", ":app:assembleDebug", cwd=folder)
+        product = folder / "app/build/outputs/apk/debug/app-debug.apk"
+    if not product.exists():
+        sys.exit(f"Missing build product {product}")
+    print("Built", product, flush=True)
+    return product
+
+
+def output(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+
+def one_device(target, requested):
+    if target == "ios":
+        inventory = json.loads(output("xcrun", "simctl", "list", "devices", "booted", "-j"))
+        choices = [
+            d["udid"]
+            for runtime, devices in inventory["devices"].items()
+            if ".iOS-" in runtime
+            for d in devices
+            if d["state"] == "Booted"
+        ]
+        selected = requested or os.getenv("IOS_UDID")
+    else:
+        choices = re.findall(r"^(emulator-\d+)\s+device$", output("adb", "devices"), re.MULTILINE)
+        selected = requested or os.getenv("ANDROID_SERIAL")
+    if selected in choices:
+        return selected
+    if not selected and len(choices) == 1:
+        return choices[0]
+    sys.exit(
+        f"Select one booted {target} simulator or emulator with --device from {choices}, or use --isolated."
+    )
+
+
+@contextmanager
+def simulator():
+    sim = ("xcrun", "simctl")
+    udid = output(*sim, "create", "App comparisons", "com.apple.CoreSimulator.SimDeviceType.iPhone-17")
+    try:
+        run(*sim, "bootstatus", udid, "-b")
+        yield udid
+    finally:
+        subprocess.run([*sim, "shutdown", udid], check=False)
+        run(*sim, "delete", udid)
+
+
+@contextmanager
+def emulator():
+    sdk = Path(os.environ["ANDROID_HOME"])
+    image = f"system-images;android-36;google_apis;{ABI}"
+    with tempfile.TemporaryDirectory() as home:
+        env = dict(os.environ, ANDROID_AVD_HOME=home)
+        run(
+            sdk / "cmdline-tools/latest/bin/avdmanager",
+            "create",
+            "avd",
+            "-n",
+            "comparison",
+            "-k",
+            image,
+            "-d",
+            "pixel_7",
+            env=env,
+            input=b"no\n",
+        )
+        for port in range(5554, 5682, 2):
+            with socket.socket() as console, socket.socket() as bridge:
+                try:
+                    console.bind(("127.0.0.1", port))
+                    bridge.bind(("127.0.0.1", port + 1))
+                    break
+                except OSError:
+                    continue
+        else:
+            sys.exit("No free Android emulator port")
+        serial = f"emulator-{port}"
+        run("adb", "start-server")
+        proc = subprocess.Popen(
+            [
+                sdk / "emulator/emulator",
+                "-avd",
+                "comparison",
+                "-port",
+                str(port),
+                "-no-snapshot",
+                "-no-window",
+                "-no-audio",
+                "-no-boot-anim",
+                "-gpu",
+                "swiftshader",
+                "-no-metrics",
+            ],
+            env=env,
+        )
+        try:
+            for _ in range(210):
+                if proc.poll() is not None:
+                    sys.exit("Emulator exited before boot completed")
+                ready = subprocess.run(
+                    ["adb", "-s", serial, "shell", "getprop", "sys.boot_completed"],
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                )
+                if ready.stdout.strip() == "1":
+                    shell = ("adb", "-s", serial, "shell")
+                    run(*shell, "settings", "put", "system", "screen_off_timeout", "3600000")
+                    run(*shell, "input", "keyevent", "KEYCODE_WAKEUP")
+                    run(*shell, "wm", "dismiss-keyguard")
+                    yield serial
+                    return
+                time.sleep(2)
+            sys.exit("Android emulator boot timed out")
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+
+
+def launch(product, target, serial):
+    if target == "ios":
+        bundle = plistlib.loads((product / "Info.plist").read_bytes())["CFBundleIdentifier"]
+        sim = ("xcrun", "simctl")
+        run(*sim, "install", serial, product)
+        result = output(*sim, "launch", "--terminate-running-process", serial, bundle)
+        pid = result.rsplit(": ", 1)[-1]
+        time.sleep(3)
+        processes = output(*sim, "spawn", serial, "launchctl", "list")
+        if not any(line.split()[:1] == [pid] and bundle in line for line in processes.splitlines()):
+            sys.exit(f"{bundle} did not stay running on {serial}")
+    else:
+        adb = ("adb", "-s", serial)
+        sdk = Path(os.environ["ANDROID_HOME"])
+        bundle = output(sdk / "cmdline-tools/latest/bin/apkanalyzer", "manifest", "application-id", product)
+        run(*adb, "install", "-r", product)
+        component = output(
+            *adb,
+            "shell",
+            "cmd",
+            "package",
+            "resolve-activity",
+            "--brief",
+            "-a",
+            "android.intent.action.MAIN",
+            "-c",
+            "android.intent.category.LAUNCHER",
+            bundle,
+        ).splitlines()[-1]
+        if not component.startswith(bundle + "/"):
+            sys.exit(f"No launcher for {bundle}")
+        run(*adb, "shell", "am", "start", "-W", "-S", "-n", component)
+        for attempt in range(20):
+            time.sleep(2)
+            windows = output(*adb, "shell", "dumpsys", "window")
+            focus = [
+                line for line in windows.splitlines() if "mCurrentFocus=" in line or "mFocusedApp=" in line
+            ]
+            if any(bundle + "/" in line for line in focus):
+                time.sleep(2)
+                if (
+                    subprocess.run(
+                        [*adb, "shell", "pidof", bundle], check=False, capture_output=True
+                    ).returncode
+                    == 0
+                ):
+                    break
+            if attempt == 6:
+                # The launcher can win focus on the first boot of a new AVD.
+                run(*adb, "shell", "am", "start", "-W", "-n", component)
+        else:
+            sys.exit(f"{bundle} is not in the foreground on {serial}: {focus}")
+    print("Running", bundle, "on", serial, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["build", "launch"])
+    parser.add_argument("sample", nargs="?", default="all", choices=["all", *SAMPLES])
+    parser.add_argument(
+        "variant", nargs="?", default="all", choices=["all", "Day", "SwiftUI", "JetpackCompose"]
+    )
+    parser.add_argument(
+        "--platform",
+        choices=["ios", "android", "all"],
+        help="Include Day ports of the other platform's samples",
+    )
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--device", help="Booted simulator UDID or Android emulator serial")
+    group.add_argument("--isolated", action="store_true", help="Create and remove temporary test devices")
+    args = parser.parse_args()
+    if (args.device or args.isolated) and args.action != "launch":
+        parser.error("Device selection applies only to launch")
+    jobs = []
+    for sample, info in SAMPLES.items():
+        if args.sample not in ("all", sample):
+            continue
+        targets = ["ios", "android"] if args.platform == "all" else [args.platform or info["platform"]]
+        for target in targets:
+            for variant in (info["reference"], "Day"):
+                if variant != "Day" and target != info["platform"]:
+                    continue
+                if args.variant in ("all", variant):
+                    jobs.append((sample, variant, target))
+    if not jobs:
+        parser.error("No matching apps for this platform and variant")
+    if args.device and len({job[2] for job in jobs}) > 1:
+        parser.error("Select one platform with --device")
+    if any(job[2] == "android" for job in jobs) and ABI not in ("arm64-v8a", "x86_64"):
+        parser.error("Set DAY_ANDROID_ABI to arm64-v8a or x86_64 for the emulator")
+    if any(job[1] == "Day" for job in jobs):
+        if not (SOURCE / "crates/day-cli/Cargo.toml").is_file():
+            parser.error("Set DAY_CHECKOUT to the Day checkout described in DAY-DEVELOPMENT.md")
+        run(
+            "cargo",
+            "build",
+            "--locked",
+            "-p",
+            "day-cli",
+            "--bin",
+            "day",
+            "--target-dir",
+            SOURCE / "target",
+            cwd=SOURCE,
+        )
+    with ExitStack() as stack:
+        devices = {}
+        for sample, variant, target in jobs:
+            print(f"\n{sample} / {variant} / {target}", flush=True)
+            if args.action == "launch" and target not in devices:
+                if args.isolated:
+                    devices[target] = stack.enter_context(simulator() if target == "ios" else emulator())
+                else:
+                    devices[target] = one_device(target, args.device)
+            product = build(sample, variant, target)
+            if args.action == "launch":
+                launch(product, target, devices[target])
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (FileNotFoundError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

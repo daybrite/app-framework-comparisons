@@ -1,0 +1,180 @@
+---
+import { base, pages, report, repository } from '../reports.mjs';
+import '../styles/site.css';
+import str from '../locales/en.json';
+import samples from '../../scripts/samples.json';
+const { file } = Astro.props;
+const { home, title, info, sample, lead, description, index, firstPair, html } = report(
+  file,
+  await Astro.slots.render('default'),
+);
+const isStudy = info && file === sample + '/README.md';
+const names = Object.keys(samples);
+const ref = info?.reference === 'JetpackCompose' ? 'Jetpack Compose' : 'SwiftUI';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title} · Daybrite</title>
+  </head>
+  <body class:list={[{ home, study: isStudy }]}>
+    <a href="#main" class="skip">{str.skip}</a>
+    <header>
+      <nav class="wrap" aria-label={str.mainNav}>
+        <a class="brand" href={base}
+          ><svg aria-hidden="true" viewBox="0 0 36 28" width="36" height="28"
+            ><rect width="19" height="27" rx="5" fill="#155c51"></rect><rect
+              x="16"
+              width="19"
+              height="27"
+              rx="5"
+              fill="#ed7154"></rect><path
+              d="M16 5q0-4 1.5-4Q19 1 19 5v17q0 4-1.5 4T16 22"
+              fill="#253530"></path></svg
+          >Daybrite</a
+        >
+        <div class="links">
+          {
+            names.map((name) => (
+              <a
+                href={pages[name + '/README.md'].href}
+                aria-current={sample === name ? 'page' : undefined}
+              >
+                {name}
+              </a>
+            ))
+          }
+        </div>
+        <a class="repo" href={repository}>GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="wrap" id="main">
+      <div class="intro">
+        <div class="kicker">
+          {home ? str.kicker : <a href={base}>{str.home}</a>}
+          {
+            info && (
+              <>
+                <>
+                  <span>/</span>
+                  <a href={pages[sample + '/README.md'].href}>{sample}</a>
+                </>
+              </>
+            )
+          }
+          {
+            isStudy && (
+              <>
+                <span>/</span>
+                {ref} + Day
+              </>
+            )
+          }
+        </div>
+        <h1>
+          {
+            home ? (
+              <>
+                {title.slice(0, title.lastIndexOf(' '))}{' '}
+                <em>{title.slice(title.lastIndexOf(' ') + 1)}</em>
+              </>
+            ) : (
+              title
+            )
+          }
+        </h1>
+        {lead && <p set:html={lead} />}
+        {
+          isStudy && (
+            <div class="actions">
+              <>
+                <a href={'#' + firstPair}>{str.screens} ↓</a>
+                <a href={repository + '/tree/main/' + sample}>{str.source} ↗</a>
+              </>
+            </div>
+          )
+        }
+      </div>
+      {
+        isStudy && (
+          <div class="views" data-platform={info.platform} hidden>
+            <span id="views-label">{str.screenshots}</span>
+            <div role="radiogroup" aria-labelledby="views-label">
+              {(['native', 'all', 'day'] as const).map((mode) => (
+                <label>
+                  <input type="radio" name="view" value={mode} checked={mode === 'native'} />
+                  <span>{str[mode]}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )
+      }
+      <div class:list={['body', { indexed: !home && index.length > 1 }]}>
+        {
+          !home && index.length > 1 && (
+            <aside>
+              <details open>
+                <summary>{str.onPage}</summary>
+                <nav aria-label={str.contents}>
+                  {index.map((h) => (
+                    <a href={'#' + h.id}>{h.name}</a>
+                  ))}
+                </nav>
+              </details>
+            </aside>
+          )
+        }
+        <article set:html={html} />
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href={repository + '/blob/main/' + file}>{str.markdown} ↗</a><a href="#main"
+        >{str.top} ↑</a>
+    </footer>
+    {
+      isStudy && (
+        <dialog aria-labelledby="modal-title">
+          <div class="tools">
+            <h2 id="modal-title" />
+            <button id="toggle" aria-pressed="false">
+              {str.overlay}
+            </button>
+            <button id="close" aria-label={str.close}>
+              ✕
+            </button>
+          </div>
+          <div class="photos">
+            <>
+              <img alt="" />
+              <img alt="" />
+            </>
+          </div>
+          <div class="tools">
+            <button id="prev" aria-label={str.previous}>
+              ←
+            </button>
+            <>
+              <span id="left-label" />
+              <input type="range" min="0" max="100" value="50" disabled />
+              <span id="right-label" />
+              <select aria-label={str.platform} id="platform" hidden>
+                <option value="ios">{str.ios}</option>
+                <option value="android">{str.android}</option>
+              </select>
+            </>
+            <button id="next" aria-label={str.next}>
+              →
+            </button>
+          </div>
+        </dialog>
+      )
+    }
+    <script src="../study.js"></script>
+  </body>
+</html>

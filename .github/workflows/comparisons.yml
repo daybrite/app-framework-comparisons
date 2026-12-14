@@ -1,0 +1,103 @@
+name: App framework comparisons
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile:
+    name: Build and launch / ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ios
+            runner: xcode-27
+            target: aarch64-apple-ios-sim
+          - platform: android
+            runner: ubuntu-24.04
+            target: x86_64-linux-android
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      DAY_CHECKOUT: ${{ github.workspace }}/framework
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: comparisons
+          persist-credentials: false
+      # The sample ports need APIs newer than the published locks.
+      - uses: actions/checkout@v6
+        with:
+          repository: daybrite/day
+          ref: ddf9f8ad4aa6c91490698f9d1cf058a3141a2701
+          path: framework
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - uses: actions/setup-java@v5
+        if: matrix.platform == 'android'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+        if: matrix.platform == 'android'
+        with:
+          gradle-version: '9.7.1'
+      - name: Prepare accelerated Android emulator and native toolchain
+        if: matrix.platform == 'android'
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.2' 'platforms;android-36' 'build-tools;36.0.0' 'system-images;android-36;google_apis;x86_64' 'emulator'
+          cargo install cargo-ndk --locked
+      - name: Launch both references and all four Day ports
+        working-directory: comparisons
+        run: scripts/compare launch --platform ${{ matrix.platform }} --isolated
+      - name: Check dependency locks
+        working-directory: comparisons
+        run: git diff --exit-code -- '*/Day/Cargo.lock'
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    needs: [mobile, site]
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,11 @@
+[package]
+name = "scrum-sample"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+messages = ["dep:fluent-static"]
+
+[dependencies]
+fluent-static = { version = "0.6", optional = true }

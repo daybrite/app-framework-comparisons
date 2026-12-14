@@ -1,0 +1,31 @@
+[package]
+name = "scrum-day"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["mock"]
+mock = ["day/mock"]
+material = ["day/material"]
+uikit = ["day/uikit", "dep:day-toolkit-uikit", "dep:objc2-foundation", "dep:objc2-ui-kit"]
+
+[lib]
+name = "dayapp"
+
+[dependencies]
+day = { package = "day-app", version = "0.*" }
+scrum-sample = { path = "SampleData" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+day-toolkit-uikit = { version = "0.*", optional = true }
+objc2-foundation = { version = "0.3", optional = true, default-features = false, features = ["NSString", "NSArray", "NSDate", "NSDateFormatter", "NSFormatter", "NSListFormatter"] }
+objc2-ui-kit = { version = "0.3", optional = true, default-features = false, features = [
+    "UIColor", "UIGeometry", "UIImage", "UIImageConfiguration", "UIImageSymbolConfiguration",
+    "UIImageView", "UIInterface", "UIResponder", "UIView", "UIWindow",
+] }
+
+[build-dependencies]
+day-build = "0.*"

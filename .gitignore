@@ -1,0 +1,23 @@
+# macOS and Xcode
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+.build/
+build/
+
+# Cargo and generated platform projects. Track the app lockfiles.
+target/
+DayApp.local.xcconfig
+
+# Local Maps SDK for Android key
+/Landmarks/Day/platform/android/AndroidManifest.xml
+
+# Astro and local test runs
+node_modules/
+/.astro/
+/dist/
+__pycache__/
+*.xcresult/
+**/local.properties

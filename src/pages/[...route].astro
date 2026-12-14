@@ -1,0 +1,16 @@
+---
+import Report from '../layouts/Report.astro';
+import { pages } from '../reports.mjs';
+
+export function getStaticPaths() {
+  return Object.entries(pages).map(([file, doc]) => ({
+    params: { route: doc.slug || undefined },
+    props: { file },
+  }));
+}
+
+const { file } = Astro.props;
+const { Content } = pages[file].module;
+---
+
+<Report file={file}><Content /></Report>

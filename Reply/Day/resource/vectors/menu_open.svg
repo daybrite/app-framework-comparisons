@@ -1,0 +1,5 @@
+<!-- Adapted from Reply ic_menu_open.xml. Copyright 2022 The Android Open Source Project.
+     SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 960 960">
+  <path d="M120,720L120,640L640,640L640,720L120,720ZM784,680L584,480L784,280L840,336L696,480L840,624L784,680ZM120,520L120,440L520,440L520,520L120,520ZM120,320L120,240L640,240L640,320L120,320Z"/>
+</svg>

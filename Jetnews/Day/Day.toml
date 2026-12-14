@@ -1,0 +1,7 @@
+schema = 1
+
+[app]
+id = "dev.daybrite.jetnews"
+title = "Jetnews"
+build = 1
+targets = ["android-material", "ios-uikit"]

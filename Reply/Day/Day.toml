@@ -1,0 +1,8 @@
+schema = 1
+
+[app]
+id = "dev.daybrite.reply"
+title = "Reply"
+build = 1
+targets = ["android-material", "ios-uikit"]
+tint = { light = "#805610", dark = "#F4BD6F" }

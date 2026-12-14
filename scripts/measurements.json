@@ -1,0 +1,100 @@
+{
+  "Landmarks": {
+    "SwiftUI": {
+      "lines": 891,
+      "ios": {
+        "bytes": 6148737,
+        "executable_bytes": 728688
+      }
+    },
+    "Day": {
+      "lines": 1050,
+      "android": {
+        "bytes": 15549333,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "jni_bytes": 7601208
+      },
+      "ios": {
+        "bytes": 16146935,
+        "executable_bytes": 11243704
+      }
+    }
+  },
+  "Reply": {
+    "JetpackCompose": {
+      "lines": 2535,
+      "android": {
+        "bytes": 3573943,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "jni_bytes": 9952
+      }
+    },
+    "Day": {
+      "lines": 962,
+      "android": {
+        "bytes": 9566428,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "jni_bytes": 6258720
+      },
+      "ios": {
+        "bytes": 9284823,
+        "executable_bytes": 9060808
+      }
+    }
+  },
+  "Jetnews": {
+    "JetpackCompose": {
+      "lines": 5070,
+      "android": {
+        "bytes": 4026770,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "jni_bytes": 9952
+      }
+    },
+    "Day": {
+      "lines": 1212,
+      "android": {
+        "bytes": 10338381,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "jni_bytes": 6503520
+      },
+      "ios": {
+        "bytes": 11022369,
+        "executable_bytes": 9348184
+      }
+    }
+  },
+  "Scrumdinger": {
+    "SwiftUI": {
+      "lines": 911,
+      "ios": {
+        "bytes": 1554157,
+        "executable_bytes": 798728
+      }
+    },
+    "Day": {
+      "lines": 1132,
+      "android": {
+        "bytes": 9789968,
+        "abis": [
+          "arm64-v8a"
+        ],
+        "jni_bytes": 6594904
+      },
+      "ios": {
+        "bytes": 9783540,
+        "executable_bytes": 9689160
+      }
+    }
+  }
+}

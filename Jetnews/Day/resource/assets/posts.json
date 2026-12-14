@@ -1,0 +1,1633 @@
+[
+  {
+    "id": "dc523f0ed25c",
+    "title": "A Little Thing about Android Module Paths",
+    "subtitle": "How to configure your module paths, instead of using Gradle’s default.",
+    "author": "Pietro Maggi",
+    "date": "August 02",
+    "minutes": "1",
+    "url": "https://medium.com/androiddevelopers/gradle-path-configuration-dc523f0ed25c",
+    "paragraphs": [
+      {
+        "kind": "Text",
+        "text": "Working to make our Android application more modular, I ended up with a sample that included a set of on-demand features grouped inside a folder:",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Pretty standard setup, all the on-demand modules, inside a “features” folder; clean.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "These modules are included in the settings.gradle file as:",
+        "marks": []
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "include ':app'\ninclude ':features:module1'\ninclude ':features:module2'\ninclude ':features:module3'\ninclude ':features:module4'",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "These setup works nicely with a single “minor” issue: an empty module named features in the Android view in Android Studio:",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "I can live with that, but I would much prefer to remove that empty module from my project!",
+        "marks": []
+      },
+      {
+        "kind": "Header",
+        "text": "If you cannot remove it, just rename it!",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "At I/O I was lucky enough to attend the “Android Studio: Tips and Tricks” talk where Ivan Gravilovic, from Google, shared some amazing tips. One of these was a possible solution for my problem: setting a custom path for my modules.",
+        "marks": [
+          {
+            "kind": "Italic",
+            "start": 43,
+            "end": 74,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "In this particular case our settings.gradle becomes:",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 28,
+            "end": 43,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "include ':app'\ninclude ':module1'\ninclude ':module1'\ninclude ':module1'\ninclude ':module1'",
+        "marks": []
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "// Set a custom path for the four features modules.\n// This avoid to have an empty \"features\" module in  Android Studio.\nproject(\":module1\").projectDir=new File(rootDir, \"features/module1\")\nproject(\":module2\").projectDir=new File(rootDir, \"features/module2\")\nproject(\":module3\").projectDir=new File(rootDir, \"features/module3\")\nproject(\":module4\").projectDir=new File(rootDir, \"features/module4\")",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "And the layout in Android Studio is now:",
+        "marks": []
+      },
+      {
+        "kind": "Header",
+        "text": "Conclusion",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "As the title says, this is really a small thing, but it helps keep my project in order and it shows how a small Gradle configuration can help keep your project tidy.",
+        "marks": []
+      },
+      {
+        "kind": "Quote",
+        "text": "You can find this update in the latest version of the on-demand modules codelab.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 54,
+            "end": 79,
+            "url": "https://codelabs.developers.google.com/codelabs/on-demand-dynamic-delivery/index.html"
+          }
+        ]
+      },
+      {
+        "kind": "Header",
+        "text": "Resources",
+        "marks": []
+      },
+      {
+        "kind": "Bullet",
+        "text": "Android Studio: Tips and Tricks (Google I/O’19)",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 0,
+            "end": 49,
+            "url": "https://www.youtube.com/watch?v=ihF-PwDfRZ4&list=PLWz5rJ2EKKc9FfSQIRXEWyWpHD6TtwxMM&index=32&t=0s"
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "On Demand module codelab",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 0,
+            "end": 24,
+            "url": "https://codelabs.developers.google.com/codelabs/on-demand-dynamic-delivery/index.html"
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "Patchwork Plaid — A modularization story",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 0,
+            "end": 42,
+            "url": "https://medium.com/androiddevelopers/a-patchwork-plaid-monolith-to-modularized-app-60235d9f212e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7446d8dfd7dc",
+    "title": "Dagger in Kotlin: Gotchas and Optimizations",
+    "subtitle": "Use Dagger in Kotlin! This article includes best practices to optimize your build time and gotchas you might encounter.",
+    "author": "Manuel Vivo",
+    "date": "July 30",
+    "minutes": "3",
+    "url": "https://medium.com/androiddevelopers/dagger-in-kotlin-gotchas-and-optimizations-7446d8dfd7dc",
+    "paragraphs": [
+      {
+        "kind": "Text",
+        "text": "Dagger is a popular Dependency Injection framework commonly used in Android. It provides fully static and compile-time dependencies addressing many of the development and performance issues that have reflection-based solutions.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 0,
+            "end": 6,
+            "url": "https://dagger.dev/"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "This month, a new tutorial was released to help you better understand how it works. This article focuses on using Dagger with Kotlin, including best practices to optimize your build time and gotchas you might encounter.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 14,
+            "end": 26,
+            "url": "https://dagger.dev/tutorial/"
+          },
+          {
+            "kind": "Bold",
+            "start": 114,
+            "end": 132,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 144,
+            "end": 159,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 191,
+            "end": 198,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Dagger is implemented using Java’s annotations model and annotations in Kotlin are not always directly parallel with how equivalent Java code would be written. This post will highlight areas where they differ and how you can use Dagger with Kotlin without having a headache.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "This post was inspired by some of the suggestions in this Dagger issue that goes through best practices and pain points of Dagger in Kotlin. Thanks to all of the contributors that commented there!",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 58,
+            "end": 70,
+            "url": "https://github.com/google/dagger/issues/900"
+          }
+        ]
+      },
+      {
+        "kind": "Header",
+        "text": "kapt build improvements",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "To improve your build time, Dagger added support for gradle’s incremental annotation processing in v2.18! This is enabled by default in Dagger v2.24. In case you’re using a lower version, you need to add a few lines of code (as shown below) if you want to benefit from it.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 101,
+            "end": 106,
+            "url": "https://github.com/google/dagger/releases/tag/dagger-2.18"
+          },
+          {
+            "kind": "Link",
+            "start": 145,
+            "end": 150,
+            "url": "https://github.com/google/dagger/releases/tag/dagger-2.24"
+          },
+          {
+            "kind": "Bold",
+            "start": 53,
+            "end": 97,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Also, you can tell Dagger not to format the generated code. This option was added in Dagger v2.18 and it’s the default behavior (doesn’t generate formatted code) in v2.23. If you’re using a lower version, disable code formatting to improve your build time (see code below).",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 92,
+            "end": 97,
+            "url": "https://github.com/google/dagger/releases/tag/dagger-2.18"
+          },
+          {
+            "kind": "Link",
+            "start": 169,
+            "end": 174,
+            "url": "https://github.com/google/dagger/releases/tag/dagger-2.23"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Include these compiler arguments in your build.gradle file to make Dagger more performant at build time:",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 41,
+            "end": 53,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Alternatively, if you use Kotlin DSL script files, include them like this in the build.gradle.kts file of the modules that use Dagger:",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 81,
+            "end": 97,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Qualifiers for field attributes",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 0,
+            "end": 0,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "When an annotation is placed on a property in Kotlin, it’s not clear whether Java will see that annotation on the field of the property or the method for that property. Setting the field: prefix on the annotation ensures that the qualifier ends up in the right place (See documentation for more details).",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 183,
+            "end": 189,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 270,
+            "end": 287,
+            "url": "http://frogermcs.github.io/dependency-injection-with-dagger-2-custom-scopes/"
+          },
+          {
+            "kind": "Italic",
+            "start": 116,
+            "end": 121,
+            "url": ""
+          },
+          {
+            "kind": "Italic",
+            "start": 145,
+            "end": 151,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "✅ The way to apply qualifiers on an injected field is:",
+        "marks": []
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "@Inject @field:MinimumBalance lateinit var minimumBalance: BigDecimal",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 8,
+            "end": 29,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "❌ As opposed to:",
+        "marks": []
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "@Inject @MinimumBalance lateinit var minimumBalance: BigDecimal \n// @MinimumBalance is ignored!",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 65,
+            "end": 95,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Forgetting to add field: could lead to injecting the wrong object if there’s an unqualified instance of that type available in the Dagger graph.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 18,
+            "end": 24,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Header",
+        "text": "Static @Provides functions optimization",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Dagger’s generated code will be more performant if @Provides methods are static. To achieve this in Kotlin, use a Kotlin object instead of a class and annotate your methods with @JvmStatic. This is a best practice that you should follow as much as possible.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 53,
+            "end": 62,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 75,
+            "end": 81,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 123,
+            "end": 129,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 143,
+            "end": 148,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 180,
+            "end": 190,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 202,
+            "end": 215,
+            "url": ""
+          },
+          {
+            "kind": "Italic",
+            "start": 202,
+            "end": 215,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "In case you need an abstract method, you’ll need to add the @JvmStatic method to a companion object and annotate it with @Module too.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 62,
+            "end": 72,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 123,
+            "end": 130,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Alternatively, you can extract the object module out and include it in the abstract one:",
+        "marks": []
+      },
+      {
+        "kind": "Header",
+        "text": "Injecting Generics",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Kotlin compiles generics with wildcards to make Kotlin APIs work with Java. These are generated when a type appears as a parameter (more info here) or as fields. For example, a Kotlin List<Foo> parameter shows up as List<? super Foo> in Java.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 184,
+            "end": 193,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 216,
+            "end": 233,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 132,
+            "end": 146,
+            "url": "https://kotlinlang.org/docs/reference/java-to-kotlin-interop.html#variant-generics"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "This causes problems with Dagger because it expects an exact (aka invariant) type match. Using @JvmSuppressWildcards will ensure that Dagger sees the type without wildcards.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 95,
+            "end": 116,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 66,
+            "end": 75,
+            "url": "https://en.wikipedia.org/wiki/Class_invariant"
+          },
+          {
+            "kind": "Link",
+            "start": 96,
+            "end": 116,
+            "url": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.jvm/-jvm-suppress-wildcards/index.html"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "This is a common issue when you inject collections using Dagger’s multibinding feature, for example:",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 57,
+            "end": 88,
+            "url": "https://dagger.dev/multibindings.html"
+          }
+        ]
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "class MyVMFactory @Inject constructor(\n  private val vmMap: Map<String, @JvmSuppressWildcards Provider<ViewModel>>\n) { \n    ... \n}",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 72,
+            "end": 93,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Header",
+        "text": "Inline method bodies",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Dagger determines the types that are configured by @Provides methods by inspecting the return type. Specifying the return type in Kotlin functions is optional and even the IDE sometimes encourages you to refactor your code to have inline method bodies that hide the return type declaration.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 51,
+            "end": 60,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "This can lead to bugs if the inferred type is different from the one you meant. Let’s see some examples:",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "If you want to add a specific type to the graph, inlining works as expected. See the different ways to do the same in Kotlin:",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "If you want to provide an implementation of an interface, then you must explicitly specify the return type. Not doing it can lead to problems and bugs:",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Dagger mostly works with Kotlin out of the box. However, you have to watch out for a few things just to make sure you’re doing what you really mean to do: @field: for qualifiers on field attributes, inline method bodies, and @JvmSuppressWildcards when injecting collections.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 157,
+            "end": 164,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 227,
+            "end": 248,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Dagger optimizations come with no cost, add them and follow best practices to improve your build time: enabling incremental annotation processing, disabling formatting and using static @Provides methods in your Dagger modules.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 185,
+            "end": 194,
+            "url": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ac552dcc1741",
+    "title": "From Java Programming Language to Kotlin — the idiomatic way",
+    "subtitle": "Learn how to get started converting Java Programming Language code to Kotlin, making it more idiomatic and avoid common pitfalls, by…",
+    "author": "Florina Muntenescu",
+    "date": "July 09",
+    "minutes": "1",
+    "url": "https://medium.com/androiddevelopers/from-java-programming-language-to-kotlin-the-idiomatic-way-ac552dcc1741",
+    "paragraphs": [
+      {
+        "kind": "Text",
+        "text": "Learn how to get started converting Java Programming Language code to Kotlin, making it more idiomatic and avoid common pitfalls, by following our new Refactoring to Kotlin codelab, available in English 🇬🇧, Chinese 🇨🇳 and Brazilian Portuguese 🇧🇷.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 151,
+            "end": 172,
+            "url": "https://codelabs.developers.google.com/codelabs/java-to-kotlin/#0"
+          },
+          {
+            "kind": "Link",
+            "start": 213,
+            "end": 220,
+            "url": "https://clmirror.storage.googleapis.com/codelabs/java-to-kotlin-zh/index.html#0"
+          },
+          {
+            "kind": "Link",
+            "start": 234,
+            "end": 254,
+            "url": "https://codelabs.developers.google.com/codelabs/java-to-kotlin-pt-br/#0"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "When you first get started writing Kotlin code, you tend to follow Java Programming Language idioms. The automatic converter, part of both Android Studio and Intellij IDEA, can do a pretty good job of automatically refactoring your code, but sometimes, it needs a little help. This is where our new Refactoring to Kotlin codelab comes in.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 105,
+            "end": 124,
+            "url": "https://www.jetbrains.com/help/idea/converting-a-java-file-to-kotlin-file.html"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "We’ll take two classes (a User and a Repository) in Java Programming Language and convert them to Kotlin, check out what the automatic converter did and why. Then we go to the next level — make it idiomatic, teaching best practices and useful tips along the way.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 28,
+            "end": 32,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 39,
+            "end": 49,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "The Refactoring to Kotlin codelab starts with basic topics — understand how nullability is declared in Kotlin, what types of equality are defined or how to best handle classes whose role is just to hold data. We then continue with how to handle static fields and functions in Kotlin and how to apply the Singleton pattern, with the help of one handy keyword: object. We’ll see how Kotlin helps us model our classes better, how it differentiates between a property of a class and an action the class can do. Finally, we’ll learn how to execute code only in the context of a specific object with the scope functions.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 247,
+            "end": 253,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 361,
+            "end": 367,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 4,
+            "end": 25,
+            "url": "https://codelabs.developers.google.com/codelabs/java-to-kotlin/#0"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Thanks to Walmyr Carvalho and Nelson Glauber for translating the codelab in Brazilian Portuguese!",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 21,
+            "end": 42,
+            "url": "https://codelabs.developers.google.com/codelabs/java-to-kotlin/#0"
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 0,
+            "end": 0,
+            "url": "https://codelabs.developers.google.com/codelabs/java-to-kotlin-pt-br/#0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "84eb677660d9",
+    "title": "Locale changes and the AndroidViewModel antipattern",
+    "subtitle": "TL;DR: Expose resource IDs from ViewModels to avoid showing obsolete data.",
+    "author": "Jose Alcérreca",
+    "date": "April 02",
+    "minutes": "1",
+    "url": "https://medium.com/androiddevelopers/locale-changes-and-the-androidviewmodel-antipattern-84eb677660d9",
+    "paragraphs": [
+      {
+        "kind": "Text",
+        "text": "TL;DR: Expose resource IDs from ViewModels to avoid showing obsolete data.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "In a ViewModel, if you’re exposing data coming from resources (strings, drawables, colors…), you have to take into account that ViewModel objects ignore configuration changes such as locale changes. When the user changes their locale, activities are recreated but the ViewModel objects are not.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 187,
+            "end": 201,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "AndroidViewModel is a subclass of ViewModel that is aware of the Application context. However, having access to a context can be dangerous if you’re not observing or reacting to the lifecycle of that context. The recommended practice is to avoid dealing with objects that have a lifecycle in ViewModels.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 0,
+            "end": 16,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 34,
+            "end": 43,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 211,
+            "end": 305,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Let’s look at an example based on this issue in the tracker: Updating ViewModel on system locale change.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 63,
+            "end": 105,
+            "url": "https://issuetracker.google.com/issues/111961971"
+          },
+          {
+            "kind": "Italic",
+            "start": 63,
+            "end": 106,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "The problem is that the string is resolved in the constructor only once. If there’s a locale change, the ViewModel won’t be recreated. This will result in our app showing obsolete data and therefore being only partially localized.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 73,
+            "end": 137,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "As Sergey points out in the comments to the issue, the recommended approach is to expose the ID of the resource you want to load and do so in the view. As the view (activity, fragment, etc.) is lifecycle-aware it will be recreated after a configuration change so the resource will be reloaded correctly.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 3,
+            "end": 9,
+            "url": "https://twitter.com/ZelenetS"
+          },
+          {
+            "kind": "Link",
+            "start": 28,
+            "end": 36,
+            "url": "https://issuetracker.google.com/issues/111961971#comment2"
+          },
+          {
+            "kind": "Bold",
+            "start": 82,
+            "end": 150,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Even if you don’t plan to localize your app, it makes testing much easier and cleans up your ViewModel objects so there’s no reason not to future-proof.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "We fixed this issue in the android-architecture repository in the Java and Kotlin branches and we offloaded resource loading to the Data Binding layout.",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 66,
+            "end": 70,
+            "url": "https://github.com/googlesamples/android-architecture/pull/631"
+          },
+          {
+            "kind": "Link",
+            "start": 75,
+            "end": 81,
+            "url": "https://github.com/googlesamples/android-architecture/pull/635"
+          },
+          {
+            "kind": "Link",
+            "start": 128,
+            "end": 151,
+            "url": "https://github.com/googlesamples/android-architecture/pull/635/files#diff-7eb5d85ec3ea4e05ecddb7dc8ae20aa1R62"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "55db18283aca",
+    "title": "Collections and sequences in Kotlin",
+    "subtitle": "Working with collections is a common task and the Kotlin Standard Library offers many great utility functions. It also offers two ways of…",
+    "author": "Florina Muntenescu",
+    "date": "July 24",
+    "minutes": "4",
+    "url": "https://medium.com/androiddevelopers/collections-and-sequences-in-kotlin-55db18283aca",
+    "paragraphs": [
+      {
+        "kind": "Text",
+        "text": "Working with collections is a common task and the Kotlin Standard Library offers many great utility functions. It also offers two ways of working with collections based on how they’re evaluated: eagerly — with Collections, and lazily — with Sequences. Continue reading to find out what’s the difference between the two, which one you should use and when, and what the performance implications of each are.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 214,
+            "end": 224,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 247,
+            "end": 255,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 214,
+            "end": 225,
+            "url": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/index.html"
+          },
+          {
+            "kind": "Link",
+            "start": 247,
+            "end": 256,
+            "url": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.sequences/index.html"
+          },
+          {
+            "kind": "Bold",
+            "start": 130,
+            "end": 134,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 197,
+            "end": 204,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 231,
+            "end": 237,
+            "url": ""
+          },
+          {
+            "kind": "Italic",
+            "start": 130,
+            "end": 134,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Header",
+        "text": "Collections vs sequences",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "The difference between eager and lazy evaluation lies in when each transformation on the collection is performed.",
+        "marks": [
+          {
+            "kind": "Italic",
+            "start": 57,
+            "end": 61,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Collections are eagerly evaluated — each operation is performed when it’s called and the result of the operation is stored in a new collection. The transformations on collections are inline functions. For example, looking at how map is implemented, we can see that it’s an inline function, that creates a new ArrayList:",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 233,
+            "end": 236,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 279,
+            "end": 285,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 315,
+            "end": 324,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 187,
+            "end": 203,
+            "url": "https://kotlinlang.org/docs/reference/inline-functions.html"
+          },
+          {
+            "kind": "Link",
+            "start": 233,
+            "end": 236,
+            "url": "https://github.com/JetBrains/kotlin/blob/master/libraries/stdlib/common/src/generated/_Collections.kt#L1312"
+          },
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 12,
+            "url": ""
+          },
+          {
+            "kind": "Italic",
+            "start": 16,
+            "end": 23,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "public inline fun <T, R> Iterable<T>.map(transform: (T) -> R): List<R> {\n  return mapTo(ArrayList<R>(collectionSizeOrDefault(10)), transform)\n}",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 7,
+            "end": 13,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 88,
+            "end": 97,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Sequences are lazily evaluated. They have two types of operations: intermediate and terminal. Intermediate operations are not performed on the spot; they’re just stored. Only when a terminal operation is called, the intermediate operations are triggered on each element in a row and finally, the terminal operation is applied. Intermediate operations (like map, distinct, groupBy etc) return another sequence whereas terminal operations (like first, toList, count etc) don’t.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 359,
+            "end": 362,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 364,
+            "end": 372,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 374,
+            "end": 381,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 445,
+            "end": 450,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 452,
+            "end": 458,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 460,
+            "end": 465,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 9,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 67,
+            "end": 79,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 84,
+            "end": 92,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 256,
+            "end": 271,
+            "url": ""
+          },
+          {
+            "kind": "Italic",
+            "start": 14,
+            "end": 20,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Sequences don’t hold a reference to the items of the collection. They’re created based on the iterator of the original collection and keep a reference to all the intermediate operations that need to be performed.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Unlike transformations on collections, intermediate transformations on sequences are not inline functions — inline functions cannot be stored and sequences need to store them. Looking at how an intermediate operation like map is implemented, we can see that the transform function is kept in a new instance of a Sequence:",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 224,
+            "end": 227,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 314,
+            "end": 322,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 224,
+            "end": 227,
+            "url": "https://github.com/JetBrains/kotlin/blob/master/libraries/stdlib/common/src/generated/_Sequences.kt#L860"
+          }
+        ]
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "public fun <T, R> Sequence<T>.map(transform: (T) -> R): Sequence<R>{      \n   return TransformingSequence(this, transform)\n}",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 85,
+            "end": 105,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "A terminal operation, like first, iterates through the elements of the sequence until the predicate condition is matched.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 27,
+            "end": 32,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 27,
+            "end": 32,
+            "url": "https://github.com/JetBrains/kotlin/blob/master/libraries/stdlib/common/src/generated/_Sequences.kt#L117"
+          }
+        ]
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "public inline fun <T> Sequence<T>.first(predicate: (T) -> Boolean): T {\n   for (element in this) if (predicate(element)) return element\n   throw NoSuchElementException(“Sequence contains no element matching the predicate.”)\n}",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "If we look at how a sequence like TransformingSequence (used in the map above) is implemented, we’ll see that when next is called on the sequence iterator, the transformation stored is also applied.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 34,
+            "end": 54,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 68,
+            "end": 71,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "internal class TransformingIndexedSequence<T, R> \nconstructor(private val sequence: Sequence<T>, private val transformer: (Int, T) -> R) : Sequence<R> {",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 109,
+            "end": 120,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "CodeBlock",
+        "text": "override fun iterator(): Iterator<R> = object : Iterator<R> {\n   …\n   override fun next(): R {\n     return transformer(checkIndexOverflow(index++), iterator.next())\n   }\n   …\n}",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 85,
+            "end": 91,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 109,
+            "end": 120,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Independent on whether you’re using collections or sequences, the Kotlin Standard Library offers quite a wide range of operations for both, like find, filter, groupBy and others. Make sure you check them out, before implementing your own version of these.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 147,
+            "end": 151,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 153,
+            "end": 159,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 161,
+            "end": 168,
+            "url": ""
+          },
+          {
+            "kind": "Link",
+            "start": 195,
+            "end": 209,
+            "url": "https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/#functions"
+          }
+        ]
+      },
+      {
+        "kind": "Header",
+        "text": "Collections and sequences",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Let’s say that we have a list of objects of different shapes. We want to make the shapes yellow and then take the first square shape.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Let’s see how and when each operation is applied for collections and when for sequences",
+        "marks": []
+      },
+      {
+        "kind": "Subhead",
+        "text": "Collections",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "map is called — a new ArrayList is created. We iterate through all items of the initial collection, transform it by copying the original object and changing the color, then add it to the new list.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 0,
+            "end": 3,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "first is called — we iterate through each item until the first square is found",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 0,
+            "end": 5,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Subhead",
+        "text": "Sequences",
+        "marks": []
+      },
+      {
+        "kind": "Bullet",
+        "text": "asSequence — a sequence is created based on the Iterator of the original collection",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 0,
+            "end": 10,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "map is called — the transformation is added to the list of operations needed to be performed by the sequence but the operation is NOT performed",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 0,
+            "end": 3,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 132,
+            "end": 135,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "first is called — this is a terminal operation, so, all the intermediate operations are triggered, on each element of the collection. We iterate through the initial collection applying map and then first on each of them. Since the condition from first is satisfied by the 2nd element, then we no longer apply the map on the rest of the collection.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 0,
+            "end": 5,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "When working with sequences no intermediate collection is created and since items are evaluated one by one, map is only performed on some of the inputs.",
+        "marks": []
+      },
+      {
+        "kind": "Header",
+        "text": "Performance",
+        "marks": []
+      },
+      {
+        "kind": "Subhead",
+        "text": "Order of transformations",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Independent of whether you’re using collections or sequences, the order of transformations matters. In the example above, first doesn’t need to happen after map since it’s not a consequence of the map transformation. If we reverse the order of our business logic and call first on the collection and then transform the result, then we only create one new object — the yellow square. When using sequences — we avoid creating 2 new objects, when using collections, we avoid creating an entire new list.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 124,
+            "end": 129,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 161,
+            "end": 164,
+            "url": ""
+          },
+          {
+            "kind": "Code",
+            "start": 203,
+            "end": 206,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Because terminal operations can finish processing early, and intermediate operations are evaluated lazily, sequences can, in some cases, help you avoid doing unnecessary work compared to collections. Make sure you always check the order of the transformations and the dependencies between them!",
+        "marks": []
+      },
+      {
+        "kind": "Subhead",
+        "text": "Inlining and large data sets consequences",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Collection operations use inline functions, so the bytecode of the operation, together with the bytecode of the lambda passed to it will be inlined. Sequences don’t use inline functions, therefore, new Function objects are created for each operation.",
+        "marks": [
+          {
+            "kind": "Code",
+            "start": 204,
+            "end": 212,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "On the other hand, collections create a new list for every transformation while sequences just keep a reference to the transformation function.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "When working with small collections, with 1–2 operators, these differences don’t have big implications so working with collections should be ok. But, when working with large lists the intermediate collection creation can become expensive; in such cases, use sequences.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 18,
+            "end": 35,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 123,
+            "end": 134,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 172,
+            "end": 183,
+            "url": ""
+          },
+          {
+            "kind": "Bold",
+            "start": 262,
+            "end": 271,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Unfortunately, I’m not aware of any benchmarking study done that would help us get a better understanding on how the performance of collections vs sequences is affected with different sizes of collections or operation chains.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Collections eagerly evaluate your data while sequences do so lazily. Depending on the size of your data, pick the one that fits best: collections — for small lists or sequences — for larger ones, and pay attention to the order of the transformations.",
+        "marks": []
+      }
+    ]
+  },
+  {
+    "id": "55db18283ac0",
+    "title": "Redesigning the Android Studio Logo",
+    "subtitle": "A case study offering a comprehensive overview of the design journey of the Android Studio product logo.",
+    "author": "Android Studio Team",
+    "date": "May 10",
+    "minutes": "5",
+    "url": "https://android-developers.googleblog.com/2023/05/redesigning-android-studio-logo.html",
+    "paragraphs": [
+      {
+        "kind": "Text",
+        "text": "The Android Studio logo redesign caught the attention of the developer community since its sneak peek at the Android Developer Summit. We are thrilled to release the new Android Studio logo with the stable release of Flamingo. Now that the new logo is available to most Android Studio users, we can examine the design changes in greater detail and decode their meaning.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "This case study offers a comprehensive overview of the design journey, from identifying the initial problem to the final outcome. It explores the critical brand elements that the team needed to consider and the tools used throughout the redesign process. This case study also delves into the various stages of design exploration, highlighting the efforts to create a modern logo while honoring the Android Studio brand's legacy.",
+        "marks": []
+      },
+      {
+        "kind": "Header",
+        "text": "Identifying the problem",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "You told us the Android Studio logo looked a little weird and complicated. It doesn't shrink down well and it's way too similar to the emulator. We heard you!",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "The Android Studio logo used between 2020 and 2022 was well-suited for print, but it posed challenges when used as an application icon. Its readability suffered when reduced to smaller sizes, and its similarity to the emulator caused confusion.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "Additionally, the use of color alone to differentiate between Canary and Stable versions made it difficult for users with color vision deficiencies.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "The redesign aimed to resolve these concerns by creating a logo that was easy to read, visually distinctive, and followed the OS guidelines when necessary, ensuring accessibility. The new design also maintained a connection with the Android logo family while honoring its legacy.",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "In this case study, we will delve into the version history and evolution of the Android Studio logo and how it has changed over the years.",
+        "marks": []
+      },
+      {
+        "kind": "Header",
+        "text": "A brief history of the Android Studio logo",
+        "marks": []
+      },
+      {
+        "kind": "Bullet",
+        "text": "2013: The original Android Studio logo was a 3D robot that highlighted the gears and interworking of the bugdroid. At this time, the Android Emulator was the bugdroid.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 5,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "2014: The Android Emulator merged to a flat mark but remained otherwise unchanged.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 5,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "2014-2019: An updated Android Studio logo was introduced featuring an \"A\" compass in front of a green circle.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 10,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "2019: In Canary 3.6, the color palette was updated to match Android 10.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 5,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "2020-2022: With the release of Android Studio 4.1 Canary, the \"A\" compass was reduced to an abstract form placed in front of a blueprint. The Android head was also added, peeking over the top.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 10,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Header",
+        "text": "Understanding the Android brand elements",
+        "marks": []
+      },
+      {
+        "kind": "Text",
+        "text": "When redesigning a logo, it's important to consider brand elements that unify products within an ecosystem. For the Android Developer ecosystem, the \"robot head\" is a key brand element, alongside the primaryAndroid green color. The secondary colors blue and navy, and tertiary colors like orange, can also be utilized for support.",
+        "marks": []
+      },
+      {
+        "kind": "Header",
+        "text": "Key objectives",
+        "marks": []
+      },
+      {
+        "kind": "Bullet",
+        "text": "Iconography: use recognizable and appropriate symbols, such as compass \"A\" for Android Studio or a device for Android Emulator, to convey the purpose and functionality clearly and quickly.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 12,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "Enhance recognition and scalability: the Android Studio and Android Emulator should prioritize legibility and scalability, ensuring that they can be easily recognized and understood even at smaller sizes.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 36,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "Establish distinction: the Android Studio and Android Emulator need to be easily distinguishable, to avoid confusion.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 22,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "Maintain brand consistency: the Android Studio and Android Emulator designs should be consistent with the overall branding and visual identity of the Android family, while still being distinctive.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 27,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "Ensure accessibility: the logo should be accessible to all users, including those with visual impairments. This means using clear shapes, colors, and contrast.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 21,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "Follow OS guidelines: the updated application icon must align with the Android visual language and conform to the guidelines of macOS, Windows, and Linux operating systems, ensuring consistency and coherence across all platforms.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 21,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Bullet",
+        "text": "Ensure versatility: the Android Studio logo should be versatile enough to work in a variety of sizes and contexts, such as on different devices and platforms.",
+        "marks": [
+          {
+            "kind": "Bold",
+            "start": 0,
+            "end": 20,
+            "url": ""
+          }
+        ]
+      },
+      {
+        "kind": "Text",
+        "text": "Read More",
+        "marks": [
+          {
+            "kind": "Link",
+            "start": 0,
+            "end": 9,
+            "url": "https://android-developers.googleblog.com/2023/05/redesigning-android-studio-logo.html"
+          }
+        ]
+      }
+    ]
+  }
+]

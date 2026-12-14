@@ -1,0 +1,62 @@
+{
+  "Landmarks": {
+    "reference": "SwiftUI",
+    "platform": "ios",
+    "screens": [
+      "home",
+      "page",
+      "scroll",
+      "list",
+      "filter",
+      "detail",
+      "profile",
+      "chart",
+      "edit",
+      "before",
+      "reopened",
+      "wide",
+      "lake"
+    ]
+  },
+  "Reply": {
+    "reference": "JetpackCompose",
+    "platform": "android",
+    "screens": [
+      "inbox",
+      "selection",
+      "search",
+      "scrolled",
+      "thread",
+      "tab",
+      "wide",
+      "drawer"
+    ]
+  },
+  "Jetnews": {
+    "reference": "JetpackCompose",
+    "platform": "android",
+    "screens": [
+      "home",
+      "saved",
+      "popular",
+      "article",
+      "retry",
+      "drawer",
+      "followed",
+      "wide",
+      "reading",
+      "grid"
+    ]
+  },
+  "Scrumdinger": {
+    "reference": "SwiftUI",
+    "platform": "ios",
+    "screens": [
+      "home",
+      "design",
+      "edit",
+      "new",
+      "theme"
+    ]
+  }
+}

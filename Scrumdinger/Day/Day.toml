@@ -1,0 +1,7 @@
+schema = 1
+
+[app]
+id = "dev.daybrite.scrumdinger.day"
+title = "Scrumdinger"
+build = 1
+targets = ["ios-uikit", "android-material"]
