@@ -1,4 +1,4 @@
-use super::{Icon, Scrum, Scrums, icon, res, rows};
+use super::{Icon, Scrum, Scrums, icon, res};
 use day::prelude::*;
 
 // ThemeKit's sRGB colors and accent choices from the Apple sample.
@@ -66,20 +66,17 @@ impl Route for Themes {
 fn palette(theme: Signal<u32>, path: Signal<Vec<Themes>>) -> impl Piece {
     let colors = themes()
         .into_iter()
-        .enumerate()
-        .map(|(i, (rgb, name))| {
+        .map(|(rgb, name)| {
             button(name)
-                .content(rows::item(
+                .content(
                     row((
                         swatch(rgb, true).grow(Dimension::Width),
                         icon(Icon::Check, false)
                             .opacity(move || if theme.get() == rgb { 1. } else { 0. }),
                     ))
-                    .spacing(21.)
+                    .spacing(Space::M)
                     .grow(Dimension::Width),
-                    58.333,
-                    (i > 0).then_some(20.),
-                ))
+                )
                 .selected(move || theme.get() == rgb)
                 .action(move || {
                     theme.set(rgb);
@@ -88,12 +85,7 @@ fn palette(theme: Signal<u32>, path: Signal<Vec<Themes>>) -> impl Piece {
                 .grow(Dimension::Width)
         })
         .collect::<Vec<_>>();
-    scroll(
-        rows::block(colors)
-            .padding(Insets::new(35., 16., 24., 16.))
-            .grow(Dimension::Width),
-    )
-    .always_bounce()
+    scroll(section(colors).padding(Space::M)).always_bounce()
 }
 
 pub(super) fn sheet(scrums: Scrums, id: Option<usize>, open: Signal<bool>) -> impl Piece {
@@ -128,31 +120,15 @@ fn field(value: Signal<String>, placeholder: LocalizedText) -> impl Piece {
 }
 
 fn length_slider(minutes: Signal<f64>) -> impl Piece {
-    // UISlider snaps to steps but doesn't paint the SwiftUI tick marks.
-    let ticks = canvas(|draw, size| {
-        for i in 0..=25 {
-            let x = 12. + (size.width - 24.).max(0.) * f64::from(i) / 25.;
-            draw.fill(
-                Shape::Ellipse(Rect::new(x - 1.75, 21., 3.5, 3.5)),
-                SystemColor::Separator,
-            );
-        }
-    })
-    .height(26.)
-    .grow(Dimension::Width);
     row((
-        zstack((
-            ticks,
-            slider(minutes)
-                .range(5.0..=30.0)
-                .step(1.0)
-                .a11y(move |a| {
-                    a.label(res::str::length())
-                        .value(res::str::minutes(minutes))
-                })
-                .grow(Dimension::Width),
-        ))
-        .grow(Dimension::Width),
+        slider(minutes)
+            .range(5.0..=30.0)
+            .step(1.0)
+            .a11y(move |a| {
+                a.label(res::str::length())
+                    .value(res::str::minutes(minutes))
+            })
+            .grow(Dimension::Width),
         label(res::str::minutes(minutes)),
     ))
     .spacing(8.)
@@ -186,19 +162,15 @@ fn editor(
                     names.remove(index);
                 });
             };
-            rows::item(
-                row((
-                    label(move || slot.get().1),
-                    spacer(),
-                    when(
-                        move || revealed.get() == Some(index),
-                        move || button(res::str::delete()).destructive().action(delete),
-                    ),
-                ))
-                .grow(Dimension::Width),
-                52.,
-                (index > 0).then_some(20.),
-            )
+            row((
+                label(move || slot.get().1),
+                spacer(),
+                when(
+                    move || revealed.get() == Some(index),
+                    move || button(res::str::delete()).destructive().action(delete),
+                ),
+            ))
+            .grow(Dimension::Width)
             .on_drag_along(DragAxis::Horizontal, move |drag| {
                 if drag.phase == DragPhase::Ended {
                     revealed.set((drag.translation.x < -20.).then_some(index));
@@ -214,63 +186,41 @@ fn editor(
             revealed.set(None);
         }
     };
-    let control = button(res::str::add_attendee());
-    let can_add = move || !name.with(String::is_empty);
-    #[cfg(all(feature = "uikit", target_os = "ios"))]
-    let control = control.content(switch(can_add, |&enabled| {
-        icon(Icon::AddAttendee { enabled }, false).padding(Insets::new(8., 10., 8., 10.))
-    }));
-    #[cfg(not(all(feature = "uikit", target_os = "ios")))]
-    let control = control.icon(Symbol::Add).icon_only().plain();
-    let control = control.enabled(can_add).action(add);
-    // Keep this field mounted when the first attendee is appended.
-    let add_row = rows::item(
-        row((
-            field(name, res::str::new_attendee()),
-            control
-                .frame(44., 40.)
-                .padding(Insets::new(0., 0., 0., -12.)),
-        ))
+    let control = button(res::str::add_attendee())
+        .icon(Symbol::Add)
+        .icon_only()
+        .plain()
+        .enabled(move || !name.with(String::is_empty))
+        .action(add);
+    // The editor stays mounted while the keyed attendee group changes.
+    let add_row = row((field(name, res::str::new_attendee()), control))
         .align(VAlign::Center)
-        .grow(Dimension::Width),
-        52.,
-        None,
-    );
-    let above_add = when(
-        move || !attendees.with(Vec::is_empty),
-        || rows::separator(20.),
-    );
-    let fields = column((
-        rows::group(
-            res::str::meeting_info(),
-            (
-                rows::item(field(title, res::str::title()), 52., None),
-                rows::item(length_slider(minutes), 61., Some(20.)),
-                button(res::str::theme())
-                    .content(rows::item(
-                        row((
-                            label(res::str::theme()),
-                            switch(move || theme.get(), |rgb| swatch(*rgb, true))
-                                .grow(Dimension::Width),
-                            icon(Icon::Disclosure, false),
-                        ))
-                        .spacing(8.)
-                        .align(VAlign::Center)
-                        .grow(Dimension::Width),
-                        58.333,
-                        Some(20.),
-                    ))
-                    .action(move || path.set(vec![Themes]))
-                    .grow(Dimension::Width),
-            ),
-        ),
-        rows::group(res::str::attendees(), (people, above_add, add_row)),
-    ))
-    .spacing(rows::SECTION_GAP)
-    .grow(Dimension::Width);
+        .grow(Dimension::Width);
+    let theme_row = button(res::str::theme())
+        .content(
+            row((
+                label(res::str::theme()),
+                switch(move || theme.get(), |rgb| swatch(*rgb, true)).grow(Dimension::Width),
+                icon(Icon::Disclosure, false),
+            ))
+            .spacing(Space::S)
+            .align(VAlign::Center)
+            .grow(Dimension::Width),
+        )
+        .action(move || path.set(vec![Themes]))
+        .grow(Dimension::Width);
+    let fields = form((
+        section((
+            field(title, res::str::title()),
+            length_slider(minutes),
+            theme_row,
+        ))
+        .title(res::str::meeting_info()),
+        section((people, add_row)).title(res::str::attendees()),
+    ));
     nav_stack(
         path,
-        scroll(rows::inset(fields))
+        scroll(fields.padding(Space::M))
             .always_bounce()
             .native_ref(&view),
     )

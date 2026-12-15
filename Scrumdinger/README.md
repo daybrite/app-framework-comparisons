@@ -2,12 +2,14 @@
 
 [Apple’s Scrumdinger tutorial](SwiftUI/) follows a team from scheduling a daily scrum to timing each speaker. The [Day implementation](Day/) starts with Apple’s preview data. To see the same three teams in SwiftUI, [enter them once](#matching-the-screens).
 
+See [how the layout responds to larger and smaller text](../DAY-LAYOUT.md#scrumdinger).
+
 ## Release size and source code
 
 | Implementation | Language | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [SwiftUI](SwiftUI/) | Swift | 911 | 1.48 MiB | — |
-| [Day](Day/) | Rust | 1,132 | 9.33 MiB | 9.34 MiB |
+| [Day](Day/) | Rust | 951 | 9.14 MiB | 9.29 MiB |
 
 We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
 
@@ -26,7 +28,7 @@ The Swift count includes Apple’s three tutorial packages. The Day app includes
 
 </details>
 
-Each colored row shows a team, an attendee count and the meeting length. Scroll up to collapse the large title. SwiftUI uses a navigation link for the row. Day places the artwork inside a [button](https://daybrite.dev/docs/reference/buttons) and sets the [title mode](https://daybrite.dev/docs/reference/navigation) on the navigation stack.
+Each team has a color, an attendee count and a meeting length. The SwiftUI list puts a navigation link inside each row. The Day [list](https://daybrite.dev/docs/reference/list) gives every row the same navigation action and reads its color from the scrum. Scroll up to collapse the [large title](https://daybrite.dev/docs/reference/navigation).
 
 **SwiftUI** · [ScrumsView.swift](SwiftUI/Scrumdinger/Views/ScrumsView.swift#L14-L20)
 
@@ -40,20 +42,16 @@ List(scrums) { scrum in
 .navigationTitle("Daily Scrums")
 ```
 
-**Day** · [lib.rs](Day/src/lib.rs#L190-L200)
+**Day** · [lib.rs](Day/src/lib.rs#L190-L196)
 
 ```rust
-let order = Memo::new(move || scrums.ordered_ids());
-let cards = each(
-    items(move || order.get(), |id: &usize| *id),
-    move |slot: ItemSlot<usize, usize>| {
-        let id = slot.key();
-        switch(
-            move || scrums.read(id),
-            move |scrum| card(scrum, id, path, order),
-        )
-    },
-);
+let cards = list(
+    items(move || scrums.ordered_ids(), |id: &usize| *id),
+    move |slot: ItemSlot<usize, usize>| switch(move || scrums.read(slot.key()), card),
+)
+.inset_grouped()
+.row_background(move |slot| Color::hex(scrums.read(slot.key()).rgb))
+.on_navigate(move |id| path.set(vec![Page::Detail(id)]));
 ```
 
 ## The Design meeting
@@ -88,19 +86,19 @@ Open **Design** to find the meeting length, theme, attendees and history. **Edit
 }
 ```
 
-**Day** · [lib.rs](Day/src/lib.rs#L434-L443)
+**Day** · [lib.rs](Day/src/lib.rs#L354-L363)
 
 ```rust
-    },
-);
-let page = scroll(rows::inset(
-    column((info, editor::sheet(scrums, Some(id), editing)))
-        .spacing(0.)
-        .grow(Dimension::Width),
+form((
+    section((
+        start,
+        labeled(res::str::length(), label(res::str::minutes(scrum.minutes))),
+        labeled(res::str::theme(), editor::swatch(scrum.rgb, false)),
+    ))
+    .title(res::str::meeting_info()),
+    section(attendees).title(res::str::attendees()),
+    history_section(scrums, id, path),
 ))
-.always_bounce();
-page.toolbar(
-    toolbar_button(day::id!(edit_scrum), res::str::edit()).action(move || editing.set(true)),
 ```
 
 ## Editing a meeting
@@ -118,7 +116,9 @@ page.toolbar(
 
 Move the slider to change the meeting length in whole minutes. The label updates alongside the thumb. Enter a name in **New Attendee** to enable the add button.
 
-> **iOS symbol [tweak](https://daybrite.dev/docs/reference/tweaks).** [The symbol helper](Day/src/ios.rs#L46) sets the size and weight of SF Symbols, including the small filled plus next to **New Attendee**. The [add button](Day/src/editor.rs#L217) now uses [`Button::content`](https://daybrite.dev/docs/reference/buttons) and `.enabled()`. It no longer reconfigures a UIKit button. Day’s [navigation](https://daybrite.dev/docs/reference/navigation) and [text field](https://daybrite.dev/docs/reference/textfield) APIs control title sizes and field appearance.
+> **iOS symbol [tweak](https://daybrite.dev/docs/reference/tweaks)**
+>
+> [The symbol helper](Day/src/ios.rs) sets the size and weight of the timer, people and clock symbols. The editor uses Day’s standard Add button and a stepped [slider](https://daybrite.dev/docs/reference/slider). The button becomes available when the draft name is nonempty.
 
 **SwiftUI** · [DetailEditView.swift](SwiftUI/Scrumdinger/Views/DetailEditView.swift#L45-L48)
 
@@ -129,17 +129,25 @@ Slider(value: $lengthInMinutesAsDouble, in: 5...30, step: 1) {
 .accessibilityValue("\(String(format: "%.0f", lengthInMinutesAsDouble)) minutes")
 ```
 
-**Day** · [editor.rs](Day/src/editor.rs#L146-L153)
+**Day** · [editor.rs](Day/src/editor.rs#L122-L137)
 
 ```rust
-slider(minutes)
-    .range(5.0..=30.0)
-    .step(1.0)
-    .a11y(move |a| {
-        a.label(res::str::length())
-            .value(res::str::minutes(minutes))
-    })
-    .grow(Dimension::Width),
+fn length_slider(minutes: Signal<f64>) -> impl Piece {
+    row((
+        slider(minutes)
+            .range(5.0..=30.0)
+            .step(1.0)
+            .a11y(move |a| {
+                a.label(res::str::length())
+                    .value(res::str::minutes(minutes))
+            })
+            .grow(Dimension::Width),
+        label(res::str::minutes(minutes)),
+    ))
+    .spacing(8.)
+    .align(VAlign::Center)
+    .grow(Dimension::Width)
+}
 ```
 
 ## Adding a scrum
@@ -171,7 +179,7 @@ init(scrum: DailyScrum?) {
     }
 ```
 
-**Day** · [editor.rs](Day/src/editor.rs#L101-L107)
+**Day** · [editor.rs](Day/src/editor.rs#L93-L99)
 
 ```rust
 cover(open, move |_| {
@@ -210,21 +218,19 @@ Picker("Theme", selection: $selection) {
 .pickerStyle(.navigationLink)
 ```
 
-**Day** · [editor.rs](Day/src/editor.rs#L71-L88)
+**Day** · [editor.rs](Day/src/editor.rs#L70-L85)
 
 ```rust
 button(name)
-    .content(rows::item(
+    .content(
         row((
             swatch(rgb, true).grow(Dimension::Width),
             icon(Icon::Check, false)
                 .opacity(move || if theme.get() == rgb { 1. } else { 0. }),
         ))
-        .spacing(21.)
+        .spacing(Space::M)
         .grow(Dimension::Width),
-        58.333,
-        (i > 0).then_some(20.),
-    ))
+    )
     .selected(move || theme.get() == rgb)
     .action(move || {
         theme.set(rgb);
@@ -233,19 +239,11 @@ button(name)
     .grow(Dimension::Width)
 ```
 
-## Pixel differences on iPhone
+## What changes with the platform
 
-The SwiftUI and Day captures of Daily Scrums differ on 0.18% of pixels below the status bar. The meeting screens also reflect the attendee order. SwiftData returned names in a different sequence from the preview array used in Day.
+The [form](https://daybrite.dev/docs/reference/forms) lays out the sections, controls and dividers. UIKit and Material give them different spacing. The meeting slider still advances by whole minutes. Its track and tick marks come from the native control.
 
-| Screen | Full screen below status bar | Focus area in points | Focus area |
-| --- | ---: | ---: | ---: |
-| Daily Scrums | 0.18% | 62–482 | 0.36% |
-| Design | 2.08% | 62–400 | 2.05% |
-| Edit Design | 2.29% | 62–399 | 2.27% |
-| New Scrum | 1.00% | 62–462 | 2.03% |
-| Theme | 3.15% | 62–852 | 3.04% |
-
-Each SwiftUI and Day iPhone image is 1206 × 2622 pixels. We compared the original RGB values without scaling or alignment. A pixel counts once if any channel differs by more than 12 out of 255. Both regions span the full width. The first row starts at 62 points. The last row falls just before the end of the focus area, or 874 points for the full screen. Multiply these coordinates by three for pixels. The Design and Edit focus areas end above the attendee names. The Android captures use a different display and are shown for visual comparison only.
+The theme page keeps a custom swatch because the color itself identifies each choice. The attendee order can also differ. Day starts with Apple’s preview array, while SwiftUI reads the saved records from SwiftData.
 
 ## Run the sample
 

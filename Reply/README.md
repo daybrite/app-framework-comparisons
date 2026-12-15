@@ -2,12 +2,14 @@
 
 In [Google’s Reply sample](JetpackCompose/), Ali and Allison appear next to each other in the inbox. Tap a portrait to select a message or tap the subject to open it. The [Day app](Day/) uses the same mail and gestures on Android and iOS.
 
+See [how the layout responds to larger and smaller text](../DAY-LAYOUT.md#reply).
+
 ## Release size and source code
 
 | Implementation | Language | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [Jetpack Compose](JetpackCompose/) | Kotlin | 2,535 | — | 3.41 MiB |
-| [Day](Day/) | Rust | 962 | 8.85 MiB | 9.12 MiB |
+| [Day](Day/) | Rust | 921 | 8.88 MiB | 9.14 MiB |
 
 We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
 
@@ -50,22 +52,37 @@ LazyColumn(
     }
 ```
 
-**Day** · [inbox.rs](Day/src/inbox.rs#L222-L234)
+**Day** · [inbox.rs](Day/src/inbox.rs#L194-L221)
 
 ```rust
-let messages = MAIL
-    .into_iter()
-    .enumerate()
-    .map(|(i, msg)| card(state, i, msg).wrapper_id(day::id!(inbox_message, i as u64)))
-    .collect::<Vec<_>>();
-let list = scroll(
-    column(messages)
-        .spacing(8.)
-        .padding(Insets::new(4., 16., 24., 16.))
-        .grow(Dimension::Width),
-)
-.scroll_state(state.scroll)
-.grow(Dimension::Both);
+pub(super) fn page(state: Inbox) -> impl Piece {
+    let messages = MAIL
+        .into_iter()
+        .enumerate()
+        .map(|(i, msg)| card(state, i, msg).wrapper_id(day::id!(inbox_message, i as u64)))
+        .collect::<Vec<_>>();
+    let list = scroll(
+        column(messages)
+            .spacing(8.)
+            .padding(Insets::new(4., 16., 24., 16.))
+            .grow(Dimension::Width),
+    )
+    .scroll_state(state.scroll)
+    .grow(Dimension::Both)
+    .overlay(when(
+        move || state.searching.get(),
+        move || {
+            spacer()
+                .grow(Dimension::Both)
+                .background(Color::CLEAR)
+                .on_tap(move || state.searching.set(false))
+        },
+    ))
+    .overlay_aligned(Alignment::Top, suggestions(state));
+    column((search(state), list))
+        .spacing(0.)
+        .grow(Dimension::Both)
+}
 ```
 
 ## Selecting messages
@@ -118,7 +135,9 @@ fn select(self, id: usize) {
 
 Type **Ali**. The suggestion is “Brunch this weekend?” from Ali Connors. The search compares the start of the full name or subject, ignoring case. “Allison” has a second L, so it drops out of the results.
 
-> **No native tweaks in Reply.** Day’s [plain text field](https://daybrite.dev/docs/reference/textfield) supplies the search input. The rounded background belongs to the search bar. The plain appearance, initial focus and Search key all use public modifiers. There are no [`.tweak()` calls](https://daybrite.dev/docs/reference/tweaks) in the app.
+> **Search without native tweaks**
+>
+> The [docked search bar](https://daybrite.dev/docs/reference/searchfield) keeps one editor mounted. The trailing slot holds the account photo. Back clears the query, while Submit closes the results and keeps the text. Reply chooses the matches and draws the popup.
 
 **Jetpack Compose** · [ReplyAppBars.kt](JetpackCompose/app/src/main/java/com/example/reply/ui/components/ReplyAppBars.kt#L117-L125)
 
@@ -134,22 +153,21 @@ ExpandedDockedSearchBar(
 ) {
 ```
 
-**Day** · [inbox.rs](Day/src/inbox.rs#L169-L181)
+**Day** · [inbox.rs](Day/src/inbox.rs#L140-L151)
 
 ```rust
-let field = text_field(state.query)
-    .plain()
-    .placeholder(str::search_emails())
-    .submit_label(SubmitLabel::Search)
-    .on_submit(move || state.searching.set(false))
-    .focused(Signal::new(true));
-let bar = row((
-    button(str::back_button())
-        .content(ui::glyph(vectors::arrow_back, ui::muted(), 24.).padding(8.))
-        .action(move || state.close_search()),
-    field.grow(Dimension::Width),
-    ui::avatar(res::images::avatar_6, 32.),
-))
+fn search(state: Inbox) -> impl Piece {
+    search_field(state.query)
+        .placeholder(str::search_emails())
+        .bar(state.searching)
+        .back(str::back_button(), move || state.close_search())
+        .on_submit(move |_| state.searching.set(false))
+        .trailing(ui::avatar(res::images::avatar_6, 32.))
+        .background(ui::high())
+        .corner_radius(28.)
+        .padding(Insets::new(16., 16., 0., 16.))
+        .grow(Dimension::Width)
+}
 ```
 
 ## The Compose button while scrolling
@@ -380,7 +398,7 @@ val navLayoutType = when {
 **Day** · [lib.rs](Day/src/lib.rs#L63-L74)
 
 ```rust
-    let nav = if tabletop || height == HeightClass::Compact || width == WidthClass::Compact {
+let nav = if tabletop || height == HeightClass::Compact || width == WidthClass::Compact {
         Navigation::Bar
     } else if width >= WidthClass::Large {
         Navigation::Drawer

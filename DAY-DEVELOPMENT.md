@@ -1,11 +1,10 @@
 # Building the mobile ports with Day
 
-The four ports use APIs added after Day 0.8.2. Until the first release with these
-changes, use a checkout of Day containing the new APIs. The current crates.io
-locks still resolve 0.8.1. The locked versions cannot compile these sources. For development
-builds, the [workflow](.github/workflows/comparisons.yml) checks out
-[Day at ddf9f8ad](https://github.com/daybrite/day/tree/ddf9f8ad4aa6c91490698f9d1cf058a3141a2701).
-Use that revision for the same local results.
+These ports use the native controls in a local Day checkout based on
+`a9b83e9d`. Both the registry locks and the [workflow](.github/workflows/comparisons.yml)
+pin at `ddf9f8ad` predate these APIs. Use the updated checkout for development.
+Advance the workflow pin when a revision containing the controls is available,
+then refresh registry locks after publication.
 
 ## Test with a local checkout
 
@@ -45,7 +44,7 @@ ports support both targets. Landmarks uses Apple Maps on iOS and
 
 | Port | Day APIs and behavior to check |
 | --- | --- |
-| [Scrumdinger](Scrumdinger/Day/) | Open Design. Check the large title after pushing, the inline Meeting title and the restored title after Back. Cancel a draft with the keyboard up. Cards, theme choices, the history rows and Next speaker use native buttons with custom content. |
+| [Scrumdinger](Scrumdinger/Day/) | Open Design. Check the large title after pushing, the inline Meeting title and the restored title after Back. Cancel a draft with the keyboard up. The native list owns the disclosure indicator and row color. Add a fifth attendee, then remove a middle entry. Check for gaps and confirm the editor stays mounted. |
 | [Landmarks](Landmarks/Day/) | Check the Featured title over the custom background. Pick different landmarks in Featured and List on iPad. Each tab owns a selection. Check the star in both states and its accessible action name. |
 | [Reply](Reply/Day/) | Scroll, open a message and go Back. Check the first visible card and Compose caption. Widen with nothing selected, then narrow again. Only explicit selections stay open. Tapping a sender selects separately from opening a message. |
 | [Jetnews](Jetnews/Day/) | Check the 334-point list pane, 302 by 180 banner, feed return, Interests switch and per-article reader position. Repeated story aliases have distinct reader state. |
@@ -53,9 +52,25 @@ ports support both targets. Landmarks uses Apple Maps on iOS and
 The [measurements](DAY-MOBILE.md) cover both Day targets. See the Day guides to
 [buttons](https://daybrite.dev/docs/reference/buttons), [navigation](https://daybrite.dev/docs/reference/navigation) and [scroll state](https://daybrite.dev/docs/reference/scroll) for the APIs in the examples.
 
-## Validation on the development checkout
+## Validation on December 15, 2026
 
-These results cover debug builds with the new APIs on top of Day 0.8.2. The
+All four Day apps built for both mobile targets. The 20 host tests and host
+Clippy passed in copies patched to the local Day tree. We measured separate
+[arm64 releases](DAY-MOBILE.md). The screenshots are from debug builds.
+The iOS walkthrough exercised filtering and profile cancellation in Landmarks,
+adding an attendee in Scrumdinger, toggling a bookmark in Jetnews and
+searching and selecting mail in Reply. On Android, submitting “Ali” kept the
+query and hid the results. Reopening and using the search bar’s back arrow
+cleared it. The Android Landmarks captures show the Google Maps link available
+without a Maps SDK key.
+
+See [text and display sizes](DAY-LAYOUT.md) for the procedure, the paired
+images and the limits of the layout checks. These are local developer checks.
+The workflow still requires a Day revision containing these APIs.
+
+## Earlier checks on Day 0.8.2
+
+The following notes describe the previous development checkout. The
 comparison apps passed 20 host tests (Reply 5, Jetnews 7, Scrumdinger 3,
 Landmarks 5). Clippy passed for each supported app and target combination.
 All four Day apps built and launched on both an ARM64 iPhone simulator

@@ -187,28 +187,19 @@ fn home(scrums: Scrums) -> impl Piece {
         },
     );
     let adding = Signal::new(false);
-    let order = Memo::new(move || scrums.ordered_ids());
-    let cards = each(
-        items(move || order.get(), |id: &usize| *id),
-        move |slot: ItemSlot<usize, usize>| {
-            let id = slot.key();
-            switch(
-                move || scrums.read(id),
-                move |scrum| card(scrum, id, path, order),
-            )
-        },
-    );
-    let list = column((
-        column((cards,))
-            .spacing(0.0)
-            .corner_radius(26.0)
-            .grow(Dimension::Width),
+    let cards = list(
+        items(move || scrums.ordered_ids(), |id: &usize| *id),
+        move |slot: ItemSlot<usize, usize>| switch(move || scrums.read(slot.key()), card),
+    )
+    .inset_grouped()
+    .row_background(move |slot| Color::hex(scrums.read(slot.key()).rgb))
+    .on_navigate(move |id| path.set(vec![Page::Detail(id)]));
+    let page = column((
+        cards.grow(Dimension::Both),
         editor::sheet(scrums, None, adding),
     ))
-    .spacing(0.0)
-    .grow(Dimension::Width)
-    .padding(Insets::new(0., 16., 20., 16.));
-    let page = scroll(list).always_bounce().toolbar(
+    .grow(Dimension::Both)
+    .toolbar(
         toolbar_button(day::id!(new_scrum), res::str::new_scrum())
             .icon(Symbol::Add)
             .placement(ToolbarPlacement::Primary)
@@ -237,10 +228,6 @@ fn home(scrums: Scrums) -> impl Piece {
 
 #[derive(Clone, Copy)]
 enum Icon {
-    #[cfg(all(feature = "uikit", target_os = "ios"))]
-    AddAttendee {
-        enabled: bool,
-    },
     People,
     Clock,
     Disclosure,
@@ -250,14 +237,23 @@ enum Icon {
     Remaining,
     MicOff,
     Forward,
-    Length,
-    Palette,
     Person,
     History,
     Check,
 }
 
 fn icon(kind: Icon, light: bool) -> impl Piece {
+    // The two symbols next to the counts are part of the caption.
+    switch(
+        move || match kind {
+            Icon::People | Icon::Clock => day::text_scale_of(Font::Caption),
+            _ => 1.,
+        },
+        move |&scale| glyph(kind, light, scale),
+    )
+}
+
+fn glyph(kind: Icon, light: bool, scale: f64) -> impl Piece {
     let (width, height) = match kind {
         Icon::People => (32., 17.),
         Icon::Clock => (14., 14.),
@@ -269,13 +265,13 @@ fn icon(kind: Icon, light: bool) -> impl Piece {
         _ => (24., 24.),
     };
     #[cfg(all(feature = "uikit", target_os = "ios"))]
-    let glyph = ios::symbol(kind, light);
+    let glyph = ios::symbol(kind, light, scale);
     #[cfg(not(all(feature = "uikit", target_os = "ios")))]
     let glyph = {
         use res::vectors;
         let asset = match kind {
             Icon::People => vectors::people,
-            Icon::Clock | Icon::Length => vectors::clock,
+            Icon::Clock => vectors::clock,
             Icon::Disclosure => vectors::chevron,
             Icon::Timer => vectors::timer,
             Icon::Calendar | Icon::History => vectors::calendar,
@@ -283,7 +279,6 @@ fn icon(kind: Icon, light: bool) -> impl Piece {
             Icon::Remaining => vectors::remaining,
             Icon::MicOff => vectors::mic_off,
             Icon::Forward => vectors::next,
-            Icon::Palette => vectors::palette,
             Icon::Person => vectors::person,
             Icon::Check => vectors::check,
         };
@@ -299,69 +294,42 @@ fn icon(kind: Icon, light: bool) -> impl Piece {
         };
         vector(asset).tint(ink).decorative()
     };
-    glyph.frame(width, height)
+    glyph.frame(width * scale, height * scale)
 }
 
-fn card(scrum: &Scrum, id: usize, path: Path, order: Memo<Vec<usize>>) -> impl Piece + use<> {
+fn card(scrum: &Scrum) -> impl Piece + use<> {
     let title = scrum.title.clone();
     let count = scrum.attendees.len() as i64;
     let minutes = scrum.minutes;
     let rgb = scrum.rgb;
     let light = editor::uses_white_text(rgb);
     let ink = Color::hex(if light { 0xffffff } else { 0 });
-    let content = row((
-        column((
-            label(title.clone()).font(Font::Headline).color(ink),
-            row((
-                icon(Icon::People, light).padding(Insets::new(0., -4., 0., 4.)),
-                label(res::str::number(count))
-                    .font(Font::Caption)
-                    .color(ink),
-                spacer(),
-                label(move || res::str::number(minutes).format())
-                    .font(Font::Caption)
-                    .color(ink),
-                icon(Icon::Clock, light),
-            ))
-            .spacing(8.0)
-            .grow(Dimension::Width),
+    column((
+        label(title.clone()).font(Font::Headline).color(ink),
+        row((
+            icon(Icon::People, light),
+            label(res::str::number(count))
+                .font(Font::Caption)
+                .color(ink)
+                .separator_anchor(),
+            spacer(),
+            label(move || res::str::number(minutes).format())
+                .font(Font::Caption)
+                .color(ink),
+            icon(Icon::Clock, light),
         ))
-        .spacing(6.333)
-        .align(HAlign::Leading)
+        .spacing(Space::S)
         .grow(Dimension::Width),
-        icon(Icon::Disclosure, light),
     ))
-    .align(VAlign::Center)
-    .spacing(26.)
-    .padding(Insets::new(30.667, 36., 28.667, 22.))
-    .grow(Dimension::Width);
-    // SwiftUI aligns the separator with the first caption, after the
-    // people icon. The last card can change when a scrum is renamed.
-    let divider = spacer()
-        .height(1.)
-        .grow(Dimension::Width)
-        .background(SystemColor::Separator.with_alpha(0.12))
-        .opacity(move || {
-            if order.with(|ids| ids.last() == Some(&id)) {
-                0.
-            } else {
-                1.
-            }
+    .spacing(Space::S)
+    .align(HAlign::Leading)
+    .padding(Space::M)
+    .grow(Dimension::Width)
+    .a11y(move |a| {
+        a.label(title).value(move || {
+            res::str::card_summary(res::str::CardSummary { count, minutes }).format()
         })
-        .padding(Insets::new(0., 76., 0., 20.));
-    let artwork = column((content, divider))
-        .spacing(0.)
-        .grow(Dimension::Width)
-        .background(Color::hex(rgb));
-    button(title)
-        .content(artwork)
-        .action(move || path.set(vec![Page::Detail(id)]))
-        .a11y(move |a| {
-            a.value(move || {
-                res::str::card_summary(res::str::CardSummary { count, minutes }).format()
-            })
-        })
-        .grow(Dimension::Width)
+    })
 }
 
 fn detail(scrums: Scrums, id: usize, path: Path) -> impl Piece {
@@ -372,72 +340,34 @@ fn detail(scrums: Scrums, id: usize, path: Path) -> impl Piece {
             let attendees = scrum
                 .attendees
                 .iter()
-                .enumerate()
-                .map(|(i, name)| {
-                    rows::item(
-                        rows::symbol_label(Icon::Person, label(name.clone())),
-                        52.,
-                        (i > 0).then_some(60.),
-                    )
-                })
+                .map(|name| rows::symbol_label(Icon::Person, label(name.clone())))
                 .collect::<Vec<_>>();
             let start = button(res::str::start_meeting())
-                .content(rows::item(
-                    row((
-                        rows::symbol_label(
-                            Icon::Timer,
-                            label(res::str::start_meeting())
-                                .font(Font::Headline)
-                                .color(SystemColor::Accent),
-                        ),
-                        spacer(),
-                        icon(Icon::Disclosure, false),
-                    ))
-                    .grow(Dimension::Width),
-                    52.,
-                    None,
+                .content(rows::symbol_label(
+                    Icon::Timer,
+                    label(res::str::start_meeting())
+                        .font(Font::Headline)
+                        .color(SystemColor::Accent),
                 ))
                 .action(move || path.update(|p| p.push(Page::Meeting(id))))
                 .grow(Dimension::Width);
-            column((
-                rows::group(
-                    res::str::meeting_info(),
-                    (
-                        start,
-                        rows::item(
-                            row((
-                                rows::symbol_label(Icon::Length, label(res::str::length())),
-                                spacer(),
-                                label(res::str::minutes(scrum.minutes)),
-                            ))
-                            .grow(Dimension::Width),
-                            52.,
-                            Some(60.),
-                        ),
-                        rows::item(
-                            row((
-                                rows::symbol_label(Icon::Palette, label(res::str::theme())),
-                                spacer(),
-                                editor::swatch(scrum.rgb, false),
-                            ))
-                            .grow(Dimension::Width),
-                            58.333,
-                            Some(60.),
-                        ),
-                    ),
-                ),
-                rows::group(res::str::attendees(), attendees),
+            form((
+                section((
+                    start,
+                    labeled(res::str::length(), label(res::str::minutes(scrum.minutes))),
+                    labeled(res::str::theme(), editor::swatch(scrum.rgb, false)),
+                ))
+                .title(res::str::meeting_info()),
+                section(attendees).title(res::str::attendees()),
                 history_section(scrums, id, path),
             ))
-            .spacing(rows::SECTION_GAP)
-            .grow(Dimension::Width)
         },
     );
-    let page = scroll(rows::inset(
+    let page = scroll(
         column((info, editor::sheet(scrums, Some(id), editing)))
-            .spacing(0.)
+            .padding(Space::M)
             .grow(Dimension::Width),
-    ))
+    )
     .always_bounce();
     page.toolbar(
         toolbar_button(day::id!(edit_scrum), res::str::edit()).action(move || editing.set(true)),
@@ -445,40 +375,27 @@ fn detail(scrums: Scrums, id: usize, path: Path) -> impl Piece {
 }
 
 fn history_section(scrums: Scrums, id: usize, path: Path) -> impl Piece {
-    let entries = switch(
+    switch(
         move || scrums.0.with(|all| all[id].history.len()),
         move |&count| {
-            if count == 0 {
-                return rows::item(
-                    rows::symbol_label(Icon::History, label(res::str::no_meetings())),
-                    52.,
-                    None,
-                )
-                .any();
-            }
-            let rows = (0..count)
+            let mut entries = (0..count)
                 .rev()
                 .map(|index| {
                     let title = move || scrums.0.with(|all| all[id].history[index].title());
                     button(title)
-                        .content(rows::item(
-                            row((
-                                rows::symbol_label(Icon::Calendar, label(title)),
-                                spacer(),
-                                icon(Icon::Disclosure, false),
-                            ))
-                            .grow(Dimension::Width),
-                            52.,
-                            (index + 1 < count).then_some(60.),
-                        ))
+                        .content(rows::symbol_label(Icon::Calendar, label(title)))
                         .action(move || path.update(|p| p.push(Page::History(id, index))))
                         .grow(Dimension::Width)
+                        .any()
                 })
                 .collect::<Vec<_>>();
-            column(rows).spacing(0.).grow(Dimension::Width).any()
+            if entries.is_empty() {
+                entries
+                    .push(rows::symbol_label(Icon::History, label(res::str::no_meetings())).any());
+            }
+            section(entries).title(res::str::history())
         },
-    );
-    rows::group(res::str::history(), (entries,))
+    )
 }
 
 #[cfg(test)]

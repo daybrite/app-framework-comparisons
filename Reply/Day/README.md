@@ -23,8 +23,9 @@ day launch -t ios-uikit --ios-simulator "$IOS_UDID" --day-src "$DAY_CHECKOUT" --
   selects one. A shared [`ScrollState`](https://daybrite.dev/docs/reference/scroll) keeps the inbox position across layout changes.
 - [Inbox](src/inbox.rs) shows the 12 messages in a native scroll view.
   Tap a sender or long-press a card to select it. Search matches the start
-  of a sender's full name or subject, ignoring case. The search field uses
-  [`.plain()`](https://daybrite.dev/docs/reference/textfield). The sender is a separately named native button with custom content.
+  of a sender's full name or subject, ignoring case. The [search bar](https://daybrite.dev/docs/reference/searchfield)
+  binds focus to the results popup. Its Back action clears the query.
+  Submit dismisses results while keeping the text. The sender is a separately named native button with custom content.
 - [Conversation](src/thread.rs) shows seven messages. [Mail](src/mail.rs)
   keeps the first thread in reference order and shuffles the rest once per
   launch. Selections and navigation state are in memory.

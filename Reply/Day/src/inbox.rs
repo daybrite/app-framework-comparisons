@@ -4,12 +4,12 @@ use mail::{MAIL, Message};
 
 pub(super) fn star(color: Ink) -> impl Piece {
     button(str::favorite())
-        .content(
-            ui::glyph(vectors::star_border, ui::outline(), 24.)
-                .padding(12.)
-                .background(color)
-                .corner_radius(24.),
-        )
+        .image(vectors::star_border)
+        .icon_only()
+        .plain()
+        .icon_tint(ui::outline())
+        .background(color)
+        .corner_radius(Corner::CAPSULE)
         .action(|| {})
 }
 
@@ -108,34 +108,6 @@ fn card(state: Inbox, id: usize, msg: Message) -> impl Piece {
     })
 }
 
-fn collapsed_search(state: Inbox) -> impl Piece {
-    row((
-        ui::glyph(vectors::search, ui::muted(), 24.),
-        label(move || {
-            state.query.with(|query| {
-                if query.is_empty() {
-                    str::search_emails().format()
-                } else {
-                    query.clone()
-                }
-            })
-        })
-        .max_lines(1)
-        .font(Font::System(16.))
-        .color(ui::muted())
-        .grow(Dimension::Width),
-        ui::avatar(res::images::avatar_6, 32.),
-    ))
-    .spacing(6.)
-    .align(VAlign::Center)
-    .padding(Insets::new(12., 24., 12., 16.))
-    .grow(Dimension::Width)
-    .background(ui::high())
-    .corner_radius(28.)
-    .on_tap(move || state.searching.set(true))
-    .a11y(|a| a.label(str::search_emails()).role(Role::Button))
-}
-
 fn search_row(state: Inbox, id: usize) -> impl Piece {
     let msg = MAIL[id];
     row((
@@ -165,57 +137,58 @@ fn search_row(state: Inbox, id: usize) -> impl Piece {
     })
 }
 
-fn expanded_search(state: Inbox) -> impl Piece {
-    let field = text_field(state.query)
-        .plain()
+fn search(state: Inbox) -> impl Piece {
+    search_field(state.query)
         .placeholder(str::search_emails())
-        .submit_label(SubmitLabel::Search)
-        .on_submit(move || state.searching.set(false))
-        .focused(Signal::new(true));
-    let bar = row((
-        button(str::back_button())
-            .content(ui::glyph(vectors::arrow_back, ui::muted(), 24.).padding(8.))
-            .action(move || state.close_search()),
-        field.grow(Dimension::Width),
-        ui::avatar(res::images::avatar_6, 32.),
-    ))
-    .align(VAlign::Center)
-    .padding(Insets::new(0., 16., 0., 16.))
-    .height(56.)
-    .grow(Dimension::Width);
-    let results = switch(
-        move || state.query.get(),
-        move |query| {
-            let ids = mail::search(query);
-            if ids.is_empty() {
-                label(if query.is_empty() {
-                    str::no_search_history()
-                } else {
-                    str::no_item_found()
-                })
-                .color(ui::text())
-                .padding(16.)
-                .grow(Dimension::Width)
-                .any()
-            } else {
-                column(
-                    ids.into_iter()
-                        .map(|id| search_row(state, id))
-                        .collect::<Vec<_>>(),
-                )
-                .spacing(4.)
-                .padding(16.)
-                .grow(Dimension::Width)
-                .any()
-            }
-        },
-    );
-    column((bar, divider(), scroll(results).height(184.)))
-        .spacing(0.)
-        .grow(Dimension::Width)
+        .bar(state.searching)
+        .back(str::back_button(), move || state.close_search())
+        .on_submit(move |_| state.searching.set(false))
+        .trailing(ui::avatar(res::images::avatar_6, 32.))
         .background(ui::high())
         .corner_radius(28.)
-        .shadow(Shadow::new(Color::hex(0).with_alpha(0.14), 6.).offset(0., 4.))
+        .padding(Insets::new(16., 16., 0., 16.))
+        .grow(Dimension::Width)
+}
+
+fn suggestions(state: Inbox) -> impl Piece {
+    when(
+        move || state.searching.get(),
+        move || {
+            let results = switch(
+                move || state.query.get(),
+                move |query| {
+                    let ids = mail::search(query);
+                    if ids.is_empty() {
+                        label(if query.is_empty() {
+                            str::no_search_history()
+                        } else {
+                            str::no_item_found()
+                        })
+                        .color(ui::text())
+                        .padding(16.)
+                        .grow(Dimension::Width)
+                        .any()
+                    } else {
+                        column(
+                            ids.into_iter()
+                                .map(|id| search_row(state, id))
+                                .collect::<Vec<_>>(),
+                        )
+                        .spacing(4.)
+                        .padding(16.)
+                        .grow(Dimension::Width)
+                        .any()
+                    }
+                },
+            );
+            scroll(results)
+                .max_height(184.)
+                .grow(Dimension::Width)
+                .background(ui::high())
+                .corner_radius(16.)
+                .padding(Insets::symmetric(16., 4.))
+        },
+    )
 }
 
 pub(super) fn page(state: Inbox) -> impl Piece {
@@ -231,32 +204,18 @@ pub(super) fn page(state: Inbox) -> impl Piece {
             .grow(Dimension::Width),
     )
     .scroll_state(state.scroll)
-    .grow(Dimension::Both);
-    column((spacer().height(80.), list))
+    .grow(Dimension::Both)
+    .overlay(when(
+        move || state.searching.get(),
+        move || {
+            spacer()
+                .grow(Dimension::Both)
+                .background(Color::CLEAR)
+                .on_tap(move || state.searching.set(false))
+        },
+    ))
+    .overlay_aligned(Alignment::Top, suggestions(state));
+    column((search(state), list))
         .spacing(0.)
         .grow(Dimension::Both)
-        .overlay(when(
-            move || state.searching.get(),
-            move || {
-                spacer()
-                    .grow(Dimension::Both)
-                    .background(Color::CLEAR)
-                    .on_tap(move || state.searching.set(false))
-            },
-        ))
-        .overlay_aligned(
-            Alignment::Top,
-            switch(
-                move || state.searching.get(),
-                move |open| {
-                    if *open {
-                        expanded_search(state).any()
-                    } else {
-                        collapsed_search(state).any()
-                    }
-                },
-            )
-            .padding(16.)
-            .grow(Dimension::Width),
-        )
 }

@@ -43,10 +43,9 @@ pub fn end_editing(form: &day::NativeRef) {
 }
 
 // These are system SF Symbols, resolved by UIKit at runtime.
-pub fn symbol(icon: super::Icon, light: bool) -> impl Piece {
+pub fn symbol(icon: super::Icon, light: bool, scale: f64) -> impl Piece {
     use super::Icon::*;
     let (name, size, weight) = match icon {
-        AddAttendee { .. } => ("plus.circle.fill", 14., UIImageSymbolWeight::Regular),
         People => ("person.3", 12., UIImageSymbolWeight::Regular),
         Clock => ("clock", 12., UIImageSymbolWeight::Regular),
         Calendar => ("calendar", 20., UIImageSymbolWeight::Regular),
@@ -59,8 +58,6 @@ pub fn symbol(icon: super::Icon, light: bool) -> impl Piece {
         MicOff => ("mic.slash", 28., UIImageSymbolWeight::Regular),
         Forward => ("forward.fill", 17., UIImageSymbolWeight::Regular),
         Timer => ("timer", 22., UIImageSymbolWeight::Regular),
-        Length => ("clock", 21., UIImageSymbolWeight::Regular),
-        Palette => ("paintpalette", 23., UIImageSymbolWeight::Regular),
         Person => ("person", 20., UIImageSymbolWeight::Regular),
         History => (
             "calendar.badge.exclamationmark",
@@ -77,15 +74,13 @@ pub fn symbol(icon: super::Icon, light: bool) -> impl Piece {
                 return;
             };
             let config =
-                UIImageSymbolConfiguration::configurationWithPointSize_weight(size, weight);
+                UIImageSymbolConfiguration::configurationWithPointSize_weight(size * scale, weight);
             if let Some(glyph) = UIImage::systemImageNamed_withConfiguration(
                 &NSString::from_str(name),
                 Some(&config),
             ) {
                 let color = if matches!(icon, Disclosure) {
                     UIColor::tertiaryLabelColor()
-                } else if matches!(icon, AddAttendee { enabled: false }) {
-                    UIColor::secondaryLabelColor()
                 } else if !matches!(
                     icon,
                     Clock | People | Elapsed | Remaining | MicOff | Forward

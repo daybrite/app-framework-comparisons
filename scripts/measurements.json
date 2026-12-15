@@ -8,17 +8,17 @@
       }
     },
     "Day": {
-      "lines": 1050,
+      "lines": 967,
       "android": {
-        "bytes": 15549333,
+        "bytes": 15603909,
         "abis": [
           "arm64-v8a"
         ],
-        "jni_bytes": 7601208
+        "jni_bytes": 7655784
       },
       "ios": {
-        "bytes": 16146935,
-        "executable_bytes": 11243704
+        "bytes": 16165467,
+        "executable_bytes": 11262240
       }
     }
   },
@@ -34,17 +34,17 @@
       }
     },
     "Day": {
-      "lines": 962,
+      "lines": 921,
       "android": {
-        "bytes": 9566428,
+        "bytes": 9589116,
         "abis": [
           "arm64-v8a"
         ],
-        "jni_bytes": 6258720
+        "jni_bytes": 6281408
       },
       "ios": {
-        "bytes": 9284823,
-        "executable_bytes": 9060808
+        "bytes": 9314699,
+        "executable_bytes": 9090688
       }
     }
   },
@@ -60,17 +60,17 @@
       }
     },
     "Day": {
-      "lines": 1212,
+      "lines": 1201,
       "android": {
-        "bytes": 10338381,
+        "bytes": 10342541,
         "abis": [
           "arm64-v8a"
         ],
-        "jni_bytes": 6503520
+        "jni_bytes": 6507680
       },
       "ios": {
-        "bytes": 11022369,
-        "executable_bytes": 9348184
+        "bytes": 11020517,
+        "executable_bytes": 9346336
       }
     }
   },
@@ -83,17 +83,17 @@
       }
     },
     "Day": {
-      "lines": 1132,
+      "lines": 951,
       "android": {
-        "bytes": 9789968,
+        "bytes": 9742816,
         "abis": [
           "arm64-v8a"
         ],
-        "jni_bytes": 6594904
+        "jni_bytes": 6547752
       },
       "ios": {
-        "bytes": 9783540,
-        "executable_bytes": 9689160
+        "bytes": 9588472,
+        "executable_bytes": 9494096
       }
     }
   }

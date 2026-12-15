@@ -24,7 +24,9 @@ with a local test key. The CLI prints the build path.
 - [Feed](src/feed.rs) implements the lead story, recommendations, horizontal
   cards, history, gestures, pull to refresh and expanded search. Search
   submission clears the field and displays the same placeholder as Google’s
-  sample. The search input uses a [plain text field](https://daybrite.dev/docs/reference/textfield).
+  sample. The search input uses an [outlined field](https://daybrite.dev/docs/reference/textfield)
+  with a leading icon. The [bookmark](src/style.rs) changes its vector and
+  tint on a single native [button](https://daybrite.dev/docs/reference/buttons).
 - [Reader](src/reader.rs) maps the article blocks and inline marks onto native
   text, opens the system share sheet and adapts the toolbar to available
   width. The like, text settings and feedback actions follow the demo.

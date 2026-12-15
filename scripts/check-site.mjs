@@ -59,6 +59,10 @@ for (const file of readdirSync('dist', { recursive: true })) {
         if (child.tagName === 'img') images.push(attr(child, 'src'));
       });
       assert.equal(images.length, 2, `Expected a native screenshot pair in ${file}`);
+      if (file === 'day-layout/index.html') {
+        page.pairs.push(images);
+        return;
+      }
       const siblings = node.parentNode.childNodes;
       const extra = siblings.slice(siblings.indexOf(node) + 1).find((n) => n.tagName);
       assert.equal(extra?.tagName, 'details', `Missing second Day platform in ${file}`);
@@ -90,6 +94,20 @@ function expectedStats(entry) {
   return [entry.lines.toLocaleString('en-US'), size(entry.ios), size(entry.android)];
 }
 
+// The scaling study pairs the two implementations on the same device and setting.
+const scaling = pages.get(base.pathname + 'day-layout/').pairs;
+const layoutFiles = readdirSync('layout').filter((name) => name.endsWith('.png'));
+assert.equal(scaling.length, 8);
+assert.equal(layoutFiles.length, scaling.length * 2);
+for (const [i, name] of ['Landmarks', 'Scrumdinger', 'Reply', 'Jetnews'].entries()) {
+  for (const [j, size] of ['small', 'large'].entries()) {
+    const actual = scaling[2 * i + j].map((url) => digest(asset(new URL(url, base))));
+    const expected = [samples[name].reference, 'Day'].map((variant) =>
+      digest(join('layout', name + '-' + variant + '-' + size + '.png')),
+    );
+    assert.deepEqual(actual, expected, 'Unexpected layout pair for ' + name + ' ' + size);
+  }
+}
 const summary = pages.get(base.pathname + 'day-mobile/').metrics;
 const gallery = pages.get(base.pathname).images;
 assert.equal(gallery.length, Object.keys(samples).length * 3);
@@ -126,16 +144,22 @@ for (const [sample, info] of Object.entries(samples)) {
   for (const photo of study.pairs[0]) {
     assert(gallery.includes(photo), `Homepage lacks ${sample} screenshot ${photo}`);
   }
-  for (const key of info.screens) {
-    const reference = key + '-' + info.reference.toLowerCase() + '.';
-    const other = info.platform === 'android' ? 'ios' : 'android';
-    const names = [reference, key + '-day-' + info.platform + '.', key + '-day-' + other + '.'];
-    assert(
-      study.pairs.some((group) => names.every((name, i) => group[i].includes('/' + name))),
-      `Missing or misordered screenshots ${sample}/${key}`,
-    );
-  }
+  // Astro deduplicates identical PNGs, for example a cancelled profile edit.
+  // Match each displayed image to its source bytes in screen and platform order.
   assert.equal(study.pairs.length, info.screens.length);
+  const files = readdirSync(sample + '/screenshots');
+  for (const [index, key] of info.screens.entries()) {
+    const other = info.platform === 'android' ? 'ios' : 'android';
+    const variants = [info.reference.toLowerCase(), 'day-' + info.platform, 'day-' + other];
+    const expected = variants.map((variant) => {
+      const name = key + '-' + variant;
+      const file = files.find((file) => file === name + '.png' || file === name + '.webp');
+      assert(file, `Missing original ${sample}/${name}`);
+      return digest(join(sample, 'screenshots', file));
+    });
+    const actual = study.pairs[index].map((url) => digest(asset(new URL(url, base))));
+    assert.deepEqual(actual, expected, `Missing or misordered screenshots ${sample}/${key}`);
+  }
   assert(study.code >= info.screens.length, `Missing code pairs for ${sample}`);
 }
-console.log(`Verified ${pages.size} pages, ${count} original screenshots, release figures and internal links.`);
+console.log(`Verified ${pages.size} pages, ${count} original screenshots, ${layoutFiles.length} scaled captures, release figures and internal links.`);

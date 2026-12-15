@@ -7,19 +7,19 @@ The four samples produced twelve release builds. The SwiftUI apps run on iOS, th
 | Sample | Implementation | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [Landmarks](Landmarks/) | [SwiftUI](Landmarks/SwiftUI/) | 891 | 5.86 MiB | — |
-| [Landmarks](Landmarks/) | [Day](Landmarks/Day/) | 1,050 | 15.40 MiB | 14.83 MiB |
+| [Landmarks](Landmarks/) | [Day](Landmarks/Day/) | 967 | 15.42 MiB | 14.88 MiB |
 | [Reply](Reply/) | [Jetpack Compose](Reply/JetpackCompose/) | 2,535 | — | 3.41 MiB |
-| [Reply](Reply/) | [Day](Reply/Day/) | 962 | 8.85 MiB | 9.12 MiB |
+| [Reply](Reply/) | [Day](Reply/Day/) | 921 | 8.88 MiB | 9.14 MiB |
 | [Jetnews](Jetnews/) | [Jetpack Compose](Jetnews/JetpackCompose/) | 5,070 | — | 3.84 MiB |
-| [Jetnews](Jetnews/) | [Day](Jetnews/Day/) | 1,212 | 10.51 MiB | 9.86 MiB |
+| [Jetnews](Jetnews/) | [Day](Jetnews/Day/) | 1,201 | 10.51 MiB | 9.86 MiB |
 | [Scrumdinger](Scrumdinger/) | [SwiftUI](Scrumdinger/SwiftUI/) | 911 | 1.48 MiB | — |
-| [Scrumdinger](Scrumdinger/) | [Day](Scrumdinger/Day/) | 1,132 | 9.33 MiB | 9.34 MiB |
+| [Scrumdinger](Scrumdinger/) | [Day](Scrumdinger/Day/) | 951 | 9.14 MiB | 9.29 MiB |
 
 One MiB is 1,048,576 bytes. Compare sizes within a platform. Each sample uses its own assets and dependencies, and the apps differ in how they store data. For example, Jetnews ships article text in Kotlin in the reference app and in a JSON resource in Day. Scrumdinger’s Swift project includes a transcription library. Those choices affect the numbers.
 
 ## Package sizes
 
-We built the releases on December 14, 2026, against [Day at ddf9f8ad](https://github.com/daybrite/day/tree/ddf9f8ad4aa6c91490698f9d1cf058a3141a2701). The [raw measurements](scripts/measurements.json) include exact byte counts, the main executable size on iOS and the combined uncompressed native library size on Android.
+We rebuilt the eight Day packages on December 15, 2026 using a local development checkout based on [a9b83e9d](https://github.com/daybrite/day/tree/a9b83e9d). The four reference measurements are from December 14. Their sources are unchanged. The [raw measurements](scripts/measurements.json) include exact byte counts, the main executable size on iOS and the combined uncompressed native library size on Android.
 
 - **iOS** uses the sum of the files inside the unsigned arm64 device `.app`, including resources and embedded frameworks. The measurement reads the Day app inside the IPA without counting ZIP compression. It excludes debug symbols outside the bundle. App Store download sizes depend on signing, compression and thinning.
 - **Android** uses the entire release APK as produced by Gradle, including DEX files, assets, resources and native libraries. We restricted the build to `arm64-v8a` and checked every entry under `lib/` in each APK. The Compose projects sign their release builds with a local key. Day’s APKs are unsigned. These are package sizes before installation.

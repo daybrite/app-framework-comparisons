@@ -60,10 +60,13 @@ transcription or a speaker-change sound.
 ## Source guide
 
 [lib.rs](src/lib.rs) owns navigation and saved records. [editor.rs](src/editor.rs)
-builds both sheets and the theme picker. [rows.rs](src/rows.rs) supplies the
-inset grouped layout. [meeting.rs](src/meeting.rs) draws the timer and displays
-history. [ios.rs](src/ios.rs) holds the SF Symbol [tweak](https://daybrite.dev/docs/reference/tweaks) and iOS formatting helpers. The Add Attendee control uses [custom button content](https://daybrite.dev/docs/reference/buttons). The English
-[Fluent catalog](resource/locales/en/app.ftl) supplies generated string accessors.
+builds both sheets and the color choices. A [native list](https://daybrite.dev/docs/reference/list)
+owns the colored destinations. [Forms](https://daybrite.dev/docs/reference/forms)
+supply grouped sections in the editor and meeting details. [rows.rs](src/rows.rs)
+pairs a symbol with a caption. [meeting.rs](src/meeting.rs) draws the timer and
+displays history. [ios.rs](src/ios.rs) holds the SF Symbol [tweak](https://daybrite.dev/docs/reference/tweaks)
+and iOS formatting helpers. The Add Attendee button uses the native Add icon.
+The English [Fluent catalog](resource/locales/en/app.ftl) supplies generated string accessors.
 
 The themes and sample model follow [Apple's license](../SwiftUI/LICENSE/LICENSE.txt).
 Original resource files carry CC BY-SA 4.0 notices.

@@ -67,9 +67,11 @@ because Day regenerates that project.
 - [Profile](src/profile.rs) uses a sheet and a draft with Done and Cancel.
   [Activity](src/activity.rs) draws the badges and the elevation, heart rate
   and pace charts on [Day Canvas](https://daybrite.dev/docs/reference/canvas) using the sample's first hike.
-- [UIKit details](src/ios.rs) include native symbols. Day sets page
-  backgrounds and the favorite button uses a custom visual. The editor uses native date formatting
-  and a [plain, trailing text field](https://daybrite.dev/docs/reference/textfield). An iOS [tweak](https://daybrite.dev/docs/reference/tweaks) sets the field’s secondary text color.
+- [UIKit details](src/ios.rs) use a [tweak](https://daybrite.dev/docs/reference/tweaks)
+  for the filled star and chart symbols. The [list](https://daybrite.dev/docs/reference/list)
+  owns activation, disclosure and separator placement. The detail star stays mounted as
+  its selected state changes. A [form](https://daybrite.dev/docs/reference/forms)
+  lays out the profile editor and the username keeps the platform text color.
 
 The sample keeps changes in memory. Both tabs use [`list_detail`](https://daybrite.dev/docs/reference/navigation) with a native
 UIKit split on larger windows. Each tab has its own scroll state.

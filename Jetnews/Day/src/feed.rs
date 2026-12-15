@@ -79,10 +79,7 @@ fn compact(app: News, post: Post, history: bool) -> impl Piece {
     let action = if history {
         icon(v::more_vert, muted(), str::cd_more_actions(), feedback).any()
     } else {
-        bookmark(app, post)
-            .frame(48., 48.)
-            .padding(Insets::new(2., 6., 2., 6.))
-            .any()
+        bookmark(app, post).any()
     };
     column((
         row((thumbnail, titles, action))
@@ -99,9 +96,7 @@ fn tile(app: News, post: Post) -> impl Piece {
     column((
         image(post.art()).fill().decorative().frame(280., 100.),
         column((
-            heading(story.title.as_str(), Type::Subhead)
-                .height(64.)
-                .grow(Dimension::Width),
+            heading(story.title.as_str(), Type::Subhead).grow(Dimension::Width),
             txt(story.author.as_str(), Type::Caption).max_lines(1),
             txt(byline(story, false), Type::Meta),
         ))
@@ -126,11 +121,11 @@ fn carousel(app: News) -> impl Piece {
         txt(str::home_popular_section_title(), Type::Title).padding(16.),
         scroll(
             row(cards)
+                .align(VAlign::Top)
                 .spacing(8.)
                 .padding(Insets::new(0., 16., 0., 16.)),
         )
         .horizontal()
-        .height(232.)
         .grow(Dimension::Width),
         spacer().height(16.),
         divider_line(),
@@ -141,8 +136,9 @@ fn carousel(app: News) -> impl Piece {
 }
 fn search(app: News) -> impl Piece {
     let focused = Signal::new(false);
-    let field = text_field(app.query)
-        .plain()
+    text_field(app.query)
+        .outlined()
+        .leading_icon(v::search)
         .placeholder(str::home_search())
         .submit_label(SubmitLabel::Search)
         .on_submit(move || {
@@ -150,21 +146,8 @@ fn search(app: News) -> impl Piece {
             focused.set(false);
             toast(str::no_query());
         })
-        .focused(focused);
-    row((glyph(v::search, muted(), 24.), field.grow(Dimension::Width)))
-        .spacing(0.)
-        .align(VAlign::Center)
-        .padding(Insets::new(0., 12., 0., 0.))
-        .height(56.)
+        .focused(focused)
         .grow(Dimension::Width)
-        .surface(move || {
-            let (color, size) = if focused.get() {
-                (primary(), 2.)
-            } else {
-                (outline(), 1.)
-            };
-            Surface::new().border(color, size).corner_radius(4.)
-        })
         .padding(Insets::new(0., 16., 0., 16.))
 }
 fn posts(app: News, wide: bool) -> impl Piece {

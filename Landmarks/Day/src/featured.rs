@@ -118,16 +118,10 @@ fn category(browser: Browser, category: Category) -> impl Piece {
             .font(Font::Headline)
             .weight(FontWeight::Semibold)
             .padding(Insets::new(5., 15., 0., 0.)),
-        scroll(
-            row(tiles)
-                .align(VAlign::Top)
-                .spacing(0.)
-                .padding(Insets::new(7., 0., 0., 0.)),
-        )
-        .horizontal()
-        .height(185.)
-        .padding(Insets::new(8.5, 0., 0.5, 0.))
-        .grow(Dimension::Width),
+        scroll(row(tiles).align(VAlign::Top).spacing(0.))
+            .horizontal()
+            .padding(Insets::symmetric(0., Space::S.points()))
+            .grow(Dimension::Width),
         rule(16., 16.),
     ))
     .spacing(0.)

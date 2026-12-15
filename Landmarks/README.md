@@ -2,12 +2,14 @@
 
 Apple’s [SwiftUI tutorial](SwiftUI/) starts with a photograph of Turtle Rock and builds a guide to twelve landmarks. The [Day app](Day/) uses the same photographs and landmark records on iPhone, iPad and Android.
 
+See [how the layout responds to larger and smaller text](../DAY-LAYOUT.md#landmarks).
+
 ## Release size and source code
 
 | Implementation | Language | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [SwiftUI](SwiftUI/) | Swift | 891 | 5.86 MiB | — |
-| [Day](Day/) | Rust | 1,050 | 15.40 MiB | 14.83 MiB |
+| [Day](Day/) | Rust | 967 | 15.42 MiB | 14.88 MiB |
 
 We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
 
@@ -45,7 +47,7 @@ NavigationSplitView {
     .navigationTitle("Featured")
 ```
 
-**Day** · [featured.rs](Day/src/featured.rs#L137-L154)
+**Day** · [featured.rs](Day/src/featured.rs#L131-L148)
 
 ```rust
 pub(super) fn gallery(browser: Browser, wide: bool) -> impl Piece {
@@ -175,9 +177,11 @@ button(place.name.as_str())
 
 </details>
 
-The list keeps the name beside a 50‑point thumbnail. Favorite landmarks get a star. On phones a chevron marks the route to the detail page. On a tablet the selection opens alongside the list.
+Both rows start with the landmark’s 50-point photo. In Day, the name anchors the separator and the star follows the favorite set. The [list](https://daybrite.dev/docs/reference/list) opens a destination on a phone and updates the adjacent selection on a tablet.
 
-> **iOS symbol [tweak](https://daybrite.dev/docs/reference/tweaks).** [The glyph helper](Day/src/ios.rs) applies a UIKit symbol configuration to the image view. It sets the point size and weight of the star and chevron independently of the text. The row itself uses `Button::content`.
+> **iOS symbol [tweak](https://daybrite.dev/docs/reference/tweaks)**
+>
+> [The glyph helper](Day/src/ios.rs) configures the filled favorite star and the activity chart’s expand and collapse symbols. UIKit supplies the disclosure indicator in the phone list. The detail screen uses a [native star button](https://daybrite.dev/docs/reference/buttons) with a selection binding.
 
 **SwiftUI** · [LandmarkRow.swift](SwiftUI/Landmarks/Views/Landmarks/LandmarkRow.swift#L14-L26)
 
@@ -197,23 +201,27 @@ HStack {
 }
 ```
 
-**Day** · [places.rs](Day/src/places.rs#L26-L39)
+**Day** · [places.rs](Day/src/places.rs#L27-L44)
 
 ```rust
-let star = switch(
-    move || app.favorites.with(|s| s.contains(&id)),
-    |on| on.then(|| glyph(Glyph::Favorite).frame(22., 22.)),
-);
-button(l.name.as_str())
-    .content(
-        row((
-            image(l.photo()).stretch().decorative().frame(50., 50.),
-            label(l.name.as_str()).grow(Dimension::Width),
-            star,
-            (!wide).then(|| glyph(Glyph::Next).frame(13., 16.)),
-        ))
-        .spacing(9.)
-        .align(VAlign::Center)
+fn listing(browser: Browser, id: Id) -> impl Piece {
+    let l = id.place();
+    let app = browser.app;
+    let star = switch(
+        move || app.favorites.with(|s| s.contains(&id)),
+        |on| on.then(|| glyph(Glyph::Favorite).frame(22., 22.)),
+    );
+    row((
+        image(l.photo()).stretch().decorative().frame(50., 50.),
+        label(l.name.as_str())
+            .separator_anchor()
+            .grow(Dimension::Width),
+        star,
+    ))
+    .spacing(Space::S)
+    .align(VAlign::Center)
+    .grow(Dimension::Width)
+}
 ```
 
 ## Favorites only
@@ -287,7 +295,7 @@ var body: some View {
 }
 ```
 
-**Day** · [places.rs](Day/src/places.rs#L123-L137)
+**Day** · [places.rs](Day/src/places.rs#L92-L106)
 
 ```rust
 let photo = image(l.photo())
@@ -432,7 +440,7 @@ pub(super) fn ranges(metric: Metric) -> Vec<(f64, f64)> {
 
 Choose **Edit**. The username lines up with the values in the rows below it. The [text field](https://daybrite.dev/docs/reference/textfield) uses Day’s plain appearance and trailing alignment.
 
-> **iOS field [tweak](https://daybrite.dev/docs/reference/tweaks).** [The editor](Day/src/profile.rs#L134-L144) sets the text color to UIKit’s `secondaryLabelColor`. The color follows the system appearance. The seasonal photo menu uses [Day’s picker](https://daybrite.dev/docs/reference/picker), including the system chevrons. The field’s border, alignment and placeholder use the shared API.
+The [form](https://daybrite.dev/docs/reference/forms) pairs each label with its control and lets taller controls determine row height. The username now uses the system text color. Selecting a season opens a [picker](https://daybrite.dev/docs/reference/picker).
 
 **SwiftUI** · [ProfileEditor.swift](SwiftUI/Landmarks/Views/Profiles/ProfileEditor.swift#L20-L31)
 
@@ -451,20 +459,16 @@ List {
     }
 ```
 
-**Day** · [profile.rs](Day/src/profile.rs#L134-L144)
+**Day** · [profile.rs](Day/src/profile.rs#L138-L144)
 
 ```rust
-let name = text_field(d.name)
-    .plain()
-    .align(TextAlign::Trailing)
-    .placeholder(str::username());
-#[cfg(all(feature = "uikit", target_os = "ios"))]
-let name = name.tweak(day_toolkit_uikit::uikit(|v, _, _| {
-    use objc2_ui_kit::{UIColor, UITextField};
-    if let Some(field) = v.downcast_ref::<UITextField>() {
-        field.setTextColor(Some(&UIColor::secondaryLabelColor()));
-    }
-}));
+let form = form((section((
+    labeled(str::username(), name),
+    labeled(str::enable_notifications(), toggle(d.notifications)),
+    labeled(str::seasonal_photo(), picker(d.season, seasons()).menu()),
+    labeled(str::goal_date(), date),
+)),))
+.padding(Space::M);
 ```
 
 ## Turning off notifications
@@ -500,7 +504,7 @@ struct ProfileHost: View {
                     }
 ```
 
-**Day** · [profile.rs](Day/src/profile.rs#L198-L208)
+**Day** · [profile.rs](Day/src/profile.rs#L164-L174)
 
 ```rust
 pub(super) fn sheet(app: App) -> impl Piece {
@@ -547,7 +551,7 @@ if editMode?.wrappedValue == .inactive {
 }
 ```
 
-**Day** · [profile.rs](Day/src/profile.rs#L210-L222)
+**Day** · [profile.rs](Day/src/profile.rs#L176-L188)
 
 ```rust
 let top = row((

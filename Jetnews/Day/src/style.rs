@@ -62,7 +62,6 @@ roles! {
     container:"surface_container",0xf9ebea,0x292222;
     panel:"surface_container_low",0xfff1f1,0x251e1e;
     card:"surface_container_highest",0xf4dddd,0x524343;
-    outline:"outline",0x857373,0xa08c8c;
 }
 #[derive(Clone, Copy)]
 pub enum Type {
@@ -139,27 +138,34 @@ pub fn icon(
     f: impl Fn() + 'static,
 ) -> impl Piece {
     button(text)
-        .content(glyph(name, tint, 24.).padding(12.))
+        .image(name)
+        .icon_only()
+        .plain()
+        .icon_tint(tint)
         .action(f)
 }
 pub(super) fn bookmark(app: News, post: Post) -> impl Piece {
     let id = post.id();
-    switch(
-        move || app.saved.with(|s| s.contains(id)),
-        move |saved| {
-            let (asset, title) = if *saved {
-                (v::bookmark, str::unbookmark())
-            } else {
-                (v::bookmark_outline, str::bookmark())
-            };
-            icon(
-                asset,
-                if *saved { primary() } else { ink() },
-                title,
-                move || toggle(app.saved, id),
-            )
-        },
-    )
+    let saved = move || app.saved.with(|s| s.contains(id));
+    button(move || {
+        if saved() {
+            str::unbookmark().format()
+        } else {
+            str::bookmark().format()
+        }
+    })
+    .image(move || {
+        if saved() {
+            v::bookmark
+        } else {
+            v::bookmark_outline
+        }
+    })
+    .icon_only()
+    .plain()
+    .icon_tint(move || if saved() { primary() } else { ink() })
+    .selected(saved)
+    .action(move || toggle(app.saved, id))
 }
 // A snackbar uses the opposite appearance to stand out over the feed.
 pub fn inverse(value: Ink) -> Ink {

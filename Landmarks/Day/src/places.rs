@@ -2,96 +2,65 @@ use super::*;
 use day_piece_map::{LngLat, MapView};
 
 fn favorite(app: App, id: Id) -> impl Piece {
-    switch(
-        move || app.favorites.with(|f| f.contains(&id)),
-        move |&on| {
-            button(if on {
-                str::remove_favorite()
-            } else {
-                str::add_favorite()
-            })
-            .content(
-                glyph(if on { Glyph::Favorite } else { Glyph::Star })
-                    .frame(22., 22.)
-                    .padding(Insets::new(9., 7., 9., 10.)),
-            )
-            .selected(on)
-            .action(move || app.favorites.update(|set| toggle_id(set, id)))
-        },
-    )
+    let selected = move || app.favorites.with(|set| set.contains(&id));
+    button(move || {
+        if selected() {
+            str::remove_favorite().format()
+        } else {
+            str::add_favorite().format()
+        }
+    })
+    .icon(Symbol::Star)
+    .icon_only()
+    .plain()
+    .icon_tint(move || {
+        if selected() {
+            Ink::from(Color::hex(0xffb300))
+        } else {
+            Ink::system(SystemColor::SecondaryText)
+        }
+    })
+    .selected(selected)
+    .action(move || app.favorites.update(|set| toggle_id(set, id)))
 }
-fn listing(browser: Browser, id: Id, wide: bool) -> impl Piece {
+
+fn listing(browser: Browser, id: Id) -> impl Piece {
     let l = id.place();
     let app = browser.app;
     let star = switch(
         move || app.favorites.with(|s| s.contains(&id)),
         |on| on.then(|| glyph(Glyph::Favorite).frame(22., 22.)),
     );
-    button(l.name.as_str())
-        .content(
-            row((
-                image(l.photo()).stretch().decorative().frame(50., 50.),
-                label(l.name.as_str()).grow(Dimension::Width),
-                star,
-                (!wide).then(|| glyph(Glyph::Next).frame(13., 16.)),
-            ))
-            .spacing(9.)
-            .align(VAlign::Center)
-            .padding(if wide {
-                Insets::new(7., 16., 7., 16.)
-            } else {
-                Insets::new(14.75, 20., 14.75, 20.)
-            })
+    row((
+        image(l.photo()).stretch().decorative().frame(50., 50.),
+        label(l.name.as_str())
+            .separator_anchor()
             .grow(Dimension::Width),
-        )
-        .action(move || browser.select(id))
-        .grow(Dimension::Width)
+        star,
+    ))
+    .spacing(Space::S)
+    .align(VAlign::Center)
+    .grow(Dimension::Width)
 }
+
 pub(super) fn list(browser: Browser, wide: bool) -> impl Piece {
     let app = browser.app;
-    let entries = each(
+    let places = day::prelude::list(
         items(
             move || app.favorites.with(|set| filtered(app.only.get(), set)),
             |id: &Id| *id,
         ),
-        move |slot: ItemSlot<Id, Id>| {
-            column((
-                listing(browser, slot.key(), wide),
-                (!wide).then(|| rule(78., 20.)),
-            ))
-            .grow(Dimension::Width)
-            .spacing(0.)
-        },
-    );
-    let filter = row((
-        label(str::favorites_only()).grow(Dimension::Width),
-        toggle(app.only),
-    ))
-    .align(VAlign::Center)
-    .padding(Insets::new(12., 20., 12., 18.))
-    .grow(Dimension::Width);
+        move |slot: ItemSlot<Id, Id>| switch(move || slot.key(), move |&id| listing(browser, id)),
+    )
+    .header(move || labeled(str::favorites_only(), toggle(app.only)).padding(Space::M))
+    .scroll_state(browser.position);
     if wide {
-        return scroll(
-            column((filter, entries))
-                .spacing(0.)
-                .padding(Insets::new(0., 16., 16., 16.))
-                .grow(Dimension::Width),
-        )
-        .always_bounce()
-        .scroll_state(browser.position)
-        .any();
+        places.on_select(move |id| browser.select(id))
+    } else {
+        places
+            .inset_grouped()
+            .on_navigate(move |id| browser.select(id))
     }
-    let group = column((filter, rule(20., 20.), entries))
-        .spacing(0.)
-        .grow(Dimension::Width)
-        .background(SystemColor::ElevatedSurface)
-        .corner_radius(26.)
-        .padding(Insets::new(0., 16., 20., 16.))
-        .grow(Dimension::Width);
-    scroll(group)
-        .always_bounce()
-        .scroll_state(browser.position)
-        .any()
 }
 fn header(l: &'static Landmark) -> impl Piece {
     let c = &l.coordinates;

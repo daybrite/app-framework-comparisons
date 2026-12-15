@@ -121,27 +121,11 @@ pub(super) fn year_from(date: DayDate, offset: i32) -> DayDate {
         .or_else(|| DayDate::new(y, 2, 28))
         .expect("valid adjacent year")
 }
-fn setting(title: LocalizedText, control: impl Piece, height: f64) -> impl Piece {
-    row((label(title).grow(Dimension::Width), control))
-        .spacing(8.)
-        .align(VAlign::Center)
-        .padding(Insets::new(0., 20., 0., 20.))
-        .aligned(Alignment::Center)
-        .height(height)
-        .grow(Dimension::Width)
-}
 fn editor(d: Draft, view: &day::NativeRef) -> impl Piece {
     let name = text_field(d.name)
         .plain()
         .align(TextAlign::Trailing)
         .placeholder(str::username());
-    #[cfg(all(feature = "uikit", target_os = "ios"))]
-    let name = name.tweak(day_toolkit_uikit::uikit(|v, _, _| {
-        use objc2_ui_kit::{UIColor, UITextField};
-        if let Some(field) = v.downcast_ref::<UITextField>() {
-            field.setTextColor(Some(&UIColor::secondaryLabelColor()));
-        }
-    }));
     let date = switch(
         move || d.date.get(),
         move |&date| {
@@ -151,31 +135,13 @@ fn editor(d: Draft, view: &day::NativeRef) -> impl Piece {
                 .compact()
         },
     );
-    let form = column((
-        row((label(str::username()), name.grow(Dimension::Width)))
-            .spacing(8.)
-            .align(VAlign::Center)
-            .padding(Insets::new(0., 20., 0., 20.))
-            .aligned(Alignment::Center)
-            .height(51.)
-            .grow(Dimension::Width),
-        rule(20., 20.),
-        setting(str::enable_notifications(), toggle(d.notifications), 51.),
-        rule(20., 20.),
-        setting(
-            str::seasonal_photo(),
-            picker(d.season, seasons()).menu(),
-            51.,
-        ),
-        rule(20., 20.),
-        setting(str::goal_date(), date, 64.),
-    ))
-    .spacing(0.)
-    .grow(Dimension::Width)
-    .background(SystemColor::ElevatedSurface)
-    .corner_radius(26.)
-    .padding(Insets::new(35., 8., 20., 8.))
-    .grow(Dimension::Width);
+    let form = form((section((
+        labeled(str::username(), name),
+        labeled(str::enable_notifications(), toggle(d.notifications)),
+        labeled(str::seasonal_photo(), picker(d.season, seasons()).menu()),
+        labeled(str::goal_date(), date),
+    )),))
+    .padding(Space::M);
     scroll(form)
         .always_bounce()
         .background(SystemColor::GroupedBackground)

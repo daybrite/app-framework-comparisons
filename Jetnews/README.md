@@ -2,12 +2,14 @@
 
 [Google’s Jetnews](JetpackCompose/) combines a news feed, an article reader and a list of interests. The [Day version](Day/) reuses the articles and illustrations. Try saving a story in the feed, then open it to see the same bookmark in the reader.
 
+See [how the layout responds to larger and smaller text](../DAY-LAYOUT.md#jetnews).
+
 ## Release size and source code
 
 | Implementation | Language | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [Jetpack Compose](JetpackCompose/) | Kotlin | 5,070 | — | 3.84 MiB |
-| [Day](Day/) | Rust | 1,212 | 10.51 MiB | 9.86 MiB |
+| [Day](Day/) | Rust | 1,201 | 10.51 MiB | 9.86 MiB |
 
 We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
 
@@ -28,7 +30,7 @@ Google writes the article text in [Kotlin](JetpackCompose/app/src/main/java/com/
 
 The compass illustration sets the width of the first story. Compose crops the image to its bounds. Day makes the [image](https://daybrite.dev/docs/reference/images) resizable, fills a 180‑unit frame and rounds the corners. The headline wraps below it.
 
-> **Android headline tweak.** Compose specifies `LineBreak.Heading`. Day’s [heading helper](Day/src/style.rs#L117-L131) uses a [native tweak](https://daybrite.dev/docs/reference/tweaks) to call `TextView.setBreakStrategy` with Android’s balanced strategy. It redistributes words across long headings. The app uses Day’s [text styles](https://daybrite.dev/docs/reference/text) for size and line limits.
+> **Android headline tweak.** Compose specifies `LineBreak.Heading`. Day’s [heading helper](Day/src/style.rs#L116-L130) uses a [native tweak](https://daybrite.dev/docs/reference/tweaks) to call `TextView.setBreakStrategy` with Android’s balanced strategy. It redistributes words across long headings. The app uses Day’s [text styles](https://daybrite.dev/docs/reference/text) for size and line limits.
 
 **Jetpack Compose** · [PostCardTop.kt](JetpackCompose/app/src/main/java/com/example/jetnews/ui/home/PostCardTop.kt#L52-L61)
 
@@ -72,7 +74,7 @@ pub(super) fn hero(post: Post) -> impl Piece {
 
 </details>
 
-Tap the bookmark beside “A Little Thing about Android Module Paths”. The icon fills in without opening the article. Both apps keep bookmarks in memory. The Day [button](https://daybrite.dev/docs/reference/buttons) changes both its drawing and its accessibility label when the story ID enters the saved set.
+Tap the bookmark beside “A Little Thing about Android Module Paths”. The story stays closed. Day keeps the same [button](https://daybrite.dev/docs/reference/buttons) in the row and updates its vector, color, accessible name and selection when the saved set changes. Both apps keep bookmarks in memory.
 
 **Jetpack Compose** · [JetnewsIcons.kt](JetpackCompose/app/src/main/java/com/example/jetnews/ui/utils/JetnewsIcons.kt#L41-L59)
 
@@ -98,27 +100,31 @@ fun BookmarkButton(isBookmarked: Boolean, onClick: () -> Unit, modifier: Modifie
 }
 ```
 
-**Day** · [style.rs](Day/src/style.rs#L145-L163)
+**Day** · [style.rs](Day/src/style.rs#L147-L169)
 
 ```rust
 pub(super) fn bookmark(app: News, post: Post) -> impl Piece {
     let id = post.id();
-    switch(
-        move || app.saved.with(|s| s.contains(id)),
-        move |saved| {
-            let (asset, title) = if *saved {
-                (v::bookmark, str::unbookmark())
-            } else {
-                (v::bookmark_outline, str::bookmark())
-            };
-            icon(
-                asset,
-                if *saved { primary() } else { ink() },
-                title,
-                move || toggle(app.saved, id),
-            )
-        },
-    )
+    let saved = move || app.saved.with(|s| s.contains(id));
+    button(move || {
+        if saved() {
+            str::unbookmark().format()
+        } else {
+            str::bookmark().format()
+        }
+    })
+    .image(move || {
+        if saved() {
+            v::bookmark
+        } else {
+            v::bookmark_outline
+        }
+    })
+    .icon_only()
+    .plain()
+    .icon_tint(move || if saved() { primary() } else { ink() })
+    .selected(saved)
+    .action(move || toggle(app.saved, id))
 }
 ```
 
@@ -156,7 +162,7 @@ Row(
 }
 ```
 
-**Day** · [feed.rs](Day/src/feed.rs#L120-L137)
+**Day** · [feed.rs](Day/src/feed.rs#L115-L132)
 
 ```rust
 fn carousel(app: News) -> impl Piece {
@@ -168,11 +174,11 @@ fn carousel(app: News) -> impl Piece {
         txt(str::home_popular_section_title(), Type::Title).padding(16.),
         scroll(
             row(cards)
+                .align(VAlign::Top)
                 .spacing(8.)
                 .padding(Insets::new(0., 16., 0., 16.)),
         )
         .horizontal()
-        .height(232.)
         .grow(Dimension::Width),
         spacer().height(16.),
         divider_line(),
@@ -273,7 +279,7 @@ PullToRefreshBox(
 )
 ```
 
-**Day** · [feed.rs](Day/src/feed.rs#L190-L199)
+**Day** · [feed.rs](Day/src/feed.rs#L173-L182)
 
 ```rust
 let feed = scroll(
@@ -425,7 +431,7 @@ fn option(app: News, choice: Interest, text: Name) -> impl Piece {
 
 </details>
 
-With the navigation rail visible, the feed occupies a 334‑unit column. The rest of the window initially says “Select a post”. Compose assigns the destinations to panes. Day uses [`list_detail`](https://daybrite.dev/docs/reference/navigation), with an empty view for the unselected state.
+With the navigation rail visible, the feed occupies a 334‑unit column. The rest of the window initially says “Select a post”. Day uses [list and detail navigation](https://daybrite.dev/docs/reference/navigation). Its [search field](Day/src/feed.rs#L137-L152) asks for an outline and a leading vector. Material draws the focus stroke and places the magnifier. UIKit uses a rounded field.
 
 **Jetpack Compose** · [HomeScreens.kt](JetpackCompose/app/src/main/java/com/example/jetnews/ui/home/HomeScreens.kt#L120-L136)
 

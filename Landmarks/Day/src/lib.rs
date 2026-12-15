@@ -124,9 +124,7 @@ fn rule(left: f64, right: f64) -> impl Piece {
 
 #[derive(Clone, Copy)]
 enum Glyph {
-    Star,
     Favorite,
-    Next,
     Expand,
     Collapse,
 }
@@ -138,9 +136,7 @@ fn glyph(kind: Glyph) -> impl Piece {
     #[cfg(not(all(feature = "uikit", target_os = "ios")))]
     {
         let (symbol, tint) = match kind {
-            Glyph::Star => (Symbol::Star, Ink::system(SystemColor::SecondaryText)),
             Glyph::Favorite => (Symbol::Star, Color::hex(0xffb300).into()),
-            Glyph::Next => (Symbol::Forward, Ink::system(SystemColor::TertiaryText)),
             Glyph::Expand => (Symbol::Forward, Ink::system(SystemColor::Accent)),
             Glyph::Collapse => (Symbol::Down, Ink::system(SystemColor::Accent)),
         };
