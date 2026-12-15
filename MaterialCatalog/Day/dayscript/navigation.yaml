@@ -1,0 +1,35 @@
+name: material-catalog-navigation
+description: Push two real destinations and pop each with the platform Back control.
+flow:
+  - wait_for: { id: categories }
+  - activate: { id: categories, index: 4 }
+  - wait_for: { id: examples }
+  - assert_route: { route: section-4 }
+  - activate: { id: examples, index: 0 }
+  - wait_for: { id: coverage_status }
+  - assert_route: { route: section-4/ButtonSample }
+  - assert_text: { id: coverage_status, key: built_in }
+  - assert_text: { id: sample_button, key: button_button }
+  - nav_back: { native: true }
+  - assert_route: { route: section-4 }
+  - activate: { id: examples, index: 14 }
+  - assert_route: { route: section-4/MediumButtonWithIconSample }
+  - wait_for: { id: sample_button }
+  - assert_text: { id: sample_button, key: button_label }
+  - nav_back: { native: true }
+  - assert_route: { route: section-4 }
+  - nav_back: { native: true }
+  - assert_route: { route: "" }
+  - input: { id: filter, text: RangeSlider }
+  - wait_for: { id: categories }
+  - activate: { id: categories, index: 0 }
+  - assert_route: { route: section-30 }
+  - activate: { id: examples, index: 0 }
+  - assert_route: { route: section-30/RangeSliderSample }
+  - wait_for: { id: coverage_status }
+  - assert_text: { id: coverage_status, key: missing }
+  - nav_back: { native: true }
+  - assert_route: { route: section-30 }
+  - nav_back: { native: true }
+  - assert_route: { route: "" }
+  - input: { id: filter, text: "" }

@@ -33,13 +33,17 @@ jobs:
         with:
           path: comparisons
           persist-credentials: false
-      # The sample ports need APIs newer than the published locks.
-      - uses: actions/checkout@v6
+      - name: Check out the tip of Day's default branch
+        uses: actions/checkout@v6
         with:
           repository: daybrite/day
-          ref: ddf9f8ad4aa6c91490698f9d1cf058a3141a2701
           path: framework
           persist-credentials: false
+      - name: Record the Day revision
+        working-directory: framework
+        run: |
+          sha=$(git rev-parse HEAD)
+          echo "Day for ${{ matrix.platform }} · [$sha](https://github.com/daybrite/day/commit/$sha)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'

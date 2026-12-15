@@ -9,6 +9,8 @@ We rebuilt four of Apple’s and Google’s sample apps in Rust with [Day](https
 | **[Jetnews](Jetnews/)**<br>Save a story, follow topics and try a failed refresh in the news feed.<br>[Jetpack Compose](Jetnews/JetpackCompose/) · [Day](Jetnews/Day/) | Jetpack Compose [![Jetnews in Jetpack Compose](Jetnews/screenshots/home-jetpackcompose.png)](Jetnews/) | Day · iOS [![Jetnews in Day · iOS](Jetnews/screenshots/home-day-ios.png)](Jetnews/) | Day · Android [![Jetnews in Day · Android](Jetnews/screenshots/home-day-android.png)](Jetnews/) |
 | **[Scrumdinger](Scrumdinger/)**<br>Open a meeting, edit the attendees and choose a theme.<br>[SwiftUI](Scrumdinger/SwiftUI/) · [Day](Scrumdinger/Day/) | SwiftUI [![Scrumdinger in SwiftUI](Scrumdinger/screenshots/home-swiftui.png)](Scrumdinger/) | Day · iOS [![Scrumdinger in Day · iOS](Scrumdinger/screenshots/home-day-ios.png)](Scrumdinger/) | Day · Android [![Scrumdinger in Day · Android](Scrumdinger/screenshots/home-day-android.png)](Scrumdinger/) |
 
+The [Material 3 catalog](MaterialCatalog/) compares individual controls. Browse [Day coverage for 317 examples](MaterialCatalog/COVERAGE.md) and [priorities for missing and partial components](MaterialCatalog/PRIORITIES.md). The four complete apps above have separate release measurements.
+
 Each report opens with the original app and Day on the same platform. Use **All platforms** to add the other Day build, or **Day on iOS & Android** to compare just the two Day builds. The selector stays at the top as you scroll. On GitHub, expand **View Day on Android** or **View Day on iOS** beneath a comparison to see the additional screenshot.
 
 See the [text and display size comparisons](DAY-LAYOUT.md), [Day development setup](DAY-DEVELOPMENT.md) and [Reply scrolling measurements](Reply/rendering/) for build and performance details.
@@ -26,16 +28,18 @@ scripts/compare launch Landmarks SwiftUI --device "$IOS_UDID"
 scripts/compare launch Landmarks Day --device "$SECOND_IOS_UDID"
 scripts/compare launch Reply JetpackCompose --device "$ANDROID_SERIAL"
 scripts/compare launch Reply Day --device "$SECOND_ANDROID_SERIAL"
+scripts/compare launch MaterialCatalog JetpackCompose --device "$ANDROID_SERIAL"
+scripts/compare launch MaterialCatalog Day --device "$SECOND_ANDROID_SERIAL"
 scripts/compare launch Jetnews
 scripts/compare launch Scrumdinger
 scripts/compare launch Landmarks Day --platform android
 ```
 
-Omit the variant for the reference and Day in sequence. Omit the sample to run all four pairs. Launch uses a booted simulator or emulator and leaves the last app open. With multiple devices, set `IOS_UDID` and `ANDROID_SERIAL`, or use `--device` for one platform. Use separate devices for side-by-side viewing. For Scrumdinger, follow the [initial data instructions](Scrumdinger/README.md#matching-the-screens).
+Omit the variant for the reference and Day in sequence. Omit the sample to run all five pairs. Launch defaults to a booted simulator or emulator and leaves the last app open. To install on physical Android hardware, specify its serial. With multiple devices, set `IOS_UDID` and `ANDROID_SERIAL`, or use `--device` for one platform. Use separate devices for side-by-side viewing. For Scrumdinger, follow the [initial data instructions](Scrumdinger/README.md#matching-the-screens).
 
 ## Reproduce CI
 
-The [workflow](.github/workflows/comparisons.yml) runs the same command on each platform. Each job builds and opens two platform references and all four Day ports. The smoke check verifies that each process stays up. It uses one disposable device per platform and removes it on exit. The Android job needs an API 36 Google APIs image matching the host architecture. The iOS job uses an iPhone 17 simulator.
+The [workflow](.github/workflows/comparisons.yml) runs the same command on each platform. Both jobs build and open all five Day ports. Android also runs three Compose references and iOS runs two SwiftUI references. The smoke check verifies that each process stays up. It uses one disposable device per platform and removes it on exit. The Android job needs an API 36 Google APIs image matching the host architecture. The iOS job uses an iPhone 17 simulator.
 
 ```sh
 scripts/compare launch --platform ios --isolated

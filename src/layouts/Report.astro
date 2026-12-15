@@ -115,6 +115,13 @@ const ref = info?.reference === 'JetpackCompose' ? 'Jetpack Compose' : 'SwiftUI'
           </div>
         )
       }
+      {file === 'MaterialCatalog/COVERAGE.md' && (
+        <div class="coverage-filter" hidden>
+          <label for="coverage-query">{str.coverageSearch}</label>
+          <input id="coverage-query" type="search" />
+          <p role="status" hidden>{str.coverageEmpty}</p>
+        </div>
+      )}
       <div class:list={['body', { indexed: !home && index.length > 1 }]}>
         {
           !home && index.length > 1 && (

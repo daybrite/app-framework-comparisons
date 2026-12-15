@@ -1,5 +1,7 @@
 {
   "_license": "CC-BY-SA-4.0 © The Daybrite Project",
+  "coverageSearch": "Filter by component, example or Day coverage",
+  "coverageEmpty": "No examples match this filter.",
   "skip": "Jump to content",
   "mainNav": "Main navigation",
   "kicker": "Mobile development",

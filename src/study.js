@@ -195,3 +195,35 @@ if (dialog) {
       dialog.close();
   };
 }
+
+const filter = document.querySelector('.coverage-filter');
+if (filter) {
+  const query = filter.querySelector('input');
+  const normalize = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const sections = all('article h2').map((heading) => {
+    const table = heading.nextElementSibling;
+    const rows = Array.from(table.querySelectorAll('tbody tr'), (row) => ({
+      row,
+      value: normalize(heading.textContent + ' ' + row.textContent),
+    }));
+    return { heading, table, rows, link: document.querySelector('aside a[href="#' + heading.id + '"]') };
+  });
+  function update() {
+    const words = query.value.split(/\s+/).map(normalize);
+    let total = 0;
+    for (const { heading, table, rows, link } of sections) {
+      let visible = 0;
+      for (const { row, value } of rows) {
+        row.hidden = !words.every((word) => value.includes(word));
+        if (!row.hidden) visible++;
+      }
+      heading.hidden = table.hidden = !visible;
+      if (link) link.hidden = !visible;
+      total += visible;
+    }
+    filter.querySelector('[role="status"]').hidden = total > 0;
+  }
+  query.addEventListener('input', update);
+  filter.hidden = false;
+  update();
+}

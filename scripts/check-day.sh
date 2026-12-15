@@ -14,7 +14,7 @@ elif [[ "$mode" != locked || $# -gt 1 ]]; then
     echo "Usage: $0 [--day-src PATH]" >&2
     exit 2
 fi
-for project in Reply Jetnews Scrumdinger Landmarks; do
+for project in Reply Jetnews Scrumdinger Landmarks MaterialCatalog; do
     echo "Checking $project"
     app="$repo/$project/Day"
     if [[ "$mode" == --day-src ]]; then

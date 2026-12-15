@@ -18,6 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = json.loads((ROOT / "scripts/samples.json").read_text())
+# The component catalog has its own coverage report and no release measurements.
+SAMPLES["MaterialCatalog"] = {"reference": "JetpackCompose", "platform": "android"}
 SOURCE = Path(os.getenv("DAY_CHECKOUT", ROOT.parent / "day")).resolve()
 CLI = SOURCE / "target/debug/day"
 ABI = os.getenv("DAY_ANDROID_ABI") or (
@@ -130,8 +132,10 @@ def one_device(target, requested):
         ]
         selected = requested or os.getenv("IOS_UDID")
     else:
-        choices = re.findall(r"^(emulator-\d+)\s+device$", output("adb", "devices"), re.MULTILINE)
+        online = re.findall(r"^(\S+)\s+device$", output("adb", "devices"), re.MULTILINE)
+        # Only an explicit serial opts into installing on USB hardware.
         selected = requested or os.getenv("ANDROID_SERIAL")
+        choices = [s for s in online if s.startswith("emulator-") or s == selected]
     if selected in choices:
         return selected
     if not selected and len(choices) == 1:
@@ -299,7 +303,7 @@ def main():
         help="Include Day ports of the other platform's samples",
     )
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--device", help="Booted simulator UDID or Android emulator serial")
+    group.add_argument("--device", help="Booted simulator UDID or Android device serial")
     group.add_argument("--isolated", action="store_true", help="Create and remove temporary test devices")
     args = parser.parse_args()
     if (args.device or args.isolated) and args.action != "launch":

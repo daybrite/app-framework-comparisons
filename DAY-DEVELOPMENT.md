@@ -1,10 +1,10 @@
 # Building the mobile ports with Day
 
-These ports use the native controls in a local Day checkout based on
-`a9b83e9d`. Both the registry locks and the [workflow](.github/workflows/comparisons.yml)
-pin at `ddf9f8ad` predate these APIs. Use the updated checkout for development.
-Advance the workflow pin when a revision containing the controls is available,
-then refresh registry locks after publication.
+Each mobile job in the [workflow](.github/workflows/comparisons.yml) checks out
+the latest commit on [Day’s default branch](https://github.com/daybrite/day)
+and builds both the CLI and the apps from that checkout. To reproduce a build,
+use the Day commit linked for that platform in the GitHub Actions run summary.
+The apps keep their checked-in crates.io lockfiles.
 
 ## Test with a local checkout
 
@@ -66,7 +66,6 @@ without a Maps SDK key.
 
 See [text and display sizes](DAY-LAYOUT.md) for the procedure, the paired
 images and the limits of the layout checks. These are local developer checks.
-The workflow still requires a Day revision containing these APIs.
 
 ## Earlier checks on Day 0.8.2
 

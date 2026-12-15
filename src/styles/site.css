@@ -895,3 +895,21 @@ body:has(dialog[open]) {
     break-inside: avoid;
   }
 }
+
+.coverage-filter {
+  margin: 0 0 1.5rem;
+  color: var(--dim);
+}
+.coverage-filter input {
+  display: block;
+  margin-top: 0.35rem;
+  width: min(100%, 36rem);
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--ink);
+  font: inherit;
+}
+main:has(.coverage-filter) [hidden] {
+  display: none;
+}

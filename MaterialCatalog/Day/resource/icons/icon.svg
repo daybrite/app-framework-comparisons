@@ -1,0 +1,8 @@
+<!-- Copyright The Daybrite Project. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+ <rect width="1024" height="1024" fill="#464699"/>
+ <rect x="212" y="212" width="270" height="270" rx="84" fill="#faf8ff"/>
+ <circle cx="677" cy="347" r="135" fill="#ffca87"/>
+ <path d="M212 812V677a135 135 0 1 1 270 0v135Z" fill="#bbc4ff"/>
+ <rect x="542" y="542" width="270" height="270" rx="84" fill="#faf8ff"/>
+</svg>

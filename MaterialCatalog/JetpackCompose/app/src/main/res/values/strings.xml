@@ -1,0 +1,20 @@
+<!-- Copyright The Daybrite Project. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<resources>
+    <string name="app_title">Material Catalog Compose</string>
+    <string name="catalog">Material 3</string>
+    <string name="framework">Compose</string>
+    <string name="back">Back</string>
+    <string name="search">Search catalog</string>
+    <string name="empty">No matches</string>
+    <string name="light">Light</string>
+    <string name="dark">Dark</string>
+    <string name="system">System</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <plurals name="examples">
+        <item quantity="one">1 example</item>
+        <item quantity="other">%d examples</item>
+    </plurals>
+    <string name="scroll_limit">This library version uses the default animation and fling behavior.</string>
+    <string name="pane_limit">This library version uses the default pane shape.</string>
+</resources>

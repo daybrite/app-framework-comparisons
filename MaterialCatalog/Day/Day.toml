@@ -1,0 +1,8 @@
+schema = 1
+
+[app]
+id = "dev.daybrite.materialcatalog"
+title = "Material Catalog Day"
+build = 1
+targets = ["android-material", "ios-uikit"]
+tint = { light = "#6750A4", dark = "#D0BCFF" }

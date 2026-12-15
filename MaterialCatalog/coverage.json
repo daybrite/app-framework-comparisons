@@ -1,0 +1,2201 @@
+{
+  "revision": "59e7de54f22fdc8ca59857900c311a8906aad702",
+  "categories": [
+    {
+      "group": "Adaptive",
+      "title": "Adaptive",
+      "key": "AdaptiveExamples",
+      "examples": [
+        {
+          "name": "ListDetailPaneScaffoldSample",
+          "label": "List Detail Pane Scaffold",
+          "status": "partial",
+          "note": "The example changes pane layout with window width. It omits hinge placement and the AndroidX navigation stack."
+        },
+        {
+          "name": "ListDetailPaneScaffoldSampleWithExtraPane",
+          "label": "List Detail Pane Scaffold With Extra Pane",
+          "status": "missing",
+          "note": "No third pane with independent placement or levitation in the two-pane Day layout."
+        },
+        {
+          "name": "ListDetailPaneScaffoldSampleWithExtraPaneLevitatedAsDialog",
+          "label": "List Detail Pane Scaffold With Extra Pane Levitated As Dialog",
+          "status": "missing",
+          "note": "No third pane with independent placement or levitation in the two-pane Day layout."
+        },
+        {
+          "name": "SupportingPaneScaffoldSample",
+          "label": "Supporting Pane Scaffold",
+          "status": "partial",
+          "note": "The example changes pane layout with window width. It omits hinge placement and the AndroidX navigation stack."
+        },
+        {
+          "name": "SupportingPaneScaffoldSampleWithExtraPaneLevitatedAsBottomSheet",
+          "label": "Supporting Pane Scaffold With Extra Pane Levitated As Bottom Sheet",
+          "status": "missing",
+          "note": "No third pane with independent placement or levitation in the two-pane Day layout."
+        },
+        {
+          "name": "ListDetailWithNavigation2Sample",
+          "label": "List Detail With Navigation2",
+          "status": "partial",
+          "note": "The example changes pane layout with window width. It omits hinge placement and the AndroidX navigation stack."
+        },
+        {
+          "name": "ListDetailWithNavigation3Sample",
+          "label": "List Detail With Navigation3",
+          "status": "partial",
+          "note": "The example changes pane layout with window width. It omits hinge placement and the AndroidX navigation stack."
+        }
+      ]
+    },
+    {
+      "group": "Badge",
+      "title": "Badge",
+      "key": "BadgeExamples",
+      "examples": [
+        {
+          "name": "NavigationBarItemWithBadge",
+          "label": "Navigation Bar Item With Badge",
+          "status": "composed",
+          "note": "A dot and two count labels overlay star buttons. Placement uses app layout."
+        }
+      ]
+    },
+    {
+      "group": "BottomAppBars",
+      "title": "Bottom App Bar",
+      "key": "BottomAppBarsExamples",
+      "examples": [
+        {
+          "name": "SimpleBottomAppBar",
+          "label": "Simple Bottom App Bar",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "BottomAppBarWithFAB",
+          "label": "Bottom App Bar With FAB",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "BottomAppBarWithOverflow",
+          "label": "Bottom App Bar With Overflow",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "ExitAlwaysBottomAppBar",
+          "label": "Exit Always Bottom App Bar",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitAlwaysBottomAppBarSpacedAround",
+          "label": "Exit Always Bottom App Bar Spaced Around",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitAlwaysBottomAppBarSpacedBetween",
+          "label": "Exit Always Bottom App Bar Spaced Between",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitAlwaysBottomAppBarSpacedEvenly",
+          "label": "Exit Always Bottom App Bar Spaced Evenly",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitAlwaysBottomAppBarFixed",
+          "label": "Exit Always Bottom App Bar Fixed",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitAlwaysBottomAppBarFixedVibrant",
+          "label": "Exit Always Bottom App Bar Fixed Vibrant",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        }
+      ]
+    },
+    {
+      "group": "BottomSheets",
+      "title": "Bottom Sheet",
+      "key": "BottomSheetExamples",
+      "examples": [
+        {
+          "name": "ModalBottomSheetSample",
+          "label": "Modal Bottom Sheet",
+          "status": "partial",
+          "note": "Half and large covers present a field and scrolling items. Detents, drag behavior and backdrop dismissal depend on the toolkit."
+        },
+        {
+          "name": "SimpleBottomSheetScaffoldSample",
+          "label": "Simple Bottom Sheet Scaffold",
+          "status": "missing",
+          "note": "No persistent sheet scaffold with draggable anchors and coordinated nested scrolling."
+        },
+        {
+          "name": "BottomSheetScaffoldNestedScrollSample",
+          "label": "Bottom Sheet Scaffold Nested Scroll",
+          "status": "missing",
+          "note": "No persistent sheet scaffold with draggable anchors and coordinated nested scrolling."
+        }
+      ]
+    },
+    {
+      "group": "Buttons",
+      "title": "Buttons",
+      "key": "ButtonsExamples",
+      "examples": [
+        {
+          "name": "ButtonSample",
+          "label": "Button",
+          "status": "built_in",
+          "note": "Native button with the sample’s label and optional icon. The reference tap has no side effect."
+        },
+        {
+          "name": "ButtonWithAnimatedShapeSample",
+          "label": "Button With Animated Shape",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "SquareButtonSample",
+          "label": "Square Button",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "SmallButtonSample",
+          "label": "Small Button",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "ElevatedButtonSample",
+          "label": "Elevated Button",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "ElevatedButtonWithAnimatedShapeSample",
+          "label": "Elevated Button With Animated Shape",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "FilledTonalButtonSample",
+          "label": "Filled Tonal Button",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "FilledTonalButtonWithAnimatedShapeSample",
+          "label": "Filled Tonal Button With Animated Shape",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "OutlinedButtonSample",
+          "label": "Outlined Button",
+          "status": "built_in",
+          "note": "Native button with the sample’s label and optional icon. The reference tap has no side effect."
+        },
+        {
+          "name": "OutlinedButtonWithAnimatedShapeSample",
+          "label": "Outlined Button With Animated Shape",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "TextButtonSample",
+          "label": "Text Button",
+          "status": "built_in",
+          "note": "Native button with the sample’s label and optional icon. The reference tap has no side effect."
+        },
+        {
+          "name": "TextButtonWithAnimatedShapeSample",
+          "label": "Text Button With Animated Shape",
+          "status": "partial",
+          "note": "Native button with the nearest style or size. Day does not expose the matching Material shape, elevation or motion tokens."
+        },
+        {
+          "name": "ButtonWithIconSample",
+          "label": "Button With Icon",
+          "status": "built_in",
+          "note": "Native button with the sample’s label and optional icon. The reference tap has no side effect."
+        },
+        {
+          "name": "XSmallButtonWithIconSample",
+          "label": "X Small Button With Icon",
+          "status": "partial",
+          "note": "Android sizes the pencil, label and pill with custom Day button content. UIKit uses its native button and symbol. These sizes are not built-in Day presets."
+        },
+        {
+          "name": "MediumButtonWithIconSample",
+          "label": "Medium Button With Icon",
+          "status": "partial",
+          "note": "Android sizes the pencil, label and pill with custom Day button content. UIKit uses its native button and symbol. These sizes are not built-in Day presets."
+        },
+        {
+          "name": "LargeButtonWithIconSample",
+          "label": "Large Button With Icon",
+          "status": "partial",
+          "note": "Android sizes the pencil, label and pill with custom Day button content. UIKit uses its native button and symbol. These sizes are not built-in Day presets."
+        },
+        {
+          "name": "XLargeButtonWithIconSample",
+          "label": "X Large Button With Icon",
+          "status": "partial",
+          "note": "Android sizes the pencil, label and pill with custom Day button content. UIKit uses its native button and symbol. These sizes are not built-in Day presets."
+        }
+      ]
+    },
+    {
+      "group": "ButtonGroups",
+      "title": "Button Groups",
+      "key": "ButtonGroupsExamples",
+      "examples": [
+        {
+          "name": "ButtonGroupSample",
+          "label": "Button Group",
+          "status": "composed",
+          "note": "Independent buttons share a row or column. No connected shape animation or automatic overflow."
+        },
+        {
+          "name": "ButtonGroupWithCustomItemSample",
+          "label": "Button Group With Custom Item",
+          "status": "composed",
+          "note": "Independent buttons share a row or column. No connected shape animation or automatic overflow."
+        },
+        {
+          "name": "SingleSelectConnectedButtonGroupSample",
+          "label": "Single Select Connected Button Group",
+          "status": "built_in",
+          "note": "A segmented picker owns exclusive selection."
+        },
+        {
+          "name": "MultiSelectConnectedButtonGroupSample",
+          "label": "Multi Select Connected Button Group",
+          "status": "composed",
+          "note": "Independent buttons share a row or column. No connected shape animation or automatic overflow."
+        },
+        {
+          "name": "VerticalButtonGroupSample",
+          "label": "Vertical Button Group",
+          "status": "composed",
+          "note": "Independent buttons share a row or column. No connected shape animation or automatic overflow."
+        }
+      ]
+    },
+    {
+      "group": "Card",
+      "title": "Card",
+      "key": "CardExamples",
+      "examples": [
+        {
+          "name": "CardSample",
+          "label": "Card",
+          "status": "composed",
+          "note": "A rounded container supplies fill, border, shadow and optional tap handling."
+        },
+        {
+          "name": "ClickableCardSample",
+          "label": "Clickable Card",
+          "status": "composed",
+          "note": "A rounded container supplies fill, border, shadow and optional tap handling."
+        },
+        {
+          "name": "ElevatedCardSample",
+          "label": "Elevated Card",
+          "status": "composed",
+          "note": "A rounded container supplies fill, border, shadow and optional tap handling."
+        },
+        {
+          "name": "ClickableElevatedCardSample",
+          "label": "Clickable Elevated Card",
+          "status": "composed",
+          "note": "A rounded container supplies fill, border, shadow and optional tap handling."
+        },
+        {
+          "name": "OutlinedCardSample",
+          "label": "Outlined Card",
+          "status": "composed",
+          "note": "A rounded container supplies fill, border, shadow and optional tap handling."
+        },
+        {
+          "name": "ClickableOutlinedCardSample",
+          "label": "Clickable Outlined Card",
+          "status": "composed",
+          "note": "A rounded container supplies fill, border, shadow and optional tap handling."
+        }
+      ]
+    },
+    {
+      "group": "Carousel",
+      "title": "Carousel",
+      "key": "CarouselExamples",
+      "examples": [
+        {
+          "name": "HorizontalMultiBrowseCarouselSample",
+          "label": "Horizontal Multi Browse Carousel",
+          "status": "partial",
+          "note": "Swipe between the same images in a pager. It lacks Material keylines, resizing and partially visible neighbors."
+        },
+        {
+          "name": "HorizontalUncontainedCarouselSample",
+          "label": "Horizontal Uncontained Carousel",
+          "status": "partial",
+          "note": "Swipe between the same images in a pager. It lacks Material keylines, resizing and partially visible neighbors."
+        },
+        {
+          "name": "HorizontalCenteredHeroCarouselSample",
+          "label": "Horizontal Centered Hero Carousel",
+          "status": "partial",
+          "note": "Swipe between the same images in a pager. It lacks Material keylines, resizing and partially visible neighbors."
+        },
+        {
+          "name": "CarouselParallaxScrollEffectRowSample",
+          "label": "Carousel Parallax Scroll Effect Row",
+          "status": "missing",
+          "note": "No matching per-item carousel transform or parallax grid."
+        },
+        {
+          "name": "CarouselParallaxScrollEffectHorizontalGridSample",
+          "label": "Carousel Parallax Scroll Effect Horizontal Grid",
+          "status": "missing",
+          "note": "No matching per-item carousel transform or parallax grid."
+        },
+        {
+          "name": "FadingHorizontalMultiBrowseCarouselSample",
+          "label": "Fading Horizontal Multi Browse Carousel",
+          "status": "missing",
+          "note": "No matching per-item carousel transform or parallax grid."
+        },
+        {
+          "name": "CarouselWithShowAllButtonSample",
+          "label": "Carousel With Show All Button",
+          "status": "partial",
+          "note": "Swipe between the same images in a pager. It lacks Material keylines, resizing and partially visible neighbors."
+        }
+      ]
+    },
+    {
+      "group": "Checkboxes",
+      "title": "Checkboxes",
+      "key": "CheckboxesExamples",
+      "examples": [
+        {
+          "name": "CheckboxSample",
+          "label": "Checkbox",
+          "status": "built_in",
+          "note": "Native Boolean toggle with checkbox style. Android shows a checkbox and UIKit shows a switch."
+        },
+        {
+          "name": "CheckboxWithTextSample",
+          "label": "Checkbox With Text",
+          "status": "built_in",
+          "note": "Native Boolean toggle with checkbox style. Android shows a checkbox and UIKit shows a switch."
+        },
+        {
+          "name": "CheckboxRoundedStrokesSample",
+          "label": "Checkbox Rounded Strokes",
+          "status": "partial",
+          "note": "The toolkit controls stroke shape. UIKit uses a switch."
+        },
+        {
+          "name": "TriStateCheckboxSample",
+          "label": "Tri State Checkbox",
+          "status": "missing",
+          "note": "A Day toggle binds a Boolean. It cannot represent the mixed state of a parent checkbox."
+        },
+        {
+          "name": "TriStateCheckboxRoundedStrokesSample",
+          "label": "Tri State Checkbox Rounded Strokes",
+          "status": "missing",
+          "note": "A Day toggle binds a Boolean. It cannot represent the mixed state of a parent checkbox."
+        }
+      ]
+    },
+    {
+      "group": "Chips",
+      "title": "Chips",
+      "key": "ChipsExamples",
+      "examples": [
+        {
+          "name": "AssistChipSample",
+          "label": "Assist Chip",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "ElevatedAssistChipSample",
+          "label": "Elevated Assist Chip",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "FilterChipSample",
+          "label": "Filter Chip",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "FilterChipWithCornerMorphingSample",
+          "label": "Filter Chip With Corner Morphing",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "ElevatedFilterChipSample",
+          "label": "Elevated Filter Chip",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "ElevatedFilterChipWithCornerMorphingSample",
+          "label": "Elevated Filter Chip With Corner Morphing",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "FilterChipWithLeadingIconSample",
+          "label": "Filter Chip With Leading Icon",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "FilterChipWithTrailingIconSample",
+          "label": "Filter Chip With Trailing Icon",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "FilterChipWithCustomSpacingSample",
+          "label": "Filter Chip With Custom Spacing",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "InputChipSample",
+          "label": "Input Chip",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "InputChipWithAvatarSample",
+          "label": "Input Chip With Avatar",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "InputChipWithCornerMorphingSample",
+          "label": "Input Chip With Corner Morphing",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "SuggestionChipSample",
+          "label": "Suggestion Chip",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "ElevatedSuggestionChipSample",
+          "label": "Elevated Suggestion Chip",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "ChipGroupSingleLineSample",
+          "label": "Chip Group Single Line",
+          "status": "composed",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        },
+        {
+          "name": "ChipGroupReflowSample",
+          "label": "Chip Group Reflow",
+          "status": "partial",
+          "note": "Buttons compose the chips and selection. Groups use horizontal scrolling or row wrapping. Material roles, avatar treatment and motion differ."
+        }
+      ]
+    },
+    {
+      "group": "DatePickers",
+      "title": "Date pickers",
+      "key": "DatePickerExamples",
+      "examples": [
+        {
+          "name": "DatePickerSample",
+          "label": "Date Picker",
+          "status": "built_in",
+          "note": "One date drives an inline calendar or the platform’s compact chooser."
+        },
+        {
+          "name": "DatePickerDialogSample",
+          "label": "Date Picker Dialog",
+          "status": "built_in",
+          "note": "One date drives an inline calendar or the platform’s compact chooser."
+        },
+        {
+          "name": "DatePickerWithDateSelectableDatesSample",
+          "label": "Date Picker With Date Selectable Dates",
+          "status": "partial",
+          "note": "Native date selection supports min and max. No explicit text mode or arbitrary disabled-day predicate here."
+        },
+        {
+          "name": "DateInputSample",
+          "label": "Date Input",
+          "status": "partial",
+          "note": "Native date selection supports min and max. No explicit text mode or arbitrary disabled-day predicate here."
+        },
+        {
+          "name": "DateRangePickerSample",
+          "label": "Date Range Picker",
+          "status": "missing",
+          "note": "No single calendar with two endpoints, range highlighting and range selection."
+        }
+      ]
+    },
+    {
+      "group": "Dialogs",
+      "title": "Dialogs",
+      "key": "DialogExamples",
+      "examples": [
+        {
+          "name": "AlertDialogSample",
+          "label": "Alert Dialog",
+          "status": "built_in",
+          "note": "Native alert with confirmation and cancellation."
+        },
+        {
+          "name": "AlertDialogWithIconSample",
+          "label": "Alert Dialog With Icon",
+          "status": "partial",
+          "note": "The alert exposes a title, message and actions. Its native layout omits custom dialog content."
+        },
+        {
+          "name": "BasicAlertDialogSample",
+          "label": "Basic Alert Dialog",
+          "status": "partial",
+          "note": "The alert exposes a title, message and actions. Its native layout omits custom dialog content."
+        }
+      ]
+    },
+    {
+      "group": "ExtendedFloatingActionButton",
+      "title": "Extended FAB",
+      "key": "ExtendedFABExamples",
+      "examples": [
+        {
+          "name": "ExtendedFloatingActionButtonSample",
+          "label": "Extended Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "SmallExtendedFloatingActionButtonSample",
+          "label": "Small Extended Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "MediumExtendedFloatingActionButtonSample",
+          "label": "Medium Extended Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "LargeExtendedFloatingActionButtonSample",
+          "label": "Large Extended Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "ExtendedFloatingActionButtonTextSample",
+          "label": "Extended Floating Action Button Text",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "SmallExtendedFloatingActionButtonTextSample",
+          "label": "Small Extended Floating Action Button Text",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "MediumExtendedFloatingActionButtonTextSample",
+          "label": "Medium Extended Floating Action Button Text",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "LargeExtendedFloatingActionButtonTextSample",
+          "label": "Large Extended Floating Action Button Text",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "AnimatedExtendedFloatingActionButtonSample",
+          "label": "Animated Extended Floating Action Button",
+          "status": "partial",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "SmallAnimatedExtendedFloatingActionButtonSample",
+          "label": "Small Animated Extended Floating Action Button",
+          "status": "partial",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "MediumAnimatedExtendedFloatingActionButtonSample",
+          "label": "Medium Animated Extended Floating Action Button",
+          "status": "partial",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "LargeAnimatedExtendedFloatingActionButtonSample",
+          "label": "Large Animated Extended Floating Action Button",
+          "status": "partial",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        }
+      ]
+    },
+    {
+      "group": "FloatingActionButtons",
+      "title": "Floating action buttons",
+      "key": "FloatingActionButtonsExamples",
+      "examples": [
+        {
+          "name": "FloatingActionButtonSample",
+          "label": "Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "LargeFloatingActionButtonSample",
+          "label": "Large Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "AnimatedFloatingActionButtonSample",
+          "label": "Animated Floating Action Button",
+          "status": "partial",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "MediumFloatingActionButtonSample",
+          "label": "Medium Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        },
+        {
+          "name": "SmallFloatingActionButtonSample",
+          "label": "Small Floating Action Button",
+          "status": "composed",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        }
+      ]
+    },
+    {
+      "group": "FloatingActionButtonMenu",
+      "title": "FAB Menu",
+      "key": "FloatingActionButtonMenuExamples",
+      "examples": [
+        {
+          "name": "FloatingActionButtonMenuSample",
+          "label": "Floating Action Button Menu",
+          "status": "partial",
+          "note": "A floating button uses a rounded surface and shadow. The app owns expansion and placement. Material motion is absent."
+        }
+      ]
+    },
+    {
+      "group": "FloatingToolbars",
+      "title": "Floating Toolbar",
+      "key": "FloatingToolbarsExamples",
+      "examples": [
+        {
+          "name": "ExpandableHorizontalFloatingToolbarSample",
+          "label": "Expandable Horizontal Floating Toolbar",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "OverflowingHorizontalFloatingToolbarSample",
+          "label": "Overflowing Horizontal Floating Toolbar",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "ScrollableHorizontalFloatingToolbarSample",
+          "label": "Scrollable Horizontal Floating Toolbar",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "ExpandableVerticalFloatingToolbarSample",
+          "label": "Expandable Vertical Floating Toolbar",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "OverflowingVerticalFloatingToolbarSample",
+          "label": "Overflowing Vertical Floating Toolbar",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "ScrollableVerticalFloatingToolbarSample",
+          "label": "Scrollable Vertical Floating Toolbar",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "HorizontalFloatingToolbarWithFabSample",
+          "label": "Horizontal Floating Toolbar With Fab",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "CenteredHorizontalFloatingToolbarWithFabSample",
+          "label": "Centered Horizontal Floating Toolbar With Fab",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "HorizontalFloatingToolbarAsScaffoldFabSample",
+          "label": "Horizontal Floating Toolbar As Scaffold Fab",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "VerticalFloatingToolbarWithFabSample",
+          "label": "Vertical Floating Toolbar With Fab",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        },
+        {
+          "name": "CenteredVerticalFloatingToolbarWithFabSample",
+          "label": "Centered Vertical Floating Toolbar With Fab",
+          "status": "partial",
+          "note": "An app-positioned action strip supports expansion. It lacks scroll coupling and automatic overflow."
+        }
+      ]
+    },
+    {
+      "group": "IconButtons",
+      "title": "Icon buttons",
+      "key": "IconButtonExamples",
+      "examples": [
+        {
+          "name": "IconButtonSample",
+          "label": "Icon Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "TintedIconButtonSample",
+          "label": "Tinted Icon Button",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "IconToggleButtonSample",
+          "label": "Icon Toggle Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "FilledIconButtonSample",
+          "label": "Filled Icon Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "FilledIconToggleButtonSample",
+          "label": "Filled Icon Toggle Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "FilledTonalIconButtonSample",
+          "label": "Filled Tonal Icon Button",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "FilledTonalIconToggleButtonSample",
+          "label": "Filled Tonal Icon Toggle Button",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "OutlinedIconButtonSample",
+          "label": "Outlined Icon Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "OutlinedIconToggleButtonSample",
+          "label": "Outlined Icon Toggle Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "OutlinedIconToggleButtonWithAnimatedShapeSample",
+          "label": "Outlined Icon Toggle Button With Animated Shape",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "XSmallNarrowSquareIconButtonsSample",
+          "label": "X Small Narrow Square Icon Buttons",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "MediumRoundWideIconButtonSample",
+          "label": "Medium Round Wide Icon Button",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "LargeRoundUniformOutlinedIconButtonSample",
+          "label": "Large Round Uniform Outlined Icon Button",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        }
+      ]
+    },
+    {
+      "group": "Lists",
+      "title": "Lists",
+      "key": "ListsExamples",
+      "examples": [
+        {
+          "name": "StandardListItems",
+          "label": "Standard List Items",
+          "status": "composed",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "SegmentedListItems",
+          "label": "Segmented List Items",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "ClickableListItemSample",
+          "label": "Clickable List Item",
+          "status": "composed",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "ClickableListItemWithClickableChildSample",
+          "label": "Clickable List Item With Clickable Child",
+          "status": "composed",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "SingleSelectionListItemSample",
+          "label": "Single Selection List Item",
+          "status": "composed",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "MultiSelectionListItemSample",
+          "label": "Multi Selection List Item",
+          "status": "composed",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "ListItemWithModeChangeOnLongClickSample",
+          "label": "List Item With Mode Change On Long Click",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "SingleSelectionSegmentedListItemSample",
+          "label": "Single Selection Segmented List Item",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "MultiSelectionSegmentedListItemSample",
+          "label": "Multi Selection Segmented List Item",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "SegmentedListItemWithExpansionSample",
+          "label": "Segmented List Item With Expansion",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "LegacyOneLineListItem",
+          "label": "Legacy One Line List Item",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "LegacyTwoLineListItem",
+          "label": "Legacy Two Line List Item",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "LegacyThreeLineListItemWithOverlineAndSupporting",
+          "label": "Legacy Three Line List Item With Overline And Supporting",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        },
+        {
+          "name": "LegacyThreeLineListItemWithExtendedSupporting",
+          "label": "Legacy Three Line List Item With Extended Supporting",
+          "status": "partial",
+          "note": "Rows combine selections, text and actions. The app owns interaction modes and spacing. Material list tokens differ."
+        }
+      ]
+    },
+    {
+      "group": "LoadingIndicators",
+      "title": "Loading indicators",
+      "key": "LoadingIndicatorsExamples",
+      "examples": [
+        {
+          "name": "LoadingIndicatorSample",
+          "label": "Loading Indicator",
+          "status": "partial",
+          "note": "A spinner or progress bar provides feedback. Material’s morphing polygon and container are absent."
+        },
+        {
+          "name": "ContainedLoadingIndicatorSample",
+          "label": "Contained Loading Indicator",
+          "status": "partial",
+          "note": "A spinner or progress bar provides feedback. Material’s morphing polygon and container are absent."
+        },
+        {
+          "name": "DeterminateLoadingIndicatorSample",
+          "label": "Determinate Loading Indicator",
+          "status": "partial",
+          "note": "A spinner or progress bar provides feedback. Material’s morphing polygon and container are absent."
+        },
+        {
+          "name": "DeterminateContainedLoadingIndicatorSample",
+          "label": "Determinate Contained Loading Indicator",
+          "status": "partial",
+          "note": "A spinner or progress bar provides feedback. Material’s morphing polygon and container are absent."
+        },
+        {
+          "name": "LoadingIndicatorPullToRefreshSample",
+          "label": "Loading Indicator Pull To Refresh",
+          "status": "partial",
+          "note": "A spinner or progress bar provides feedback. Material’s morphing polygon and container are absent."
+        }
+      ]
+    },
+    {
+      "group": "Menus",
+      "title": "Menus",
+      "key": "MenusExamples",
+      "examples": [
+        {
+          "name": "MenuSample",
+          "label": "Menu",
+          "status": "built_in",
+          "note": "Native menu, nested submenu or exposed picker."
+        },
+        {
+          "name": "GroupedMenuSample",
+          "label": "Grouped Menu",
+          "status": "partial",
+          "note": "Native menu or editable picker with toolkit-managed filtering, section layout and scroll position."
+        },
+        {
+          "name": "MenuWithCascadingMenusSample",
+          "label": "Menu With Cascading Menus",
+          "status": "built_in",
+          "note": "Native menu, nested submenu or exposed picker."
+        },
+        {
+          "name": "MenuWithScrollStateSample",
+          "label": "Menu With Scroll State",
+          "status": "partial",
+          "note": "Native menu or editable picker with toolkit-managed filtering, section layout and scroll position."
+        },
+        {
+          "name": "ExposedDropdownMenuSample",
+          "label": "Exposed Dropdown Menu",
+          "status": "built_in",
+          "note": "Native menu, nested submenu or exposed picker."
+        },
+        {
+          "name": "EditableExposedDropdownMenuSample",
+          "label": "Editable Exposed Dropdown Menu",
+          "status": "partial",
+          "note": "Native menu or editable picker with toolkit-managed filtering, section layout and scroll position."
+        },
+        {
+          "name": "MultiAutocompleteExposedDropdownMenuSample",
+          "label": "Multi Autocomplete Exposed Dropdown Menu",
+          "status": "missing",
+          "note": "No token-aware multi-selection autocomplete in the standard picker."
+        }
+      ]
+    },
+    {
+      "group": "NavigationBar",
+      "title": "Navigation bar",
+      "key": "NavigationBarExamples",
+      "examples": [
+        {
+          "name": "ShortNavigationBarSample",
+          "label": "Short Navigation Bar",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "ShortNavigationBarWithHorizontalItemsSample",
+          "label": "Short Navigation Bar With Horizontal Items",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "NavigationBarSample",
+          "label": "Navigation Bar",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        }
+      ]
+    },
+    {
+      "group": "NavigationDrawer",
+      "title": "Navigation drawer",
+      "key": "NavigationDrawerExamples",
+      "examples": [
+        {
+          "name": "ModalNavigationDrawerSample",
+          "label": "Modal Navigation Drawer",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "PermanentNavigationDrawerSample",
+          "label": "Permanent Navigation Drawer",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "DismissibleNavigationDrawerSample",
+          "label": "Dismissible Navigation Drawer",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        }
+      ]
+    },
+    {
+      "group": "NavigationRail",
+      "title": "Navigation rail",
+      "key": "NavigationRailExamples",
+      "examples": [
+        {
+          "name": "WideNavigationRailResponsiveSample",
+          "label": "Wide Navigation Rail Responsive",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "ModalWideNavigationRailSample",
+          "label": "Modal Wide Navigation Rail",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "DismissibleModalWideNavigationRailSample",
+          "label": "Dismissible Modal Wide Navigation Rail",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "WideNavigationRailCollapsedSample",
+          "label": "Wide Navigation Rail Collapsed",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "WideNavigationRailExpandedSample",
+          "label": "Wide Navigation Rail Expanded",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "WideNavigationRailArrangementsSample",
+          "label": "Wide Navigation Rail Arrangements",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "NavigationRailSample",
+          "label": "Navigation Rail",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "NavigationRailBottomAlignSample",
+          "label": "Navigation Rail Bottom Align",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        }
+      ]
+    },
+    {
+      "group": "NavigationSuiteScaffold",
+      "title": "Navigation Suite Scaffold",
+      "key": "NavigationSuiteScaffoldExamples",
+      "examples": [
+        {
+          "name": "NavigationSuiteScaffoldSample",
+          "label": "Navigation Suite Scaffold",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        },
+        {
+          "name": "NavigationSuiteScaffoldCustomConfigSample",
+          "label": "Navigation Suite Scaffold Custom Config",
+          "status": "composed",
+          "note": "App-managed destinations and selection use rows and columns as in Reply. No built-in Material suite or drawer gestures."
+        }
+      ]
+    },
+    {
+      "group": "ProgressIndicators",
+      "title": "Progress indicators",
+      "key": "ProgressIndicatorsExamples",
+      "examples": [
+        {
+          "name": "LinearProgressIndicatorSample",
+          "label": "Linear Progress Indicator",
+          "status": "built_in",
+          "note": "Native progress bar or activity spinner."
+        },
+        {
+          "name": "LinearWavyProgressIndicatorSample",
+          "label": "Linear Wavy Progress Indicator",
+          "status": "partial",
+          "note": "Day has a determinate bar and an indeterminate spinner. This exact track style or shape is unavailable."
+        },
+        {
+          "name": "IndeterminateLinearProgressIndicatorSample",
+          "label": "Indeterminate Linear Progress Indicator",
+          "status": "partial",
+          "note": "Day has a determinate bar and an indeterminate spinner. This exact track style or shape is unavailable."
+        },
+        {
+          "name": "IndeterminateLinearWavyProgressIndicatorSample",
+          "label": "Indeterminate Linear Wavy Progress Indicator",
+          "status": "partial",
+          "note": "Day has a determinate bar and an indeterminate spinner. This exact track style or shape is unavailable."
+        },
+        {
+          "name": "CircularProgressIndicatorSample",
+          "label": "Circular Progress Indicator",
+          "status": "partial",
+          "note": "Day has a determinate bar and an indeterminate spinner. This exact track style or shape is unavailable."
+        },
+        {
+          "name": "CircularWavyProgressIndicatorSample",
+          "label": "Circular Wavy Progress Indicator",
+          "status": "partial",
+          "note": "Day has a determinate bar and an indeterminate spinner. This exact track style or shape is unavailable."
+        },
+        {
+          "name": "IndeterminateCircularProgressIndicatorSample",
+          "label": "Indeterminate Circular Progress Indicator",
+          "status": "built_in",
+          "note": "Native progress bar or activity spinner."
+        },
+        {
+          "name": "IndeterminateCircularWavyProgressIndicatorSample",
+          "label": "Indeterminate Circular Wavy Progress Indicator",
+          "status": "partial",
+          "note": "Day has a determinate bar and an indeterminate spinner. This exact track style or shape is unavailable."
+        }
+      ]
+    },
+    {
+      "group": "PullToRefreshIndicators",
+      "title": "Pull-to-Refresh Indicator",
+      "key": "PullToRefreshExamples",
+      "examples": [
+        {
+          "name": "PullToRefreshSample",
+          "label": "Pull To Refresh",
+          "status": "built_in",
+          "note": "Native pull gesture and refresh state. The platform owns the indicator and pull physics."
+        },
+        {
+          "name": "PullToRefreshWithLoadingIndicatorSample",
+          "label": "Pull To Refresh With Loading Indicator",
+          "status": "partial",
+          "note": "Native pull gesture and refresh state. The platform owns the indicator and pull physics."
+        },
+        {
+          "name": "PullToRefreshScalingSample",
+          "label": "Pull To Refresh Scaling",
+          "status": "partial",
+          "note": "Native pull gesture and refresh state. The platform owns the indicator and pull physics."
+        },
+        {
+          "name": "PullToRefreshSampleCustomState",
+          "label": "Pull To Refresh Custom State",
+          "status": "partial",
+          "note": "Native pull gesture and refresh state. The platform owns the indicator and pull physics."
+        },
+        {
+          "name": "PullToRefreshViewModelSample",
+          "label": "Pull To Refresh View Model",
+          "status": "partial",
+          "note": "Native pull gesture and refresh state. The platform owns the indicator and pull physics."
+        },
+        {
+          "name": "PullToRefreshCustomIndicatorWithDefaultTransform",
+          "label": "Pull To Refresh Custom Indicator With Default Transform",
+          "status": "partial",
+          "note": "Native pull gesture and refresh state. The platform owns the indicator and pull physics."
+        }
+      ]
+    },
+    {
+      "group": "RadioButtons",
+      "title": "Radio buttons",
+      "key": "RadioButtonsExamples",
+      "examples": [
+        {
+          "name": "RadioButtonSample",
+          "label": "Radio Button",
+          "status": "composed",
+          "note": "Two icon buttons share an exclusive selection. They lack the native radio group role."
+        },
+        {
+          "name": "RadioGroupSample",
+          "label": "Radio Group",
+          "status": "built_in",
+          "note": "An inline picker binds one selection. The platform chooses the indicator."
+        }
+      ]
+    },
+    {
+      "group": "ScrollField",
+      "title": "Scroll field",
+      "key": "ScrollFieldExamples",
+      "examples": [
+        {
+          "name": "ScrollFieldSample",
+          "label": "Scroll Field",
+          "status": "missing",
+          "note": "No editable scroll field with snapping, overshoot and fling physics."
+        },
+        {
+          "name": "TimeScrollFieldSample",
+          "label": "Time Scroll Field",
+          "status": "missing",
+          "note": "No editable scroll field with snapping, overshoot and fling physics."
+        },
+        {
+          "name": "UnitScrollFieldSample",
+          "label": "Unit Scroll Field",
+          "status": "missing",
+          "note": "No editable scroll field with snapping, overshoot and fling physics."
+        },
+        {
+          "name": "OvershootScrollFieldSample",
+          "label": "Overshoot Scroll Field",
+          "status": "missing",
+          "note": "No editable scroll field with snapping, overshoot and fling physics."
+        },
+        {
+          "name": "FlingScrollFieldSample",
+          "label": "Fling Scroll Field",
+          "status": "missing",
+          "note": "No editable scroll field with snapping, overshoot and fling physics."
+        }
+      ]
+    },
+    {
+      "group": "SearchBars",
+      "title": "Search bars",
+      "key": "SearchBarExamples",
+      "examples": [
+        {
+          "name": "SimpleSearchBarSample",
+          "label": "Simple Search Bar",
+          "status": "built_in",
+          "note": "Native search with the sample’s ten suggestions. The app supplies the results layout and does not reproduce Material scaffold motion."
+        },
+        {
+          "name": "FullScreenSearchBarScaffoldSample",
+          "label": "Full Screen Search Bar Scaffold",
+          "status": "partial",
+          "note": "Native search with the sample’s ten suggestions. The app supplies the results layout and does not reproduce Material scaffold motion."
+        },
+        {
+          "name": "DockedSearchBarScaffoldSample",
+          "label": "Docked Search Bar Scaffold",
+          "status": "partial",
+          "note": "Native search with the sample’s ten suggestions. The app supplies the results layout and does not reproduce Material scaffold motion."
+        }
+      ]
+    },
+    {
+      "group": "SegmentedButtons",
+      "title": "Segmented Button",
+      "key": "SegmentedButtonExamples",
+      "examples": [
+        {
+          "name": "SegmentedButtonSingleSelectSample",
+          "label": "Segmented Button Single Select",
+          "status": "built_in",
+          "note": "A segmented picker binds a single selection."
+        },
+        {
+          "name": "SegmentedButtonMultiSelectSample",
+          "label": "Segmented Button Multi Select",
+          "status": "composed",
+          "note": "Multiple selected buttons. The segmented picker itself binds one selection."
+        }
+      ]
+    },
+    {
+      "group": "Sliders",
+      "title": "Sliders",
+      "key": "SlidersExamples",
+      "examples": [
+        {
+          "name": "SliderSample",
+          "label": "Slider",
+          "status": "built_in",
+          "note": "A native slider binds one value. The optional step snaps the value in Day."
+        },
+        {
+          "name": "StepsSliderSample",
+          "label": "Steps Slider",
+          "status": "built_in",
+          "note": "A native slider binds one value. The optional step snaps the value in Day."
+        },
+        {
+          "name": "SliderWithCustomThumbSample",
+          "label": "Slider With Custom Thumb",
+          "status": "partial",
+          "note": "The standard horizontal slider demonstrates one value. No equivalent custom track, centered origin or vertical axis."
+        },
+        {
+          "name": "SliderWithCustomTrackAndThumbSample",
+          "label": "Slider With Custom Track And Thumb",
+          "status": "partial",
+          "note": "The standard horizontal slider demonstrates one value. No equivalent custom track, centered origin or vertical axis."
+        },
+        {
+          "name": "SliderWithTrackIconsSample",
+          "label": "Slider With Track Icons",
+          "status": "partial",
+          "note": "The standard horizontal slider demonstrates one value. No equivalent custom track, centered origin or vertical axis."
+        },
+        {
+          "name": "CenteredSliderSample",
+          "label": "Centered Slider",
+          "status": "partial",
+          "note": "The standard horizontal slider demonstrates one value. No equivalent custom track, centered origin or vertical axis."
+        },
+        {
+          "name": "VerticalSliderSample",
+          "label": "Vertical Slider",
+          "status": "partial",
+          "note": "The standard horizontal slider demonstrates one value. No equivalent custom track, centered origin or vertical axis."
+        },
+        {
+          "name": "VerticalCenteredSliderSample",
+          "label": "Vertical Centered Slider",
+          "status": "partial",
+          "note": "The standard horizontal slider demonstrates one value. No equivalent custom track, centered origin or vertical axis."
+        },
+        {
+          "name": "RangeSliderSample",
+          "label": "Range Slider",
+          "status": "missing",
+          "note": "The range sets limits for one value. No two independently accessible thumbs or paired-value binding."
+        },
+        {
+          "name": "StepRangeSliderSample",
+          "label": "Step Range Slider",
+          "status": "missing",
+          "note": "The range sets limits for one value. No two independently accessible thumbs or paired-value binding."
+        },
+        {
+          "name": "RangeSliderWithCustomComponents",
+          "label": "Range Slider With Custom Components",
+          "status": "missing",
+          "note": "The range sets limits for one value. No two independently accessible thumbs or paired-value binding."
+        }
+      ]
+    },
+    {
+      "group": "Snackbars",
+      "title": "Snackbars",
+      "key": "SnackbarsExamples",
+      "examples": [
+        {
+          "name": "ScaffoldWithSimpleSnackbar",
+          "label": "Scaffold With Simple Snackbar",
+          "status": "built_in",
+          "note": "Day’s toast presents a short Material snackbar on Android and platform feedback on iOS."
+        },
+        {
+          "name": "ScaffoldWithIndefiniteSnackbar",
+          "label": "Scaffold With Indefinite Snackbar",
+          "status": "partial",
+          "note": "The app composes the message and any action. Day’s toast has no action, duration control or result queue."
+        },
+        {
+          "name": "ScaffoldWithCustomSnackbar",
+          "label": "Scaffold With Custom Snackbar",
+          "status": "partial",
+          "note": "The app composes the message and any action. Day’s toast has no action, duration control or result queue."
+        },
+        {
+          "name": "ScaffoldWithCoroutinesSnackbar",
+          "label": "Scaffold With Coroutines Snackbar",
+          "status": "partial",
+          "note": "The app composes the message and any action. Day’s toast has no action, duration control or result queue."
+        },
+        {
+          "name": "ScaffoldWithMultilineSnackbar",
+          "label": "Scaffold With Multiline Snackbar",
+          "status": "partial",
+          "note": "The app composes the message and any action. Day’s toast has no action, duration control or result queue."
+        }
+      ]
+    },
+    {
+      "group": "SplitButtons",
+      "title": "Split Button",
+      "key": "SplitButtonExamples",
+      "examples": [
+        {
+          "name": "FilledSplitButtonSample",
+          "label": "Filled Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "SplitButtonWithUnCheckableTrailingButtonSample",
+          "label": "Split Button With Un Checkable Trailing Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "SplitButtonWithDropdownMenuSample",
+          "label": "Split Button With Dropdown Menu",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "TonalSplitButtonSample",
+          "label": "Tonal Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "ElevatedSplitButtonSample",
+          "label": "Elevated Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "OutlinedSplitButtonSample",
+          "label": "Outlined Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "SplitButtonWithTextSample",
+          "label": "Split Button With Text",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "SplitButtonWithIconSample",
+          "label": "Split Button With Icon",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "XSmallFilledSplitButtonSample",
+          "label": "X Small Filled Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "MediumFilledSplitButtonSample",
+          "label": "Medium Filled Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "LargeFilledSplitButtonSample",
+          "label": "Large Filled Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        },
+        {
+          "name": "ExtraLargeFilledSplitButtonSample",
+          "label": "Extra Large Filled Split Button",
+          "status": "composed",
+          "note": "Adjacent primary and secondary actions share a row. There is no unified split-button geometry or interaction state."
+        }
+      ]
+    },
+    {
+      "group": "Switches",
+      "title": "Switches",
+      "key": "SwitchExamples",
+      "examples": [
+        {
+          "name": "SwitchSample",
+          "label": "Switch",
+          "status": "built_in",
+          "note": "The native switch binds a Boolean. Its thumb artwork belongs to the platform."
+        },
+        {
+          "name": "SwitchWithThumbIconSample",
+          "label": "Switch With Thumb Icon",
+          "status": "partial",
+          "note": "The native switch binds a Boolean. Its thumb artwork belongs to the platform."
+        }
+      ]
+    },
+    {
+      "group": "Tabs",
+      "title": "Tabs",
+      "key": "TabsExamples",
+      "examples": [
+        {
+          "name": "PrimaryTextTabs",
+          "label": "Primary Text Tabs",
+          "status": "composed",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "PrimaryIconTabs",
+          "label": "Primary Icon Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "SecondaryTextTabs",
+          "label": "Secondary Text Tabs",
+          "status": "composed",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "SecondaryIconTabs",
+          "label": "Secondary Icon Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "TextAndIconTabs",
+          "label": "Text And Icon Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "LeadingIconTabs",
+          "label": "Leading Icon Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "ScrollingPrimaryTextTabs",
+          "label": "Scrolling Primary Text Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "ScrollingSecondaryTextTabs",
+          "label": "Scrolling Secondary Text Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "FancyTabs",
+          "label": "Fancy Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "FancyIndicatorTabs",
+          "label": "Fancy Indicator Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "FancyIndicatorContainerTabs",
+          "label": "Fancy Indicator Container Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        },
+        {
+          "name": "ScrollingFancyIndicatorContainerTabs",
+          "label": "Scrolling Fancy Indicator Container Tabs",
+          "status": "partial",
+          "note": "A selection row changes the caption. Longer strips scroll horizontally. Selected-tab reveal and indicator motion differ."
+        }
+      ]
+    },
+    {
+      "group": "TextFields",
+      "title": "Text fields",
+      "key": "TextFieldsExamples",
+      "examples": [
+        {
+          "name": "ExpressiveTextFieldSample",
+          "label": "Expressive Text Field",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveOutlinedTextFieldSample",
+          "label": "Expressive Outlined Text Field",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveTextFieldWithIcons",
+          "label": "Expressive Text Field With Icons",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveOutlinedTextFieldWithIcons",
+          "label": "Expressive Outlined Text Field With Icons",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveTextFieldWithPlaceholder",
+          "label": "Expressive Text Field With Placeholder",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveOutlinedTextFieldWithPlaceholder",
+          "label": "Expressive Outlined Text Field With Placeholder",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveTextFieldWithPrefixAndSuffix",
+          "label": "Expressive Text Field With Prefix And Suffix",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveOutlinedTextFieldWithPrefixAndSuffix",
+          "label": "Expressive Outlined Text Field With Prefix And Suffix",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveTextFieldWithSupportingText",
+          "label": "Expressive Text Field With Supporting Text",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveOutlinedTextFieldWithSupportingText",
+          "label": "Expressive Outlined Text Field With Supporting Text",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveTextFieldWithErrorState",
+          "label": "Expressive Text Field With Error State",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveOutlinedTextFieldWithErrorState",
+          "label": "Expressive Outlined Text Field With Error State",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressivePasswordTextField",
+          "label": "Expressive Password Text Field",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveOutlinedPasswordTextField",
+          "label": "Expressive Outlined Password Text Field",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "ExpressiveConnectedTextFieldsSample",
+          "label": "Expressive Connected Text Fields",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "SimpleTextFieldSample",
+          "label": "Simple Text Field",
+          "status": "built_in",
+          "note": "Native editable field, secure field or multi-line editor."
+        },
+        {
+          "name": "TextFieldWithInitialValueAndSelection",
+          "label": "Text Field With Initial Value And Selection",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "SimpleOutlinedTextFieldSample",
+          "label": "Simple Outlined Text Field",
+          "status": "built_in",
+          "note": "Native editable field, secure field or multi-line editor."
+        },
+        {
+          "name": "OutlinedTextFieldWithInitialValueAndSelection",
+          "label": "Outlined Text Field With Initial Value And Selection",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "TextFieldWithTransformations",
+          "label": "Text Field With Transformations",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "TextFieldWithIcons",
+          "label": "Text Field With Icons",
+          "status": "built_in",
+          "note": "Native editable field, secure field or multi-line editor."
+        },
+        {
+          "name": "TextFieldWithPlaceholder",
+          "label": "Text Field With Placeholder",
+          "status": "built_in",
+          "note": "Native editable field, secure field or multi-line editor."
+        },
+        {
+          "name": "TextFieldWithPrefixAndSuffix",
+          "label": "Text Field With Prefix And Suffix",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "TextFieldWithErrorState",
+          "label": "Text Field With Error State",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "TextFieldWithSupportingText",
+          "label": "Text Field With Supporting Text",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "DenseTextFieldContentPadding",
+          "label": "Dense Text Field Content Padding",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "PasswordTextField",
+          "label": "Password Text Field",
+          "status": "built_in",
+          "note": "Native editable field, secure field or multi-line editor."
+        },
+        {
+          "name": "TextFieldWithHideKeyboardOnImeAction",
+          "label": "Text Field With Hide Keyboard On Ime Action",
+          "status": "partial",
+          "note": "The native editor uses app-composed decorations and validation where needed. Material label motion, affix layout and input transformations differ."
+        },
+        {
+          "name": "TextArea",
+          "label": "Text Area",
+          "status": "built_in",
+          "note": "Native editable field, secure field or multi-line editor."
+        }
+      ]
+    },
+    {
+      "group": "TimePickers",
+      "title": "Time Picker",
+      "key": "TimePickerExamples",
+      "examples": [
+        {
+          "name": "TimePickerSample",
+          "label": "Time Picker",
+          "status": "built_in",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        },
+        {
+          "name": "TimeInputSample",
+          "label": "Time Input",
+          "status": "partial",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        },
+        {
+          "name": "TimePickerSwitchableSample",
+          "label": "Time Picker Switchable",
+          "status": "partial",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        },
+        {
+          "name": "VibrantTimePickerSample",
+          "label": "Vibrant Time Picker",
+          "status": "partial",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        },
+        {
+          "name": "VibrantTimeInputSample",
+          "label": "Vibrant Time Input",
+          "status": "partial",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        },
+        {
+          "name": "VibrantTimePickerSwitchableSample",
+          "label": "Vibrant Time Picker Switchable",
+          "status": "partial",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        },
+        {
+          "name": "VibrantTimePickerScrollSample",
+          "label": "Vibrant Time Picker Scroll",
+          "status": "partial",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        },
+        {
+          "name": "UncontainedTimePickerSample",
+          "label": "Uncontained Time Picker",
+          "status": "partial",
+          "note": "Native time picker. Dial, keyboard and scrolling modes depend on the platform."
+        }
+      ]
+    },
+    {
+      "group": "ToggleButtons",
+      "title": "ToggleButtons",
+      "key": "ToggleButtonsExamples",
+      "examples": [
+        {
+          "name": "ToggleButtonSample",
+          "label": "Toggle Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "ElevatedToggleButtonSample",
+          "label": "Elevated Toggle Button",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "FilledTonalToggleButtonSample",
+          "label": "Filled Tonal Toggle Button",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "OutlinedToggleButtonSample",
+          "label": "Outlined Toggle Button",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "ToggleButtonWithIconSample",
+          "label": "Toggle Button With Icon",
+          "status": "built_in",
+          "note": "A native button exposes a symbol, accessible title and optional selected state."
+        },
+        {
+          "name": "ToggleButtonWithButtonSizeSample",
+          "label": "Toggle Button With Button Size",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "XSmallToggleButtonWithIconSample",
+          "label": "X Small Toggle Button With Icon",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "MediumToggleButtonWithIconSample",
+          "label": "Medium Toggle Button With Icon",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "LargeToggleButtonWithIconSample",
+          "label": "Large Toggle Button With Icon",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        },
+        {
+          "name": "XLargeToggleButtonWithIconSample",
+          "label": "X Large Toggle Button With Icon",
+          "status": "partial",
+          "note": "Native icon or selection action. Exact shape, sizing and state motion depend on the toolkit."
+        }
+      ]
+    },
+    {
+      "group": "Tooltips",
+      "title": "Tooltips",
+      "key": "TooltipsExamples",
+      "examples": [
+        {
+          "name": "PlainTooltipSample",
+          "label": "Plain Tooltip",
+          "status": "built_in",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithManualInvocationSample",
+          "label": "Plain Tooltip With Manual Invocation",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithCaret",
+          "label": "Plain Tooltip With Caret",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithCaretBelowAnchor",
+          "label": "Plain Tooltip With Caret Below Anchor",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithCaretLeftOfAnchor",
+          "label": "Plain Tooltip With Caret Left Of Anchor",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithCaretRightOfAnchor",
+          "label": "Plain Tooltip With Caret Right Of Anchor",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithCaretStartOfAnchor",
+          "label": "Plain Tooltip With Caret Start Of Anchor",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithCaretEndOfAnchor",
+          "label": "Plain Tooltip With Caret End Of Anchor",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "PlainTooltipWithCustomCaret",
+          "label": "Plain Tooltip With Custom Caret",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "RichTooltipSample",
+          "label": "Rich Tooltip",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "RichTooltipWithManualInvocationSample",
+          "label": "Rich Tooltip With Manual Invocation",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "RichTooltipWithCaretSample",
+          "label": "Rich Tooltip With Caret",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        },
+        {
+          "name": "RichTooltipWithCustomCaretSample",
+          "label": "Rich Tooltip With Custom Caret",
+          "status": "partial",
+          "note": "The anchor has native text help. Rich and manual variants use a popover. Caret placement and dismissal follow the toolkit."
+        }
+      ]
+    },
+    {
+      "group": "TopAppBar",
+      "title": "Top app bar",
+      "key": "TopAppBarExamples",
+      "examples": [
+        {
+          "name": "SimpleTopAppBar",
+          "label": "Simple Top App Bar",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "SimpleTopAppBarWithAdaptiveActions",
+          "label": "Simple Top App Bar With Adaptive Actions",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "SimpleTopAppBarWithSubtitle",
+          "label": "Simple Top App Bar With Subtitle",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "SimpleCenterAlignedTopAppBar",
+          "label": "Simple Center Aligned Top App Bar",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "SimpleTopAppBarWithSubtitleAndCenterAligned",
+          "label": "Simple Top App Bar With Subtitle And Center Aligned",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "PinnedTopAppBar",
+          "label": "Pinned Top App Bar",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "PinnedTopAppBarWithPreScrolledLazyColumn",
+          "label": "Pinned Top App Bar With Pre Scrolled Lazy Column",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "PinnedTopAppBarWithReversedLazyGrid",
+          "label": "Pinned Top App Bar With Reversed Lazy Grid",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "EnterAlwaysTopAppBar",
+          "label": "Enter Always Top App Bar",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "EnterAlwaysTopAppBarWithReverseScrolling",
+          "label": "Enter Always Top App Bar With Reverse Scrolling",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitUntilCollapsedMediumTopAppBar",
+          "label": "Exit Until Collapsed Medium Top App Bar",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitUntilCollapsedMediumFlexibleTopAppBar",
+          "label": "Exit Until Collapsed Medium Flexible Top App Bar",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "MediumFlexibleTopAppBarWithSubtitleAndCenterAligned",
+          "label": "Medium Flexible Top App Bar With Subtitle And Center Aligned",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "ExitUntilCollapsedLargeTopAppBar",
+          "label": "Exit Until Collapsed Large Top App Bar",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "ExitUntilCollapsedLargeFlexibleTopAppBar",
+          "label": "Exit Until Collapsed Large Flexible Top App Bar",
+          "status": "missing",
+          "note": "No equivalent nested-scroll connection for this app bar’s collapse, offset or reveal behavior."
+        },
+        {
+          "name": "LargeFlexibleTopAppBarWithSubtitleAndCenterAligned",
+          "label": "Large Flexible Top App Bar With Subtitle And Center Aligned",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        },
+        {
+          "name": "CustomTwoRowsTopAppBar",
+          "label": "Custom Two Rows Top App Bar",
+          "status": "composed",
+          "note": "A pinned row combines title and actions. The app owns spacing, placement and overflow."
+        }
+      ]
+    },
+    {
+      "group": "Transitions",
+      "title": "Transitions",
+      "key": "TransitionExamples",
+      "examples": [
+        {
+          "name": "HorizontalSharedAxisTransitionSample",
+          "label": "Horizontal Shared Axis Transition",
+          "status": "missing",
+          "note": "No equivalent Material shared-axis or fade-through transition preset. Day supports lower-level animation."
+        },
+        {
+          "name": "FadeThroughTransitionSample",
+          "label": "Fade Through Transition",
+          "status": "missing",
+          "note": "No equivalent Material shared-axis or fade-through transition preset. Day supports lower-level animation."
+        }
+      ]
+    },
+    {
+      "group": "Typography",
+      "title": "Typography",
+      "key": "TypographyExamples",
+      "examples": [
+        {
+          "name": "TypographySample",
+          "label": "Typography",
+          "status": "partial",
+          "note": "System text at several weights and sizes. The Material type scale and custom font are not reproduced."
+        },
+        {
+          "name": "TypographyCustomFontFamilySample",
+          "label": "Typography Custom Font Family",
+          "status": "partial",
+          "note": "System text at several weights and sizes. The Material type scale and custom font are not reproduced."
+        }
+      ]
+    }
+  ]
+}

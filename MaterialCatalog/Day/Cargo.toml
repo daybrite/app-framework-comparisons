@@ -1,0 +1,20 @@
+[package]
+name = "material-catalog-day"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+default = ["mock"]
+mock = ["day/mock"]
+material = ["day/material"]
+uikit = ["day/uikit"]
+
+[lib]
+name = "dayapp"
+
+[dependencies]
+day = { package = "day-app", version = "0.*" }
+
+[build-dependencies]
+day-build = "0.*"
