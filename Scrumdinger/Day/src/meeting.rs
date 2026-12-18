@@ -83,8 +83,7 @@ pub fn view(scrum: Scrum) -> impl Piece {
                 label(move || res::str::number(elapsed.get() as i64).format()).color(accent),
             )),
         ))
-        .align(HAlign::Leading)
-        .spacing(4.),
+        .align(HAlign::Leading),
         spacer(),
         column((
             label(res::str::seconds_remaining())
@@ -96,8 +95,7 @@ pub fn view(scrum: Scrum) -> impl Piece {
                 icon(Icon::Remaining, light),
             )),
         ))
-        .align(HAlign::Trailing)
-        .spacing(4.),
+        .align(HAlign::Trailing),
     ))
     .grow(Dimension::Width);
     let ring = canvas(move |draw, size| {
@@ -137,11 +135,10 @@ pub fn view(scrum: Scrum) -> impl Piece {
             move || label(res::str::is_speaking()).color(accent),
         ),
         icon(Icon::MicOff, light)
-            .padding(Insets::new(16., 0., 0., 0.))
+            .padding(Insets::top(Space::L.points()))
             .background(Color::CLEAR)
             .a11y(|a| a.label(res::str::without_transcription())),
-    ))
-    .spacing(4.);
+    ));
     let footer = when(
         move || current.get() + 1 < schedule.speakers,
         move || {
@@ -156,11 +153,11 @@ pub fn view(scrum: Scrum) -> impl Piece {
                 .color(accent),
                 spacer(),
                 button(res::str::next_speaker())
-                    .content(icon(Icon::Forward, light).padding(Insets::new(13., 10., 13., 10.)))
-                    .action(advance)
-                    // Align the glyph with the trailing edge of the progress bar
-                    // while keeping the full 44-point touch target.
-                    .padding(Insets::new(-11., 0., -11., -10.)),
+                    .image(res::vectors::next)
+                    .icon_only()
+                    .plain()
+                    .icon_tint(accent)
+                    .action(advance),
             ))
             .grow(Dimension::Width)
         },
@@ -181,12 +178,11 @@ pub fn view(scrum: Scrum) -> impl Piece {
         zstack((ring, status)).grow(Dimension::Both),
         footer,
     ))
-    .spacing(8.)
     .grow(Dimension::Both)
-    .padding(16.)
+    .padded()
     .background(theme)
     .corner_radius(16.)
-    .padding(16.)
+    .padded()
     .background(SystemColor::Background)
 }
 
@@ -197,13 +193,13 @@ pub fn history(entry: &Meeting) -> impl Piece + use<> {
     let names = entry.attendees.join(", ");
     let page = scroll(
         column((
-            divider().padding(Insets::new(0., 0., 21., 0.)),
+            divider().padding(Insets::bottom(Space::L.points())),
             label(res::str::attendees()).font(Font::Headline),
             label(names),
         ))
         .align(HAlign::Leading)
         .grow(Dimension::Width)
-        .padding(16.),
+        .padded(),
     )
     .always_bounce();
     page.background(SystemColor::Background)

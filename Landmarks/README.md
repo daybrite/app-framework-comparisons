@@ -47,7 +47,7 @@ NavigationSplitView {
     .navigationTitle("Featured")
 ```
 
-**Day** · [featured.rs](Day/src/featured.rs#L131-L148)
+**Day** · [featured.rs](Day/src/featured.rs#L129-L146)
 
 ```rust
 pub(super) fn gallery(browser: Browser, wide: bool) -> impl Piece {
@@ -103,7 +103,7 @@ struct PageView<Page: View>: View {
     }
 ```
 
-**Day** · [featured.rs](Day/src/featured.rs#L84-L90)
+**Day** · [featured.rs](Day/src/featured.rs#L83-L91)
 
 ```rust
 pager(state, busy, pages, show)
@@ -111,7 +111,7 @@ pager(state, busy, pages, show)
     .aspect_ratio(1.5)
     .overlay_aligned(
         Alignment::BottomTrailing,
-        row(dots).spacing(0.).padding(Insets::new(0., 0., 0., 16.)),
+        row(dots).spacing(0.).padding(Insets::trailing(Space::L.points())),
     )
 ```
 
@@ -146,7 +146,7 @@ VStack(alignment: .leading) {
 .padding(.leading, 15)
 ```
 
-**Day** · [featured.rs](Day/src/featured.rs#L97-L109)
+**Day** · [featured.rs](Day/src/featured.rs#L98-L110)
 
 ```rust
 button(place.name.as_str())
@@ -201,7 +201,7 @@ HStack {
 }
 ```
 
-**Day** · [places.rs](Day/src/places.rs#L27-L44)
+**Day** · [places.rs](Day/src/places.rs#L27-L43)
 
 ```rust
 fn listing(browser: Browser, id: Id) -> impl Piece {
@@ -219,7 +219,6 @@ fn listing(browser: Browser, id: Id) -> impl Piece {
         star,
     ))
     .spacing(Space::S)
-    .align(VAlign::Center)
     .grow(Dimension::Width)
 }
 ```
@@ -280,6 +279,8 @@ pub fn filtered(only: bool, favorites: &HashSet<Id>) -> Vec<Id> {
 
 The round photograph straddles the bottom edge of the map. SwiftUI clips the image, adds a white stroke and casts a shadow. Day clips the [image](https://daybrite.dev/docs/reference/images) inside a second, slightly larger white circle so the shadow extends beyond the photograph.
 
+Under the photo, the [Day layout](Day/src/places.rs) puts the title, park, divider and description in a column. Day adjusts the space between the divider and the heading as the font changes. One [standard inset](https://daybrite.dev/docs/reference/size-classes#default-spacing) sets all four margins.
+
 The iOS apps use Apple Maps. Day on Android uses Google Maps with a [local Maps SDK key](Day/README.md#android). The coordinates are the same. Labels and terrain come from each map provider.
 
 **SwiftUI** · [CircleImage.swift](SwiftUI/Landmarks/Views/Helpers/CircleImage.swift#L13-L20)
@@ -295,7 +296,7 @@ var body: some View {
 }
 ```
 
-**Day** · [places.rs](Day/src/places.rs#L92-L106)
+**Day** · [places.rs](Day/src/places.rs#L91-L105)
 
 ```rust
 let photo = image(l.photo())
@@ -459,7 +460,7 @@ List {
     }
 ```
 
-**Day** · [profile.rs](Day/src/profile.rs#L138-L144)
+**Day** · [profile.rs](Day/src/profile.rs#L137-L142)
 
 ```rust
 let form = form((section((
@@ -468,7 +469,7 @@ let form = form((section((
     labeled(str::seasonal_photo(), picker(d.season, seasons()).menu()),
     labeled(str::goal_date(), date),
 )),))
-.padding(Space::M);
+.padded();
 ```
 
 ## Turning off notifications
@@ -504,7 +505,7 @@ struct ProfileHost: View {
                     }
 ```
 
-**Day** · [profile.rs](Day/src/profile.rs#L164-L174)
+**Day** · [profile.rs](Day/src/profile.rs#L163-L173)
 
 ```rust
 pub(super) fn sheet(app: App) -> impl Piece {
@@ -551,7 +552,7 @@ if editMode?.wrappedValue == .inactive {
 }
 ```
 
-**Day** · [profile.rs](Day/src/profile.rs#L176-L188)
+**Day** · [profile.rs](Day/src/profile.rs#L175-L187)
 
 ```rust
 let top = row((

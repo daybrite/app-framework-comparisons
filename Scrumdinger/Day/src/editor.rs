@@ -85,7 +85,7 @@ fn palette(theme: Signal<u32>, path: Signal<Vec<Themes>>) -> impl Piece {
                 .grow(Dimension::Width)
         })
         .collect::<Vec<_>>();
-    scroll(section(colors).padding(Space::M)).always_bounce()
+    scroll(section(colors).padded()).always_bounce()
 }
 
 pub(super) fn sheet(scrums: Scrums, id: Option<usize>, open: Signal<bool>) -> impl Piece {
@@ -131,8 +131,6 @@ fn length_slider(minutes: Signal<f64>) -> impl Piece {
             .grow(Dimension::Width),
         label(res::str::minutes(minutes)),
     ))
-    .spacing(8.)
-    .align(VAlign::Center)
     .grow(Dimension::Width)
 }
 
@@ -193,9 +191,7 @@ fn editor(
         .enabled(move || !name.with(String::is_empty))
         .action(add);
     // The editor stays mounted while the keyed attendee group changes.
-    let add_row = row((field(name, res::str::new_attendee()), control))
-        .align(VAlign::Center)
-        .grow(Dimension::Width);
+    let add_row = row((field(name, res::str::new_attendee()), control)).grow(Dimension::Width);
     let theme_row = button(res::str::theme())
         .content(
             row((
@@ -203,8 +199,6 @@ fn editor(
                 switch(move || theme.get(), |rgb| swatch(*rgb, true)).grow(Dimension::Width),
                 icon(Icon::Disclosure, false),
             ))
-            .spacing(Space::S)
-            .align(VAlign::Center)
             .grow(Dimension::Width),
         )
         .action(move || path.set(vec![Themes]))
@@ -220,9 +214,7 @@ fn editor(
     ));
     nav_stack(
         path,
-        scroll(fields.padding(Space::M))
-            .always_bounce()
-            .native_ref(&view),
+        scroll(fields.padded()).always_bounce().native_ref(&view),
     )
     .title(draft.title)
     .title_mode(if existing {

@@ -58,10 +58,9 @@ fn summary(p: Profile) -> impl Piece {
             activity::badge(1, str::earth_day()),
             activity::badge(2, str::tenth_hike()),
         ))
-        .spacing(8.),
+        .padding(Insets::bottom(Space::L.points())),
     )
     .horizontal()
-    .height(136.)
     .grow(Dimension::Width);
     scroll(
         column((
@@ -69,21 +68,21 @@ fn summary(p: Profile) -> impl Piece {
             label(notices),
             label(str::photo_summary(photo)),
             label(str::date_summary(long_date(p.date))),
-            rule(0., 0.),
+            divider(),
             label(str::badges())
                 .font(Font::Headline)
                 .weight(FontWeight::Semibold),
             badges,
-            rule(0., 0.),
+            divider(),
             label(str::hikes())
                 .font(Font::Headline)
                 .weight(FontWeight::Semibold),
             activity::recent(),
         ))
         .align(HAlign::Leading)
-        .spacing(9.)
+        .spacing(10.)
         .grow(Dimension::Width)
-        .padding(16.),
+        .padded(),
     )
     .always_bounce()
     .grow(Dimension::Both)
@@ -141,7 +140,7 @@ fn editor(d: Draft, view: &day::NativeRef) -> impl Piece {
         labeled(str::seasonal_photo(), picker(d.season, seasons()).menu()),
         labeled(str::goal_date(), date),
     )),))
-    .padding(Space::M);
+    .padded();
     scroll(form)
         .always_bounce()
         .background(SystemColor::GroupedBackground)
@@ -199,8 +198,8 @@ pub(super) fn sheet(app: App) -> impl Piece {
                     )
                 };
                 column((buttons, content))
-                    .spacing(14.)
-                    .padding(Insets::new(11., 16., 16., 16.))
+                    .spacing(20.)
+                    .padded()
                     .grow(Dimension::Both)
                     .background(SystemColor::Background)
             },

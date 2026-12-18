@@ -9,8 +9,7 @@ fn panel(place: &'static Landmark) -> impl Piece {
         label(place.park.as_str()).color(Color::WHITE),
     ))
     .align(HAlign::Leading)
-    .spacing(4.)
-    .padding(16.);
+    .padded();
     let shade = LinearGradient::new(
         UnitPoint::CENTER,
         UnitPoint::BOTTOM,
@@ -86,7 +85,9 @@ fn carousel() -> impl Piece {
         .aspect_ratio(1.5)
         .overlay_aligned(
             Alignment::BottomTrailing,
-            row(dots).spacing(0.).padding(Insets::new(0., 0., 0., 16.)),
+            row(dots)
+                .spacing(0.)
+                .padding(Insets::trailing(Space::L.points())),
         )
 }
 fn category(browser: Browser, category: Category) -> impl Piece {
@@ -107,8 +108,7 @@ fn category(browser: Browser, category: Category) -> impl Piece {
                             .color(SystemColor::Accent),
                     ))
                     .align(HAlign::Leading)
-                    .spacing(4.)
-                    .padding(Insets::new(0., 15., 0., 0.)),
+                    .padding(Insets::leading(15.)),
                 )
                 .action(move || browser.select(place.id))
         })
@@ -120,11 +120,9 @@ fn category(browser: Browser, category: Category) -> impl Piece {
             .padding(Insets::new(5., 15., 0., 0.)),
         scroll(row(tiles).align(VAlign::Top).spacing(0.))
             .horizontal()
-            .padding(Insets::symmetric(0., Space::S.points()))
             .grow(Dimension::Width),
-        rule(16., 16.),
+        divider().padding(Insets::horizontal(Space::L.points())),
     ))
-    .spacing(0.)
     .align(HAlign::Leading)
     .grow(Dimension::Width)
 }

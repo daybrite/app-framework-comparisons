@@ -114,14 +114,6 @@ fn browse(browser: Browser, featured: bool) -> impl Piece {
     })
 }
 
-fn rule(left: f64, right: f64) -> impl Piece {
-    spacer()
-        .height(0.5)
-        .grow(Dimension::Width)
-        .background(SystemColor::Separator)
-        .padding(Insets::new(0., left, 0., right))
-}
-
 #[derive(Clone, Copy)]
 enum Glyph {
     Favorite,

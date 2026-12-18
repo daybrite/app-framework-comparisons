@@ -39,7 +39,6 @@ fn listing(browser: Browser, id: Id) -> impl Piece {
         star,
     ))
     .spacing(Space::S)
-    .align(VAlign::Center)
     .grow(Dimension::Width)
 }
 
@@ -107,9 +106,7 @@ fn header(l: &'static Landmark) -> impl Piece {
 }
 pub(super) fn detail(app: App, id: Id) -> impl Piece {
     let l = id.place();
-    let title = row((label(l.name.as_str()).font(Font::Title), favorite(app, id)))
-        .spacing(0.)
-        .align(VAlign::Center);
+    let title = row((label(l.name.as_str()).font(Font::Title), favorite(app, id)));
     let meta = row((
         label(l.park.as_str())
             .font(Font::Subheadline)
@@ -118,21 +115,16 @@ pub(super) fn detail(app: App, id: Id) -> impl Piece {
         label(l.state.as_str())
             .font(Font::Subheadline)
             .color(SystemColor::SecondaryText),
-    ))
-    .spacing(8.);
-    let line = rule(0., 0.).padding(Insets::new(9., 0., 8., 0.));
+    ));
     let body = column((
         title,
         meta,
-        line,
+        divider(),
         label(str::about(l.name.as_str())).font(Font::Title2),
-        label(l.description.as_str())
-            .grow(Dimension::Width)
-            .padding(Insets::new(2., 0., 0., 0.)),
+        label(l.description.as_str()),
     ))
-    .spacing(0.)
     .align(HAlign::Leading)
-    .padding(Insets::new(18., 16., 28., 16.))
+    .padded()
     .grow(Dimension::Width);
     scroll(column((header(l), body)).spacing(0.).grow(Dimension::Width)).always_bounce()
 }

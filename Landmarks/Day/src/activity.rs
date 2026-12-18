@@ -60,7 +60,7 @@ pub(super) fn badge(index: usize, name: LocalizedText) -> impl Piece {
         }
         draw.fill(path.build(), Color::hex(ink).with_alpha(0.5));
     });
-    column((art.frame(100., 100.), label(name).font(Font::Caption))).spacing(4.)
+    column((art.frame(100., 100.), label(name).font(Font::Caption)))
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -131,7 +131,7 @@ fn breakdown() -> impl Piece {
                     SystemColor::Accent
                 }
             })
-            .padding(Insets::new(10., 0., 10., 0.))
+            .padding(Insets::vertical(10.))
             .background(Color::CLEAR)
             .on_tap(move || selection.set(m))
             .a11y(|a| a.role(Role::Button))
@@ -148,7 +148,6 @@ fn breakdown() -> impl Piece {
         ))
         .spacing(25.),
     ))
-    .spacing(6.)
     .grow(Dimension::Width)
 }
 pub(super) fn recent() -> impl Piece {
@@ -160,23 +159,18 @@ pub(super) fn recent() -> impl Piece {
         label(str::kilometers(hike().distance)),
     ))
     .align(HAlign::Leading)
-    .spacing(3.)
     .grow(Dimension::Width);
     let action = switch(
         move || open.get(),
         |&on| glyph(if on { Glyph::Collapse } else { Glyph::Expand }).frame(32., 32.),
     )
-    .padding(12.)
+    .padded()
     .background(Color::CLEAR)
     .on_tap(move || open.update(|v| *v = !*v))
     .a11y(|a| a.role(Role::Button).label(str::graph()));
     column((
-        row((chart(Metric::Elevation).frame(50., 30.), summary, action))
-            .align(VAlign::Center)
-            .spacing(8.)
-            .grow(Dimension::Width),
+        row((chart(Metric::Elevation).frame(50., 30.), summary, action)).grow(Dimension::Width),
         switch(move || open.get(), |&on| on.then(breakdown)),
     ))
-    .spacing(8.)
     .grow(Dimension::Width)
 }

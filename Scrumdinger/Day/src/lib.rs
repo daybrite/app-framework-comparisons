@@ -236,12 +236,15 @@ enum Icon {
     Elapsed,
     Remaining,
     MicOff,
-    Forward,
     Person,
     History,
     Check,
 }
 
+#[cfg(all(feature = "uikit", target_os = "ios"))]
+use ios::symbol as icon;
+
+#[cfg(not(all(feature = "uikit", target_os = "ios")))]
 fn icon(kind: Icon, light: bool) -> impl Piece {
     // The two symbols next to the counts are part of the caption.
     switch(
@@ -253,20 +256,17 @@ fn icon(kind: Icon, light: bool) -> impl Piece {
     )
 }
 
+#[cfg(not(all(feature = "uikit", target_os = "ios")))]
 fn glyph(kind: Icon, light: bool, scale: f64) -> impl Piece {
     let (width, height) = match kind {
         Icon::People => (32., 17.),
         Icon::Clock => (14., 14.),
         Icon::Disclosure => (10., 15.),
         Icon::Elapsed | Icon::Remaining => (15., 20.),
-        Icon::Forward => (24., 18.),
         Icon::MicOff => (35., 35.),
         Icon::Check => (18., 20.),
         _ => (24., 24.),
     };
-    #[cfg(all(feature = "uikit", target_os = "ios"))]
-    let glyph = ios::symbol(kind, light, scale);
-    #[cfg(not(all(feature = "uikit", target_os = "ios")))]
     let glyph = {
         use res::vectors;
         let asset = match kind {
@@ -278,17 +278,13 @@ fn glyph(kind: Icon, light: bool, scale: f64) -> impl Piece {
             Icon::Elapsed => vectors::elapsed,
             Icon::Remaining => vectors::remaining,
             Icon::MicOff => vectors::mic_off,
-            Icon::Forward => vectors::next,
             Icon::Person => vectors::person,
             Icon::Check => vectors::check,
         };
         let ink: day::Ink = match kind {
-            Icon::People
-            | Icon::Clock
-            | Icon::Elapsed
-            | Icon::Remaining
-            | Icon::Forward
-            | Icon::MicOff => Color::hex(if light { 0xffffff } else { 0 }).into(),
+            Icon::People | Icon::Clock | Icon::Elapsed | Icon::Remaining | Icon::MicOff => {
+                Color::hex(if light { 0xffffff } else { 0 }).into()
+            }
             Icon::Disclosure => SystemColor::TertiaryText.into(),
             _ => SystemColor::Accent.into(),
         };
@@ -306,6 +302,7 @@ fn card(scrum: &Scrum) -> impl Piece + use<> {
     let ink = Color::hex(if light { 0xffffff } else { 0 });
     column((
         label(title.clone()).font(Font::Headline).color(ink),
+        spacer(),
         row((
             icon(Icon::People, light),
             label(res::str::number(count))
@@ -321,9 +318,8 @@ fn card(scrum: &Scrum) -> impl Piece + use<> {
         .spacing(Space::S)
         .grow(Dimension::Width),
     ))
-    .spacing(Space::S)
     .align(HAlign::Leading)
-    .padding(Space::M)
+    .padded()
     .grow(Dimension::Width)
     .a11y(move |a| {
         a.label(title).value(move || {
@@ -365,7 +361,7 @@ fn detail(scrums: Scrums, id: usize, path: Path) -> impl Piece {
     );
     let page = scroll(
         column((info, editor::sheet(scrums, Some(id), editing)))
-            .padding(Space::M)
+            .padded()
             .grow(Dimension::Width),
     )
     .always_bounce();

@@ -23,7 +23,7 @@ serde_json = "1"
 day-toolkit-uikit = { version = "0.*", optional = true }
 objc2-foundation = { version = "0.3", optional = true, default-features = false, features = ["NSString", "NSArray", "NSDate", "NSDateFormatter", "NSFormatter", "NSListFormatter"] }
 objc2-ui-kit = { version = "0.3", optional = true, default-features = false, features = [
-    "UIColor", "UIGeometry", "UIImage", "UIImageConfiguration", "UIImageSymbolConfiguration",
+    "UIColor", "UIFontDescriptor", "UIGeometry", "UIImage", "UIImageConfiguration", "UIImageSymbolConfiguration",
     "UIImageView", "UIInterface", "UIResponder", "UIView", "UIWindow",
 ] }
 

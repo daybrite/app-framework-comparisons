@@ -28,7 +28,7 @@ The Swift count includes Apple’s three tutorial packages. The Day app includes
 
 </details>
 
-Each team has a color, an attendee count and a meeting length. The SwiftUI list puts a navigation link inside each row. The Day [list](https://daybrite.dev/docs/reference/list) gives every row the same navigation action and reads its color from the scrum. Scroll up to collapse the [large title](https://daybrite.dev/docs/reference/navigation).
+Each team has a color, an attendee count and a meeting length. The SwiftUI list puts a navigation link inside each row. The Day [list](https://daybrite.dev/docs/reference/list) gives every row the same navigation action and reads its color from the scrum. Both cards use a spacer between the headline and the counts. Day’s [standard inset](https://daybrite.dev/docs/reference/size-classes#default-spacing) gives the card the same padding as SwiftUI. Scroll up to collapse the [large title](https://daybrite.dev/docs/reference/navigation).
 
 **SwiftUI** · [ScrumsView.swift](SwiftUI/Scrumdinger/Views/ScrumsView.swift#L14-L20)
 
@@ -86,7 +86,7 @@ Open **Design** to find the meeting length, theme, attendees and history. **Edit
 }
 ```
 
-**Day** · [lib.rs](Day/src/lib.rs#L354-L363)
+**Day** · [lib.rs](Day/src/lib.rs#L350-L359)
 
 ```rust
 form((
@@ -129,7 +129,7 @@ Slider(value: $lengthInMinutesAsDouble, in: 5...30, step: 1) {
 .accessibilityValue("\(String(format: "%.0f", lengthInMinutesAsDouble)) minutes")
 ```
 
-**Day** · [editor.rs](Day/src/editor.rs#L122-L137)
+**Day** · [editor.rs](Day/src/editor.rs#L122-L135)
 
 ```rust
 fn length_slider(minutes: Signal<f64>) -> impl Piece {
@@ -144,8 +144,6 @@ fn length_slider(minutes: Signal<f64>) -> impl Piece {
             .grow(Dimension::Width),
         label(res::str::minutes(minutes)),
     ))
-    .spacing(8.)
-    .align(VAlign::Center)
     .grow(Dimension::Width)
 }
 ```

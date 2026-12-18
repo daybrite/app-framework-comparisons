@@ -3,8 +3,7 @@ use day::prelude::*;
 use day_toolkit_uikit::{uikit, with_native};
 use objc2_foundation::NSString;
 use objc2_ui_kit::{
-    UIColor, UIImage, UIImageRenderingMode, UIImageSymbolConfiguration, UIImageSymbolWeight,
-    UIImageView,
+    UIColor, UIImage, UIImageRenderingMode, UIImageSymbolConfiguration, UIImageView,
 };
 
 // SwiftUI Text(date, style: .date) uses the long date in the device time zone.
@@ -43,29 +42,28 @@ pub fn end_editing(form: &day::NativeRef) {
 }
 
 // These are system SF Symbols, resolved by UIKit at runtime.
-pub fn symbol(icon: super::Icon, light: bool, scale: f64) -> impl Piece {
+pub(super) fn symbol(icon: super::Icon, light: bool) -> impl Piece {
     use super::Icon::*;
-    let (name, size, weight) = match icon {
-        People => ("person.3", 12., UIImageSymbolWeight::Regular),
-        Clock => ("clock", 12., UIImageSymbolWeight::Regular),
-        Calendar => ("calendar", 20., UIImageSymbolWeight::Regular),
-        Elapsed => (
-            "hourglass.bottomhalf.fill",
-            17.,
-            UIImageSymbolWeight::Regular,
-        ),
-        Remaining => ("hourglass.tophalf.fill", 17., UIImageSymbolWeight::Regular),
-        MicOff => ("mic.slash", 28., UIImageSymbolWeight::Regular),
-        Forward => ("forward.fill", 17., UIImageSymbolWeight::Regular),
-        Timer => ("timer", 22., UIImageSymbolWeight::Regular),
-        Person => ("person", 20., UIImageSymbolWeight::Regular),
-        History => (
-            "calendar.badge.exclamationmark",
-            20.,
-            UIImageSymbolWeight::Regular,
-        ),
-        Check => ("checkmark", 17., UIImageSymbolWeight::Semibold),
-        Disclosure => ("chevron.forward", 13., UIImageSymbolWeight::Semibold),
+    use objc2_ui_kit::{
+        UIFontTextStyleBody, UIFontTextStyleCaption1, UIFontTextStyleHeadline,
+        UIFontTextStyleTitle1,
+    };
+    // UIKit gives the image view its intrinsic size from the current text style.
+    // SAFETY: these are immutable UIKit constants available on all supported iOS versions.
+    let (name, style) = unsafe {
+        match icon {
+            People => ("person.3", UIFontTextStyleCaption1),
+            Clock => ("clock", UIFontTextStyleCaption1),
+            Calendar => ("calendar", UIFontTextStyleBody),
+            Elapsed => ("hourglass.bottomhalf.fill", UIFontTextStyleBody),
+            Remaining => ("hourglass.tophalf.fill", UIFontTextStyleBody),
+            MicOff => ("mic.slash", UIFontTextStyleTitle1),
+            Timer => ("timer", UIFontTextStyleHeadline),
+            Person => ("person", UIFontTextStyleBody),
+            History => ("calendar.badge.exclamationmark", UIFontTextStyleBody),
+            Check => ("checkmark", UIFontTextStyleHeadline),
+            Disclosure => ("chevron.forward", UIFontTextStyleHeadline),
+        }
     };
     image(day::ImageSource::default())
         .decorative()
@@ -73,18 +71,14 @@ pub fn symbol(icon: super::Icon, light: bool, scale: f64) -> impl Piece {
             let Some(iv) = view.downcast_ref::<UIImageView>() else {
                 return;
             };
-            let config =
-                UIImageSymbolConfiguration::configurationWithPointSize_weight(size * scale, weight);
+            let config = UIImageSymbolConfiguration::configurationWithTextStyle(style);
             if let Some(glyph) = UIImage::systemImageNamed_withConfiguration(
                 &NSString::from_str(name),
                 Some(&config),
             ) {
                 let color = if matches!(icon, Disclosure) {
                     UIColor::tertiaryLabelColor()
-                } else if !matches!(
-                    icon,
-                    Clock | People | Elapsed | Remaining | MicOff | Forward
-                ) {
+                } else if !matches!(icon, Clock | People | Elapsed | Remaining | MicOff) {
                     UIColor::systemBlueColor()
                 } else {
                     UIColor::colorWithWhite_alpha(if light { 1. } else { 0. }, 1.)
