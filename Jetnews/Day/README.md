@@ -19,8 +19,10 @@ with a local test key. The CLI prints the build path.
 
 ## Where the behavior lives
 
-- [Window state](src/lib.rs) owns selections, bookmarks, navigation and the
-  deterministic fifth-request error. Preferences live in memory.
+- The [reading session](src/lib.rs) lives in [app scope](https://daybrite.dev/docs/explanation/state).
+  Changing Android font or display size keeps selections and bookmarks without
+  starting another request. The fifth request still produces the sample error.
+  Closing the process clears this state.
 - [Feed](src/feed.rs) implements the lead story, recommendations, horizontal
   cards, history, gestures, pull to refresh and expanded search. Search
   submission clears the field and displays the same placeholder as Google’s

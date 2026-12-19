@@ -11,7 +11,7 @@ The four samples produced twelve release builds. The SwiftUI apps run on iOS, th
 | [Reply](Reply/) | [Jetpack Compose](Reply/JetpackCompose/) | 2,535 | — | 3.41 MiB |
 | [Reply](Reply/) | [Day](Reply/Day/) | 886 | 8.88 MiB | 9.14 MiB |
 | [Jetnews](Jetnews/) | [Jetpack Compose](Jetnews/JetpackCompose/) | 5,070 | — | 3.84 MiB |
-| [Jetnews](Jetnews/) | [Day](Jetnews/Day/) | 1,179 | 10.51 MiB | 9.86 MiB |
+| [Jetnews](Jetnews/) | [Day](Jetnews/Day/) | 1,182 | 10.51 MiB | 9.86 MiB |
 | [Scrumdinger](Scrumdinger/) | [SwiftUI](Scrumdinger/SwiftUI/) | 911 | 1.48 MiB | — |
 | [Scrumdinger](Scrumdinger/) | [Day](Scrumdinger/Day/) | 951 | 9.14 MiB | 9.29 MiB |
 

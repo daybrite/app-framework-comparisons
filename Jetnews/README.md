@@ -9,7 +9,7 @@ See [how the layout responds to larger and smaller text](../DAY-LAYOUT.md#jetnew
 | Implementation | Language | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [Jetpack Compose](JetpackCompose/) | Kotlin | 5,070 | — | 3.84 MiB |
-| [Day](Day/) | Rust | 1,179 | 10.51 MiB | 9.86 MiB |
+| [Day](Day/) | Rust | 1,182 | 10.51 MiB | 9.86 MiB |
 
 The [release sizes](../DAY-MOBILE.md#package-sizes) come from the December builds. We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
 

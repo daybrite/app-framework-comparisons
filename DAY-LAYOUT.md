@@ -67,3 +67,27 @@ python3 scripts/capture-layouts.py android "$EMULATOR_SERIAL" build/scale-androi
 ```
 
 The script installs the apps and restores the text and display settings it changes on exit. It leaves the apps installed. Use English, portrait orientation, the desired Android appearance and fresh app data. Check for permission prompts and loading screens before accepting any capture. Review complete lines of text, the first and last visible controls, and whether the next row starts below its predecessor. Any intended truncation should match the content policy for that element.
+
+## Changing settings while the app runs
+
+Use `--live` to exercise a mounted screen. The script opens each app once at the default
+text size, visits the settings above and returns to the default. Compare the files ending
+in `-start.png` and `-return.png` with the intermediate sizes and a separate cold run.
+The driver checks that the process stays alive. Android may recreate an activity in the
+same process. Use English on Android so the driver can recognize the first inbox message
+or news article before capturing the opening screen.
+
+```sh
+python3 scripts/capture-layouts.py ios "$SIMULATOR_UDID" build/live-ios --live
+python3 scripts/capture-layouts.py android "$EMULATOR_SERIAL" build/live-android --live
+```
+
+For a separate check on Android, tap the first sender’s photo in Day Reply or bookmark the
+first recommendation in Day Jetnews. Increase display size, increase font size, then restore
+each setting in the same order. The selection checkmark or filled bookmark should remain
+visible throughout. The capture script leaves the launch screens untouched for comparison.
+
+These files stay under `build/`. The screenshots used by this site remain separate.
+Day's [layout tests](https://github.com/daybrite/day/tree/main/apps/conformance#layout-comparisons)
+measure the text and spacing of a small fixture against SwiftUI and Jetpack Compose.
+The full screens here also show list reuse, navigation bars, images and controls.

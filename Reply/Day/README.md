@@ -31,7 +31,9 @@ day launch -t ios-uikit --ios-simulator "$IOS_UDID" --day-src "$DAY_CHECKOUT" --
   Submit dismisses results while keeping the text. The sender is a separately named native button with custom content.
 - [Conversation](src/thread.rs) shows seven messages. [Mail](src/mail.rs)
   keeps the first thread in reference order and shuffles the rest once per
-  launch. Selections and navigation state are in memory.
+  launch. The [inbox](src/lib.rs) lives in [app scope](https://daybrite.dev/docs/explanation/state).
+  Changing Android font or display size keeps the current selection, query and thread order
+  until the process exits.
 - [Colors](src/style.rs) use the reference's normal-contrast light and
   dark roles. Text metrics, system bars, keyboards and transitions vary
   by platform. Day uses the available fold posture to select the layout.

@@ -1,4 +1,4 @@
-//! Jetnews in Day. Data, navigation and interaction state are local to a window.
+//! Jetnews in Day. The reading session survives activity recreation.
 use day::prelude::*;
 use model::*;
 use res::{str, vectors as v};
@@ -112,8 +112,11 @@ impl News {
 }
 
 pub fn root() -> impl Piece {
-    let app = News::new();
-    app.refresh();
+    let app = app_environment(|| {
+        let app = News::new();
+        app.refresh();
+        app
+    });
     switch(
         || day::size_class().unwrap_or_default().width,
         move |size| navigation::page(app, *size),

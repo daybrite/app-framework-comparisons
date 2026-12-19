@@ -155,7 +155,7 @@ impl Inbox {
 }
 
 pub fn root() -> impl Piece {
-    let state = Inbox::new();
+    let state = app_environment(Inbox::new);
     switch(Layout::current, move |layout| {
         navigation::page(state, *layout)
     })
