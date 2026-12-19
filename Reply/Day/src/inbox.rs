@@ -44,22 +44,11 @@ fn card(state: Inbox, id: usize, msg: Message) -> impl Piece {
     let head = row((
         photo,
         column((
-            label((msg.name)())
-                .font(Font::System(12.))
-                .weight(FontWeight::Semibold)
-                .letter_spacing(0.5 / 12.)
-                .line_height(14. / 12.)
-                .color(ink),
-            label((msg.time)())
-                .font(Font::System(12.))
-                .weight(FontWeight::Semibold)
-                .letter_spacing(0.5 / 12.)
-                .line_height(14. / 12.)
-                .color(ink),
+            label((msg.name)()).preset(&ui::CAPTION).color(ink),
+            label((msg.time)()).preset(&ui::CAPTION).color(ink),
         ))
-        .spacing(0.)
         .align(HAlign::Leading)
-        .padding(Insets::new(4., 0., 4., 0.))
+        .padding(Insets::symmetric(0., 4.))
         .grow(Dimension::Width),
         star(ui::high()),
     ))
@@ -69,17 +58,12 @@ fn card(state: Inbox, id: usize, msg: Message) -> impl Piece {
     column((
         head,
         label((msg.subject)())
-            .font(Font::System(16.))
+            .preset(&ui::BODY)
             .color(ink)
-            .letter_spacing(0.15 / 16.)
-            .line_height(19. / 16.)
             .padding(Insets::new(12., 0., 8., 0.))
             .grow(Dimension::Width),
         label((msg.body)())
-            .font(Font::System(14.))
-            .weight(FontWeight::Medium)
-            .letter_spacing(0.25 / 14.)
-            .line_height(19. / 14.)
+            .preset(&ui::PREVIEW)
             .color(ink)
             .max_lines(2)
             .grow(Dimension::Width),
@@ -113,20 +97,17 @@ fn search_row(state: Inbox, id: usize) -> impl Piece {
     row((
         ui::avatar((msg.avatar)(), 32.),
         column((
-            label((msg.subject)())
-                .font(Font::System(16.))
-                .color(ui::text()),
+            label((msg.subject)()).preset(&ui::BODY).color(ui::text()),
             label((msg.sender)())
-                .font(Font::System(14.))
+                .preset(&ui::PREVIEW)
                 .color(ui::muted()),
         ))
         .align(HAlign::Leading)
         .spacing(4.)
         .grow(Dimension::Width),
     ))
-    .align(VAlign::Center)
     .spacing(16.)
-    .padding(16.)
+    .padded()
     .grow(Dimension::Width)
     .background(ui::surface())
     .on_tap(move || state.open(id))
@@ -145,7 +126,7 @@ fn search(state: Inbox) -> impl Piece {
         .on_submit(move |_| state.searching.set(false))
         .trailing(ui::avatar(res::images::avatar_6, 32.))
         .background(ui::high())
-        .corner_radius(28.)
+        .corner_radius(Corner::CAPSULE)
         .padding(Insets::new(16., 16., 0., 16.))
         .grow(Dimension::Width)
 }
@@ -165,7 +146,7 @@ fn suggestions(state: Inbox) -> impl Piece {
                             str::no_item_found()
                         })
                         .color(ui::text())
-                        .padding(16.)
+                        .padded()
                         .grow(Dimension::Width)
                         .any()
                     } else {
@@ -175,7 +156,7 @@ fn suggestions(state: Inbox) -> impl Piece {
                                 .collect::<Vec<_>>(),
                         )
                         .spacing(4.)
-                        .padding(16.)
+                        .padded()
                         .grow(Dimension::Width)
                         .any()
                     }
@@ -199,7 +180,7 @@ pub(super) fn page(state: Inbox) -> impl Piece {
         .collect::<Vec<_>>();
     let list = scroll(
         column(messages)
-            .spacing(8.)
+            .spacing(Space::S)
             .padding(Insets::new(4., 16., 24., 16.))
             .grow(Dimension::Width),
     )
@@ -216,6 +197,6 @@ pub(super) fn page(state: Inbox) -> impl Piece {
     ))
     .overlay_aligned(Alignment::Top, suggestions(state));
     column((search(state), list))
-        .spacing(0.)
+        .spacing(Space::S)
         .grow(Dimension::Both)
 }

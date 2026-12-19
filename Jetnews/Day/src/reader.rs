@@ -1,7 +1,7 @@
 use super::*;
 
 fn inline(p: &Paragraph, role: Type) -> TextBuilder {
-    let mut result = TextBuilder::new().base(font(role));
+    let mut result = TextBuilder::new().base(preset(role).base_font());
     let mut cursor = 0;
     for span in &p.marks {
         if span.start < cursor || span.start >= span.end {
@@ -38,7 +38,7 @@ fn paragraph(p: &'static Paragraph) -> impl Piece {
         Kind::CodeBlock => body
             .monospace()
             .grow(Dimension::Width)
-            .padding(16.)
+            .padded()
             .background(card())
             .corner_radius(4.)
             .any(),
@@ -76,7 +76,6 @@ fn content(post: Post, offset: ScrollState) -> impl Piece {
         .align(HAlign::Leading),
     ))
     .spacing(8.)
-    .align(VAlign::Center)
     .padding(Insets::new(0., 0., 24., 0.));
     let mut blocks = vec![
         feed::hero(post).any(),
@@ -95,7 +94,7 @@ fn content(post: Post, offset: ScrollState) -> impl Piece {
         column(blocks)
             .align(HAlign::Leading)
             .spacing(0.)
-            .padding(Insets::new(0., 16., 0., 16.))
+            .padding(Insets::symmetric(16., 0.))
             .grow(Dimension::Width),
     )
     .scroll_state(offset)
@@ -114,14 +113,12 @@ fn header(app: News) -> impl Piece {
                 .corner_radius(18.),
             txt(str::published_in(str::publication().format()), Type::Label),
         ))
-        .spacing(8.)
-        .align(VAlign::Center),
+        .spacing(8.),
         spacer(),
         spacer().width(48.),
     ))
     .spacing(0.)
-    .align(VAlign::Center)
-    .height(64.)
+    .min_height(64.)
     .grow(Dimension::Width)
 }
 fn unavailable() {
@@ -151,7 +148,6 @@ fn actions(app: News, post: Post, wide: bool) -> impl Piece {
         icon(v::text_settings, ink(), str::cd_text_settings(), other),
     ))
     .spacing(0.)
-    .align(VAlign::Center)
 }
 pub(super) fn page(app: News, post: Post, wide: bool) -> impl Piece {
     let offset = app.reader_scroll.with(|states| states[&post]);
@@ -176,7 +172,6 @@ pub(super) fn page(app: News, post: Post, wide: bool) -> impl Piece {
         row((actions(app, post, false), spacer()))
             .spacing(0.)
             .padding(Insets::new(0., 4., 0., 4.))
-            .align(VAlign::Center)
             .height(80.)
             .grow(Dimension::Width)
             .background(container()),

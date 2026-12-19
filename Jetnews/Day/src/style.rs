@@ -12,10 +12,6 @@ mod android {
             fn getColor(id: jint) -> jint
         },
     }
-    java_class! {
-        pub Heading => android.widget.TextView,
-        methods { fn setBreakStrategy(strategy: jint) },
-    }
     // Android 14 exposes Material’s wallpaper-derived semantic colors as system resources.
     pub fn resolve(name: &str, fallback: u32) -> u32 {
         java(|env| {
@@ -78,55 +74,46 @@ pub enum Type {
     Paragraph,
     Code,
 }
-use Type::*;
-pub fn font(role: Type) -> Font {
-    match role {
-        Section => Font::custom(res::fonts::jetnews_medium, 16.),
-        Label => Font::custom(res::fonts::jetnews_medium, 14.),
-        Small => Font::custom(res::fonts::jetnews_medium, 12.),
-        Code => Font::System(16.),
-        _ => Font::custom(res::fonts::montserrat, metrics(role).0),
-    }
-}
-fn metrics(role: Type) -> (f64, f64, f64) {
-    match role {
-        Headline => (32., 40., 0.),
-        Header => (28., 36., 0.),
-        Subhead => (24., 32., 0.),
-        Title => (22., 28., 0.),
-        Section => (16., 24., 0.15),
-        Label => (14., 20., 0.1),
-        Small => (12., 16., 0.5),
-        Body => (16., 24., 0.5),
-        Caption => (14., 20., 0.25),
-        Meta => (12., 16., 0.4),
-        Paragraph => (16., 28., 0.5),
-        Code => (16., 24., 0.),
-    }
+// Jetnews keeps full line boxes and supplies its own two Montserrat faces.
+pub fn preset(role: Type) -> TextPreset {
+    use MaterialType as M;
+    use Type::*;
+    let style = match role {
+        Headline => M::HEADLINE_LARGE,
+        Header => M::HEADLINE_MEDIUM,
+        Subhead => M::HEADLINE_SMALL,
+        Title => M::TITLE_LARGE,
+        Section => M::TITLE_MEDIUM,
+        Label => M::LABEL_LARGE,
+        Small => M::LABEL_MEDIUM,
+        Body => M::BODY_LARGE,
+        Caption => M::BODY_MEDIUM,
+        Meta => M::BODY_SMALL,
+        Paragraph => M {
+            line_height: 28.,
+            ..M::BODY_LARGE
+        },
+        Code => M {
+            tracking: 0.,
+            ..M::BODY_LARGE
+        },
+    };
+    let family = match role {
+        Section | Label | Small => Some(res::fonts::jetnews_medium),
+        Code => None,
+        _ => Some(res::fonts::montserrat),
+    };
+    TextPreset::material(style, family)
 }
 pub fn txt<M>(s: impl IntoText<M>, role: Type) -> impl Piece + LabelBuilder {
-    let (size, height, tracking) = metrics(role);
-    label(s)
-        .font(font(role))
-        .line_height(height / size)
-        .letter_spacing(tracking / size)
-        .color(ink())
+    label(s).preset(&preset(role)).color(ink())
 }
-// Compose specifies LineBreak.Heading. Ask TextView to balance the same headlines.
 pub fn heading(text: &'static str, role: Type) -> impl Piece {
-    let view = txt(text, role).max_lines(match role {
+    txt(text, role).balanced().max_lines(match role {
         Type::Section => 3,
         Type::Subhead => 2,
         _ => 0,
-    });
-    #[cfg(all(target_os = "android", feature = "material"))]
-    let view = view.tweak(day_toolkit_material::android(|view, _, env| {
-        day_toolkit_material::java_in(env, |env| {
-            let label = day_toolkit_material::downcast::<android::Heading>(env, view)?;
-            label.setBreakStrategy(env, 2)
-        });
-    }));
-    view
+    })
 }
 pub fn glyph(name: VectorName, tint: Ink, size: f64) -> impl Piece {
     vector(name).tint(tint).decorative().frame(size, size)

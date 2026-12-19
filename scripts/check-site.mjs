@@ -21,6 +21,22 @@ function content(node) {
 }
 const attr = (node, name) => node.attrs.find((a) => a.name === name)?.value;
 
+// Compare the rendered Rust with the linked source, allowing the excerpt to
+// omit the indentation of its enclosing function.
+function checkDayExcerpt(panel, file) {
+  const [caption, pre] = panel.childNodes.filter((n) => n.tagName);
+  const link = caption.childNodes.find((n) => n.tagName === 'a');
+  const href = attr(link, 'href');
+  const match = href.match(/\/blob\/main\/([\w-]+\/Day\/src\/[\w/-]+\.rs)#L(\d+)-L(\d+)$/);
+  assert(match, `Day excerpt needs a Rust source range in ${file}: ${href}`);
+  const [, source, first, last] = match;
+  const lines = read(source).split(/\r?\n/).slice(Number(first) - 1, Number(last));
+  assert.equal(lines.length, last - first + 1, `Invalid source range: ${href}`);
+  const indent = Math.min(...lines.filter(Boolean).map((line) => line.search(/\S/)));
+  const expected = lines.map((line) => line.slice(indent)).join('\n');
+  assert.equal(content(pre), expected, `Stale Day excerpt in ${file}: ${href}`);
+}
+
 for (const file of readdirSync('dist', { recursive: true })) {
   if (!file.endsWith('index.html')) continue;
   const url = new URL(file.slice(0, -10), base);
@@ -52,7 +68,10 @@ for (const file of readdirSync('dist', { recursive: true })) {
       });
       assert.deepEqual(choices, [['native', true], ['all', false], ['day', false]]);
     }
-    if (attr(node, 'class') === 'excerpts') page.code++;
+    if (attr(node, 'class') === 'excerpts') {
+      checkDayExcerpt(node.childNodes[1], file);
+      page.code++;
+    }
     if (attr(node, 'class') === 'pair') {
       const images = [];
       walk(node, (child) => {
@@ -141,9 +160,14 @@ for (const [sample, info] of Object.entries(samples)) {
     );
     count++;
   }
-  for (const photo of study.pairs[0]) {
-    assert(gallery.includes(photo), `Homepage lacks ${sample} screenshot ${photo}`);
-  }
+  const [reference, native, other] = study.pairs[0];
+  const center = gallery.indexOf(reference);
+  assert.equal(center % 3, 1, `Homepage should center the ${sample} reference`);
+  assert.deepEqual(
+    gallery.slice(center - 1, center + 2),
+    info.platform === 'ios' ? [native, reference, other] : [other, reference, native],
+    `Wrong homepage screenshot order for ${sample}`,
+  );
   // Astro deduplicates identical PNGs, for example a cancelled profile edit.
   // Match each displayed image to its source bytes in screen and platform order.
   assert.equal(study.pairs.length, info.screens.length);

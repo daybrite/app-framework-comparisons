@@ -67,7 +67,7 @@ let cards = list(
 
 </details>
 
-Open **Design** to find the meeting length, theme, attendees and history. **Edit** sits in the iPhone toolbar and in the Android overflow menu. The same Rust action opens the editor on either platform.
+Open **Design** to find the meeting length, theme, attendees and history in the [meeting form](Day/src/lib.rs#L350-L359). **Edit** sits in the iPhone toolbar and in the Android overflow menu. Both the toolbar action and the sheet use the same `editing` signal in Day.
 
 **SwiftUI** · [DetailView.swift](SwiftUI/Scrumdinger/Views/DetailView.swift#L58-L69)
 
@@ -86,19 +86,18 @@ Open **Design** to find the meeting length, theme, attendees and history. **Edit
 }
 ```
 
-**Day** · [lib.rs](Day/src/lib.rs#L350-L359)
+**Day** · [lib.rs](Day/src/lib.rs#L362-L370)
 
 ```rust
-form((
-    section((
-        start,
-        labeled(res::str::length(), label(res::str::minutes(scrum.minutes))),
-        labeled(res::str::theme(), editor::swatch(scrum.rgb, false)),
-    ))
-    .title(res::str::meeting_info()),
-    section(attendees).title(res::str::attendees()),
-    history_section(scrums, id, path),
-))
+let page = scroll(
+    column((info, editor::sheet(scrums, Some(id), editing)))
+        .padded()
+        .grow(Dimension::Width),
+)
+.always_bounce();
+page.toolbar(
+    toolbar_button(day::id!(edit_scrum), res::str::edit()).action(move || editing.set(true)),
+)
 ```
 
 ## Editing a meeting
@@ -118,7 +117,7 @@ Move the slider to change the meeting length in whole minutes. The label updates
 
 > **iOS symbol [tweak](https://daybrite.dev/docs/reference/tweaks)**
 >
-> [The symbol helper](Day/src/ios.rs) sets the size and weight of the timer, people and clock symbols. The editor uses Day’s standard Add button and a stepped [slider](https://daybrite.dev/docs/reference/slider). The button becomes available when the draft name is nonempty.
+> [The symbol helper](Day/src/ios.rs) gives UIKit a text style for the timer, people and clock symbols so they scale with the surrounding text. The editor uses Day’s standard Add button and a stepped [slider](https://daybrite.dev/docs/reference/slider). The button becomes available when the draft name is nonempty.
 
 **SwiftUI** · [DetailEditView.swift](SwiftUI/Scrumdinger/Views/DetailEditView.swift#L45-L48)
 
@@ -177,16 +176,15 @@ init(scrum: DailyScrum?) {
     }
 ```
 
-**Day** · [editor.rs](Day/src/editor.rs#L93-L99)
+**Day** · [editor.rs](Day/src/editor.rs#L94-L99)
 
 ```rust
-cover(open, move |_| {
-    let draft = id.map(|id| scrums.read(id)).unwrap_or_else(|| Scrum {
-        title: String::new(),
-        minutes: 5.,
-        attendees: vec![],
-        rgb: SKY,
-    });
+let draft = id.map(|id| scrums.read(id)).unwrap_or_else(|| Scrum {
+    title: String::new(),
+    minutes: 5.,
+    attendees: vec![],
+    rgb: SKY,
+});
 ```
 
 ## Choosing a theme

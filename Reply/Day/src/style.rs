@@ -68,26 +68,18 @@ pub fn avatar(asset: ImageName, size: f64) -> impl Piece {
         .frame(size, size)
         .corner_radius(size / 2.)
 }
-pub fn caption(value: LocalizedText, ink: Ink) -> impl Piece {
-    label(value)
-        .font(Font::System(12.))
-        .weight(FontWeight::Semibold)
-        .letter_spacing(0.5 / 12.)
-        .line_height(14. / 12.)
-        .color(ink)
-}
-pub fn body(value: LocalizedText, ink: Ink) -> impl Piece {
-    label(value)
-        .font(Font::System(16.))
-        .letter_spacing(0.15 / 16.)
-        .line_height(24. / 16.)
-        .color(ink)
-        .grow(Dimension::Width)
-}
+// Reply changes bodyLarge tracking and the weights of the smaller roles.
+// Semantic fonts leave the outer line edges and scaling to the toolkit.
+pub const CAPTION: TextPreset = TextPreset::new(Font::Caption)
+    .weight(FontWeight::Semibold)
+    .letter_spacing(MaterialType::LABEL_MEDIUM.tracking_em());
+pub const BODY: TextPreset =
+    TextPreset::new(Font::Body).letter_spacing(0.15 / MaterialType::BODY_LARGE.size);
+pub const PREVIEW: TextPreset = TextPreset::new(Font::Subheadline).weight(FontWeight::Medium);
+
 pub fn action(value: LocalizedText, ink: Ink) -> impl Piece {
     label(value)
-        .font(Font::System(14.))
+        .preset(&TextPreset::material(MaterialType::LABEL_LARGE, None))
         .weight(FontWeight::Semibold)
-        .line_height(20. / 14.)
         .color(ink)
 }

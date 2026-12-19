@@ -9,9 +9,9 @@ See [how the layout responds to larger and smaller text](../DAY-LAYOUT.md#jetnew
 | Implementation | Language | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [Jetpack Compose](JetpackCompose/) | Kotlin | 5,070 | — | 3.84 MiB |
-| [Day](Day/) | Rust | 1,201 | 10.51 MiB | 9.86 MiB |
+| [Day](Day/) | Rust | 1,179 | 10.51 MiB | 9.86 MiB |
 
-We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
+The [release sizes](../DAY-MOBILE.md#package-sizes) come from the December builds. We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
 
 Google writes the article text in [Kotlin](JetpackCompose/app/src/main/java/com/example/jetnews/data/posts/impl/PostsData.kt), so those lines count toward the Kotlin total. Day loads the same stories from a [JSON resource](Day/resource/assets/posts.json). The JSON contributes to both Day package sizes.
 
@@ -30,7 +30,7 @@ Google writes the article text in [Kotlin](JetpackCompose/app/src/main/java/com/
 
 The compass illustration sets the width of the first story. Compose crops the image to its bounds. Day makes the [image](https://daybrite.dev/docs/reference/images) resizable, fills a 180‑unit frame and rounds the corners. The headline wraps below it.
 
-> **Android headline tweak.** Compose specifies `LineBreak.Heading`. Day’s [heading helper](Day/src/style.rs#L116-L130) uses a [native tweak](https://daybrite.dev/docs/reference/tweaks) to call `TextView.setBreakStrategy` with Android’s balanced strategy. It redistributes words across long headings. The app uses Day’s [text styles](https://daybrite.dev/docs/reference/text) for size and line limits.
+The [Compose theme](JetpackCompose/app/src/main/java/com/example/jetnews/ui/theme/Type.kt) keeps the full line height around each line of Montserrat. Day uses [Material text presets](https://daybrite.dev/docs/reference/text) with the same bundled faces. The [heading helper](Day/src/style.rs#L111-L117) calls `.balanced()` to distribute words across lines, the Android equivalent of Compose’s `LineBreak.Heading`.
 
 **Jetpack Compose** · [PostCardTop.kt](JetpackCompose/app/src/main/java/com/example/jetnews/ui/home/PostCardTop.kt#L52-L61)
 
@@ -100,7 +100,7 @@ fun BookmarkButton(isBookmarked: Boolean, onClick: () -> Unit, modifier: Modifie
 }
 ```
 
-**Day** · [style.rs](Day/src/style.rs#L147-L169)
+**Day** · [style.rs](Day/src/style.rs#L134-L156)
 
 ```rust
 pub(super) fn bookmark(app: News, post: Post) -> impl Piece {
@@ -162,27 +162,18 @@ Row(
 }
 ```
 
-**Day** · [feed.rs](Day/src/feed.rs#L115-L132)
+**Day** · [feed.rs](Day/src/feed.rs#L121-L129)
 
 ```rust
-fn carousel(app: News) -> impl Piece {
-    let cards = POPULAR
-        .map(|post| tile(app, post))
-        .into_iter()
-        .collect::<Vec<_>>();
-    column((
-        txt(str::home_popular_section_title(), Type::Title).padding(16.),
-        scroll(
-            row(cards)
-                .align(VAlign::Top)
-                .spacing(8.)
-                .padding(Insets::new(0., 16., 0., 16.)),
-        )
-        .horizontal()
-        .grow(Dimension::Width),
-        spacer().height(16.),
-        divider_line(),
-    ))
+txt(str::home_popular_section_title(), Type::Title).padded(),
+scroll(
+    row(cards)
+        .align(VAlign::Top)
+        .spacing(8.)
+        .padding(Insets::symmetric(16., 0.)),
+)
+.horizontal()
+.grow(Dimension::Width),
 ```
 
 ## Reading an article
@@ -219,7 +210,7 @@ fun LazyListScope.postContentItems(post: Post) {
 }
 ```
 
-**Day** · [reader.rs](Day/src/reader.rs#L81-L99)
+**Day** · [reader.rs](Day/src/reader.rs#L80-L92)
 
 ```rust
 let mut blocks = vec![
@@ -235,12 +226,6 @@ let mut blocks = vec![
     metadata.any(),
 ];
 blocks.extend(story.paragraphs.iter().map(|p| paragraph(p).any()));
-scroll(
-    column(blocks)
-        .align(HAlign::Leading)
-        .spacing(0.)
-        .padding(Insets::new(0., 16., 0., 16.))
-        .grow(Dimension::Width),
 ```
 
 ## A failed refresh
@@ -330,30 +315,23 @@ navigationItems.forEach { navigationItem ->
     }
 ```
 
-**Day** · [navigation.rs](Day/src/navigation.rs#L109-L129)
+**Day** · [navigation.rs](Day/src/navigation.rs#L105-L118)
 
 ```rust
-fn drawer(app: News) -> impl Piece {
-    let brand = row((glyph(v::jetnews_logo, primary(), 24.), wordmark(ink())))
-        .align(VAlign::Center)
-        .spacing(8.)
-        .padding(Insets::new(24., 28., 24., 28.));
-    let list = column((
-        brand,
-        destination(app, false, false),
-        destination(app, true, false),
-        spacer(),
-    ))
-    .spacing(0.)
-    .align(HAlign::Leading)
-    .grow(Dimension::Both)
-    .max_width(360.)
-    .background(panel());
-    let dismiss = rectangle()
-        .fill(Color::hex(0).with_alpha(0.32))
-        .grow(Dimension::Both)
-        .on_tap(move || app.drawer.set(false))
-        .a11y(|a| a.role(Role::Button).label(str::close_drawer()));
+let brand = row((glyph(v::jetnews_logo, primary(), 24.), wordmark(ink())))
+    .spacing(8.)
+    .padding(Insets::new(24., 28., 24., 28.));
+let list = column((
+    brand,
+    destination(app, false, false),
+    destination(app, true, false),
+    spacer(),
+))
+.spacing(0.)
+.align(HAlign::Leading)
+.grow(Dimension::Both)
+.max_width(360.)
+.background(panel());
 ```
 
 ## Following topics
@@ -397,25 +375,21 @@ fun SelectTopicButton(modifier: Modifier = Modifier, selected: Boolean = false) 
         border = BorderStroke(1.dp, borderColor),
 ```
 
-**Day** · [interests.rs](Day/src/interests.rs#L69-L84)
+**Day** · [interests.rs](Day/src/interests.rs#L74-L85)
 
 ```rust
-fn option(app: News, choice: Interest, text: Name) -> impl Piece {
-    let followed = move || app.selected.with(|s| s.contains(&choice));
-    let badge = switch(followed, |selected| {
-        let (asset, fg, bg) = if *selected {
-            (v::check, on_primary(), primary())
-        } else {
-            (v::add, primary(), on_primary())
-        };
-        glyph(asset, fg, 20.)
-            .padding(8.)
-            .background(bg)
-            .corner_radius(18.)
-    });
-    let picture = image(res::images::placeholder_1_1)
-        .fill()
-        .decorative()
+let followed = move || app.selected.with(|s| s.contains(&choice));
+let badge = switch(followed, |selected| {
+    let (asset, fg, bg) = if *selected {
+        (v::check, on_primary(), primary())
+    } else {
+        (v::add, primary(), on_primary())
+    };
+    glyph(asset, fg, 20.)
+        .padding(8.)
+        .background(bg)
+        .corner_radius(18.)
+});
 ```
 
 ## The feed on a tablet
@@ -455,7 +429,7 @@ entry<HomeKey>(
 ) {
 ```
 
-**Day** · [navigation.rs](Day/src/navigation.rs#L141-L155)
+**Day** · [navigation.rs](Day/src/navigation.rs#L135-L149)
 
 ```rust
 fn home(app: News, wide: bool) -> impl Piece {
@@ -508,7 +482,7 @@ private fun PostTopBar(isFavorite: Boolean, onToggleFavorite: () -> Unit, onShar
     }
 ```
 
-**Day** · [reader.rs](Day/src/reader.rs#L157-L169)
+**Day** · [reader.rs](Day/src/reader.rs#L153-L165)
 
 ```rust
 let offset = app.reader_scroll.with(|states| states[&post]);
@@ -564,37 +538,37 @@ val itemConstraints = outerConstraints.copy(maxWidth = itemWidth)
 val rowHeights = IntArray(measurables.size / columns + 1)
 ```
 
-**Day** · [interests.rs](Day/src/interests.rs#L103-L123)
+**Day** · [interests.rs](Day/src/interests.rs#L107-L127)
 
 ```rust
-fn group(app: News, items: &[Name], id: impl Fn(usize) -> Interest, two: bool) -> impl Piece {
-    let mut rows = Vec::new();
-    for (n, chunk) in items.chunks(if two { 2 } else { 1 }).enumerate() {
-        if two {
-            let first = option(app, id(n * 2), chunk[0]).grow(Dimension::Width);
-            let second = match chunk.get(1) {
-                Some(name) => option(app, id(n * 2 + 1), *name)
-                    .grow(Dimension::Width)
-                    .any(),
-                None => spacer().grow(Dimension::Width).any(),
-            };
-            rows.push(
-                row((first, second))
-                    .spacing(4.)
-                    .grow(Dimension::Width)
-                    .max_width(904.)
-                    .any(),
-            );
-        } else {
-            rows.push(option(app, id(n), chunk[0]).any());
-        }
+let mut rows = Vec::new();
+for (n, chunk) in items.chunks(if two { 2 } else { 1 }).enumerate() {
+    if two {
+        let first = option(app, id(n * 2), chunk[0]).grow(Dimension::Width);
+        let second = match chunk.get(1) {
+            Some(name) => option(app, id(n * 2 + 1), *name)
+                .grow(Dimension::Width)
+                .any(),
+            None => spacer().grow(Dimension::Width).any(),
+        };
+        rows.push(
+            row((first, second))
+                .spacing(4.)
+                .grow(Dimension::Width)
+                .max_width(904.)
+                .any(),
+        );
+    } else {
+        rows.push(option(app, id(n), chunk[0]).any());
+    }
+}
 ```
 
-## Galaxy Z Fold5 split screen
+## Android split screen
 
-On the unfolded Fold5, each app had an 898-pixel pane. Both lead images began 42 pixels from the edge and measured 814 × 473 pixels. Each window was narrow enough to show the [phone layout](#the-lead-story).
+On the Android 16 emulator, each app has a 1,075-pixel pane, narrow enough to show the [phone layout](#the-lead-story). Both lead images start 42 pixels from the edge of their pane and measure 991 × 473 pixels.
 
-![Jetpack Compose on the left and Day on Android on the right in split screen on a Galaxy Z Fold5](screenshots/fold.png)
+![Jetpack Compose on the left and Day on the right in split screen on the Android 16 emulator](screenshots/fold.png)
 
 ## Run the sample
 

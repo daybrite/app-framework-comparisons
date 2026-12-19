@@ -47,27 +47,27 @@ NavigationSplitView {
     .navigationTitle("Featured")
 ```
 
-**Day** · [featured.rs](Day/src/featured.rs#L129-L146)
+**Day** · [featured.rs](Day/src/featured.rs#L131-L148)
 
 ```rust
-pub(super) fn gallery(browser: Browser, wide: bool) -> impl Piece {
-    let app = browser.app;
-    scroll(
-        column((
-            carousel(),
-            category(browser, Category::Lakes),
-            category(browser, Category::Mountains),
-            category(browser, Category::Rivers),
-            profile::sheet(app),
-        ))
-        .spacing(0.)
-        .grow(Dimension::Width)
-        .padding(if wide {
-            Insets::new(0., 16., 16., 16.)
-        } else {
-            Insets::ZERO
-        }),
-    )
+scroll(
+    column((
+        carousel(),
+        category(browser, Category::Lakes),
+        category(browser, Category::Mountains),
+        category(browser, Category::Rivers),
+        profile::sheet(app),
+    ))
+    .spacing(0.)
+    .grow(Dimension::Width)
+    .padding(if wide {
+        Insets::new(0., 16., 16., 16.)
+    } else {
+        Insets::ZERO
+    }),
+)
+.always_bounce()
+.scroll_state(browser.position)
 ```
 
 ## St. Mary Lake
@@ -111,7 +111,9 @@ pager(state, busy, pages, show)
     .aspect_ratio(1.5)
     .overlay_aligned(
         Alignment::BottomTrailing,
-        row(dots).spacing(0.).padding(Insets::trailing(Space::L.points())),
+        row(dots)
+            .spacing(0.)
+            .padding(Insets::trailing(Space::L.points())),
     )
 ```
 
@@ -146,7 +148,7 @@ VStack(alignment: .leading) {
 .padding(.leading, 15)
 ```
 
-**Day** · [featured.rs](Day/src/featured.rs#L98-L110)
+**Day** · [featured.rs](Day/src/featured.rs#L98-L113)
 
 ```rust
 button(place.name.as_str())
@@ -162,6 +164,9 @@ button(place.name.as_str())
                 .color(SystemColor::Accent),
         ))
         .align(HAlign::Leading)
+        .padding(Insets::leading(15.)),
+    )
+    .action(move || browser.select(place.id))
 ```
 
 ## Landmark list
@@ -329,7 +334,7 @@ column((map, spacer().height(130.)))
 
 </details>
 
-Open the profile from Featured. The goal date follows the device clock. The three badges share a drawing, with different colors and captions. SwiftUI draws the badge from paths. Day paints it on a [canvas](https://daybrite.dev/docs/reference/canvas) and places the caption below.
+Open the profile from Featured. Both apps put three badges in a horizontally scrolling row. SwiftUI changes the colors with hue rotation and grayscale. Day’s [badge function](Day/src/activity.rs#L4-L64) picks a palette by index and draws the same shape on a [canvas](https://daybrite.dev/docs/reference/canvas).
 
 **SwiftUI** · [ProfileSummary.swift](SwiftUI/Landmarks/Views/Profiles/ProfileSummary.swift#L27-L42)
 
@@ -352,22 +357,19 @@ VStack(alignment: .leading) {
 }
 ```
 
-**Day** · [activity.rs](Day/src/activity.rs#L4-L16)
+**Day** · [profile.rs](Day/src/profile.rs#L55-L64)
 
 ```rust
-pub(super) fn badge(index: usize, name: LocalizedText) -> impl Piece {
-    // Precompute the two hue rotations for the fixed palettes.
-    let (top, bottom, ink) = [
-        (0xef78dd, 0xefac78, 0x4f4fbf),
-        (0xe0963e, 0x6ad47d, 0xb9246c),
-        (0xc98a92, 0xa8bc76, 0x633277),
-    ][index];
-    let art = canvas(move |draw, size| {
-        let p = |x: f64, y: f64| Point::new(size.width * (0.084 + x * 0.832), size.height * y);
-        let edge = PathBuilder::new()
-            .move_to(p(0.95, 0.285))
-            .line_to(p(0.6, 0.05))
-            .quad_to(p(0.5, 0.), p(0.4, 0.05))
+let badges = scroll(
+    row((
+        activity::badge(0, str::first_hike()),
+        activity::badge(1, str::earth_day()),
+        activity::badge(2, str::tenth_hike()),
+    ))
+    .padding(Insets::bottom(Space::L.points())),
+)
+.horizontal()
+.grow(Dimension::Width);
 ```
 
 ## Lonesome Ridge Trail
@@ -460,7 +462,7 @@ List {
     }
 ```
 
-**Day** · [profile.rs](Day/src/profile.rs#L137-L142)
+**Day** · [profile.rs](Day/src/profile.rs#L137-L143)
 
 ```rust
 let form = form((section((
@@ -674,11 +676,11 @@ list_detail(
 })
 ```
 
-## Featured on an iPad Air 2
+## Featured on iPadOS 17
 
-On the physical iPad Air 2 running iPadOS 15.8.8, the system places the tabs at the bottom. The gallery opens on the left. The detail pane waits for a selection, as in the [tablet comparison](#featured-on-a-tablet).
+On the iPad mini (5th generation) simulator running iPadOS 17.5, the tabs sit at the bottom of the screen. The gallery opens on the left. The detail pane waits for a selection, as in the [tablet comparison](#featured-on-a-tablet).
 
-![Day on iPad Air 2 in dark mode with Featured open and no selection](screenshots/hardware.png)
+![Day on the iPad mini simulator in dark mode with Featured open and no selection](screenshots/hardware.png)
 
 ## Run the sample
 

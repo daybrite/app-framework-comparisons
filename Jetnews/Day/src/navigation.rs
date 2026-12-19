@@ -37,8 +37,6 @@ pub(super) fn bar(app: News, interests: bool) -> impl Piece {
     ))
     .spacing(0.)
     .padding(Insets::new(8., 4., 8., 4.))
-    .align(VAlign::Center)
-    .height(64.)
     .grow(Dimension::Width)
     .on_drag_along(DragAxis::Horizontal, move |d: Drag| {
         if !wide && d.phase == DragPhase::Ended && d.translation.x > 48. {
@@ -74,15 +72,13 @@ fn destination(app: News, interests: bool, rail: bool) -> impl Piece {
             when(active, move || txt(name.clone(), Type::Small)),
         ))
         .spacing(4.)
-        .align(HAlign::Center)
-        .height(60.)
+        .min_height(60.)
         .any()
     } else {
         row((image, txt(name, Type::Label).color(muted()), spacer()))
             .spacing(12.)
-            .align(VAlign::Center)
-            .height(56.)
-            .padding(Insets::new(0., 16., 0., 16.))
+            .min_height(56.)
+            .padding(Insets::symmetric(16., 0.))
             .grow(Dimension::Width)
             .background(color)
             .corner_radius(28.)
@@ -101,14 +97,12 @@ fn rail(app: News) -> impl Piece {
         destination(app, true, true),
         spacer(),
     ))
-    .align(HAlign::Center)
     .spacing(0.)
     .width(80.)
     .grow(Dimension::Height)
 }
 fn drawer(app: News) -> impl Piece {
     let brand = row((glyph(v::jetnews_logo, primary(), 24.), wordmark(ink())))
-        .align(VAlign::Center)
         .spacing(8.)
         .padding(Insets::new(24., 28., 24., 28.));
     let list = column((

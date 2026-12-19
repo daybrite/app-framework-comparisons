@@ -46,24 +46,28 @@ const PUBLICATIONS: &[Name] = &[
 
 fn tab(app: News, destination: Tab, text: Name, wide: bool) -> impl Piece {
     let active = move || app.tab.get() == destination;
-    let label =
-        txt(text(), Type::Section).color(move || if active() { primary() } else { muted() });
-    let item = column((
-        label.aligned(Alignment::Center).height(45.),
-        rectangle()
-            .fill(primary())
-            .frame(24., 3.)
-            .opacity(move || if active() { 1. } else { 0. }),
-    ))
-    .spacing(0.)
-    .align(HAlign::Center)
-    .background(Color::CLEAR)
-    .on_tap(move || app.tab.set_if_changed(destination))
-    .a11y(move |a| a.role(Role::Button).label(text()).selected(active));
+    let item = txt(text(), Type::Section)
+        .color(move || if active() { primary() } else { muted() })
+        .align(TextAlign::Center)
+        .padding(Space::S)
+        .aligned(Alignment::Center)
+        .min_height(48.)
+        .overlay_aligned(
+            Alignment::Bottom,
+            rectangle()
+                .fill(primary())
+                .frame(24., 3.)
+                .opacity(move || if active() { 1. } else { 0. }),
+        )
+        .background(Color::CLEAR)
+        .on_tap(move || app.tab.set_if_changed(destination))
+        .a11y(move |a| a.role(Role::Button).label(text()).selected(active));
     if wide {
-        item.padding(Insets::new(0., 24., 0., 24.)).any()
+        item.padding(Insets::symmetric(16., 0.))
+            .grow(Dimension::Height)
+            .any()
     } else {
-        item.grow(Dimension::Width).any()
+        item.grow(Dimension::Both).any()
     }
 }
 fn option(app: News, choice: Interest, text: Name) -> impl Piece {
@@ -90,7 +94,6 @@ fn option(app: News, choice: Interest, text: Name) -> impl Piece {
         badge,
     ))
     .spacing(16.)
-    .align(VAlign::Center)
     .grow(Dimension::Width)
     .background(Color::CLEAR)
     .on_tap(move || toggle(app.selected, choice))
@@ -98,7 +101,7 @@ fn option(app: News, choice: Interest, text: Name) -> impl Piece {
     column((item, rule().padding(Insets::new(8., 72., 8., 0.))))
         .spacing(0.)
         .grow(Dimension::Width)
-        .padding(Insets::new(0., 16., 0., 16.))
+        .padding(Insets::symmetric(16., 0.))
 }
 fn group(app: News, items: &[Name], id: impl Fn(usize) -> Interest, two: bool) -> impl Piece {
     let mut rows = Vec::new();
@@ -132,7 +135,7 @@ fn list(app: News, tab: Tab, two: bool) -> impl Piece {
     match tab {
         Tab::Topics => {
             for (i, (title, items)) in TOPICS.iter().enumerate() {
-                rows.push(txt(title(), Type::Section).padding(16.).any());
+                rows.push(txt(title(), Type::Section).padded().any());
                 rows.push(group(app, items, |j| Interest::Topic(i, j), two).any());
             }
         }

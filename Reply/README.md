@@ -9,9 +9,9 @@ See [how the layout responds to larger and smaller text](../DAY-LAYOUT.md#reply)
 | Implementation | Language | Code lines | iOS .app | Android APK |
 | --- | --- | ---: | ---: | ---: |
 | [Jetpack Compose](JetpackCompose/) | Kotlin | 2,535 | — | 3.41 MiB |
-| [Day](Day/) | Rust | 921 | 8.88 MiB | 9.14 MiB |
+| [Day](Day/) | Rust | 886 | 8.88 MiB | 9.14 MiB |
 
-We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
+The [release sizes](../DAY-MOBILE.md#package-sizes) come from the December builds. We measured the uncompressed arm64 iOS app bundle and the full Android APK with only `arm64-v8a` native libraries. The [line counts](../DAY-MOBILE.md#source-counts) exclude tests, previews, comments and blank lines. Shared Rust code counts once.
 
 The Kotlin and Rust totals both include the sample messages written in source. The avatar images contribute to the package sizes.
 
@@ -29,6 +29,8 @@ The Kotlin and Rust totals both include the sample messages written in source. T
 </details>
 
 Google’s [Jetpack Compose app](JetpackCompose/) uses a keyed `LazyColumn`. Day builds a column of twelve cards in a [scroll view](https://daybrite.dev/docs/reference/scroll). Each card has a stable ID, and the search bar stays above the messages as the list moves.
+
+The sender, subject and preview use three [text presets](Day/src/style.rs). On Android, Day uses the font’s ascent and descent for a single line and adds space between baselines when text wraps. Reply changes the weights and tracking to match its [Compose theme](JetpackCompose/app/src/main/java/com/example/reply/ui/theme/Type.kt). The [cards](Day/src/inbox.rs) keep the same 20 dp padding as the original.
 
 **Jetpack Compose** · [ReplyListContent.kt](JetpackCompose/app/src/main/java/com/example/reply/ui/ReplyListContent.kt#L182-L198)
 
@@ -52,37 +54,22 @@ LazyColumn(
     }
 ```
 
-**Day** · [inbox.rs](Day/src/inbox.rs#L194-L221)
+**Day** · [inbox.rs](Day/src/inbox.rs#L176-L188)
 
 ```rust
-pub(super) fn page(state: Inbox) -> impl Piece {
-    let messages = MAIL
-        .into_iter()
-        .enumerate()
-        .map(|(i, msg)| card(state, i, msg).wrapper_id(day::id!(inbox_message, i as u64)))
-        .collect::<Vec<_>>();
-    let list = scroll(
-        column(messages)
-            .spacing(8.)
-            .padding(Insets::new(4., 16., 24., 16.))
-            .grow(Dimension::Width),
-    )
-    .scroll_state(state.scroll)
-    .grow(Dimension::Both)
-    .overlay(when(
-        move || state.searching.get(),
-        move || {
-            spacer()
-                .grow(Dimension::Both)
-                .background(Color::CLEAR)
-                .on_tap(move || state.searching.set(false))
-        },
-    ))
-    .overlay_aligned(Alignment::Top, suggestions(state));
-    column((search(state), list))
-        .spacing(0.)
-        .grow(Dimension::Both)
-}
+let messages = MAIL
+    .into_iter()
+    .enumerate()
+    .map(|(i, msg)| card(state, i, msg).wrapper_id(day::id!(inbox_message, i as u64)))
+    .collect::<Vec<_>>();
+let list = scroll(
+    column(messages)
+        .spacing(Space::S)
+        .padding(Insets::new(4., 16., 24., 16.))
+        .grow(Dimension::Width),
+)
+.scroll_state(state.scroll)
+.grow(Dimension::Both)
 ```
 
 ## Selecting messages
@@ -153,7 +140,7 @@ ExpandedDockedSearchBar(
 ) {
 ```
 
-**Day** · [inbox.rs](Day/src/inbox.rs#L140-L151)
+**Day** · [inbox.rs](Day/src/inbox.rs#L121-L132)
 
 ```rust
 fn search(state: Inbox) -> impl Piece {
@@ -164,7 +151,7 @@ fn search(state: Inbox) -> impl Piece {
         .on_submit(move |_| state.searching.set(false))
         .trailing(ui::avatar(res::images::avatar_6, 32.))
         .background(ui::high())
-        .corner_radius(28.)
+        .corner_radius(Corner::CAPSULE)
         .padding(Insets::new(16., 16., 0., 16.))
         .grow(Dimension::Width)
 }
@@ -198,24 +185,14 @@ Scroll toward older messages. The pencil stays in the lower corner while the **C
 )
 ```
 
-**Day** · [navigation.rs](Day/src/navigation.rs#L164-L178)
+**Day** · [navigation.rs](Day/src/navigation.rs#L166-L170)
 
 ```rust
-if !layout.dual && layout.nav == Navigation::Bar {
-    screen
-        .overlay_aligned(
-            Alignment::BottomTrailing,
-            when(
-                move || !state.searching.get() && state.opened.get().is_none(),
-                move || {
-                    switch(
-                        move || state.scroll.at_start() || state.scroll.backward(),
-                        |extended| compose(*extended),
-                    )
-                    .padding(16.)
-                },
-            ),
-        )
+switch(
+    move || state.scroll.at_start() || state.scroll.backward(),
+    |extended| compose(*extended),
+)
+.padded()
 ```
 
 ## Package shipped!
@@ -250,7 +227,7 @@ Button(
 }
 ```
 
-**Day** · [thread.rs](Day/src/thread.rs#L43-L52)
+**Day** · [thread.rs](Day/src/thread.rs#L42-L51)
 
 ```rust
 fn reply(title: LocalizedText) -> impl Piece {
@@ -300,25 +277,22 @@ Choose the second destination in the bottom bar. Google’s sample displays its 
 }
 ```
 
-**Day** · [navigation.rs](Day/src/navigation.rs#L190-L205)
+**Day** · [navigation.rs](Day/src/navigation.rs#L186-L198)
 
 ```rust
-match layout.nav {
-    Navigation::Bar => column((
-        main,
-        row(TABS
-            .map(|tab| destination(state, tab, Navigation::Bar))
-            .into_iter()
-            .collect::<Vec<_>>())
-        .spacing(0.)
-        .align(VAlign::Center)
-        .grow(Dimension::Width)
-        .height(80.)
-        .background(ui::container()),
-    ))
+Navigation::Bar => column((
+    main,
+    row(TABS
+        .map(|tab| destination(state, tab, Navigation::Bar))
+        .into_iter()
+        .collect::<Vec<_>>())
     .spacing(0.)
-    .grow(Dimension::Both)
-    .any(),
+    .grow(Dimension::Width)
+    .background(ui::container()),
+))
+.spacing(0.)
+.grow(Dimension::Both)
+.any(),
 ```
 
 ## Inbox and conversation
@@ -350,7 +324,7 @@ In a wide window the first conversation appears beside the inbox. [`list_detail`
 )
 ```
 
-**Day** · [navigation.rs](Day/src/navigation.rs#L154-L163)
+**Day** · [navigation.rs](Day/src/navigation.rs#L149-L158)
 
 ```rust
 let screen = list_detail(
@@ -395,21 +369,16 @@ val navLayoutType = when {
 }
 ```
 
-**Day** · [lib.rs](Day/src/lib.rs#L63-L74)
+**Day** · [lib.rs](Day/src/lib.rs#L63-L69)
 
 ```rust
 let nav = if tabletop || height == HeightClass::Compact || width == WidthClass::Compact {
-        Navigation::Bar
-    } else if width >= WidthClass::Large {
-        Navigation::Drawer
-    } else {
-        Navigation::Rail
-    };
-    Self {
-        nav,
-        dual: width >= WidthClass::Expanded || (width == WidthClass::Medium && separating),
-    }
-}
+    Navigation::Bar
+} else if width >= WidthClass::Large {
+    Navigation::Drawer
+} else {
+    Navigation::Rail
+};
 ```
 
 ## Inbox scrolling on Android

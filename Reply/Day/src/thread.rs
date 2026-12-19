@@ -14,14 +14,13 @@ fn heading(state: Inbox, id: usize, dual: bool) -> impl Piece {
         back,
         column((
             label((MAIL[id].subject)())
-                .font(Font::System(16.))
-                .weight(FontWeight::Bold)
+                .font(Font::Headline)
+                .weight(FontWeight::Semibold)
                 .color(ui::muted())
                 .max_lines(2),
-            ui::caption(
-                str::messages(mail::FIRST_THREAD.len() as i64),
-                ui::outline(),
-            ),
+            label(str::messages(mail::FIRST_THREAD.len() as i64))
+                .preset(&ui::CAPTION)
+                .color(ui::outline()),
         ))
         .align(if dual {
             HAlign::Leading
@@ -35,8 +34,8 @@ fn heading(state: Inbox, id: usize, dual: bool) -> impl Piece {
             .background(Color::CLEAR)
             .a11y(|a| a.label(str::more_options_button()).role(Role::Button)),
     ))
-    .align(VAlign::Center)
-    .padding(Insets::new(11., 16., 11., 8.))
+    .padding(Insets::new(0., 16., 0., 8.))
+    .min_height(64.)
     .grow(Dimension::Width)
 }
 
@@ -56,12 +55,13 @@ fn message(id: usize) -> impl Piece {
     let head = row((
         ui::avatar((msg.avatar)(), 40.),
         column((
-            ui::caption((msg.name)(), ui::text()),
-            ui::caption(str::thread_time(), ui::outline()),
+            label((msg.name)()).preset(&ui::CAPTION).color(ui::text()),
+            label(str::thread_time())
+                .preset(&ui::CAPTION)
+                .color(ui::outline()),
         ))
         .align(HAlign::Leading)
-        .spacing(0.)
-        .padding(Insets::new(4., 0., 4., 0.))
+        .padding(Insets::symmetric(0., 4.))
         .grow(Dimension::Width),
         inbox::star(ui::container()),
     ))
@@ -71,11 +71,13 @@ fn message(id: usize) -> impl Piece {
     column((
         head,
         label((msg.subject)())
-            .font(Font::System(14.))
-            .weight(FontWeight::Medium)
+            .preset(&ui::PREVIEW)
             .color(ui::outline())
             .padding(Insets::new(12., 0., 8., 0.)),
-        ui::body((msg.body)(), ui::muted()),
+        label((msg.body)())
+            .preset(&ui::BODY)
+            .color(ui::muted())
+            .grow(Dimension::Width),
         row((reply(str::reply()), reply(str::reply_all())))
             .spacing(12.)
             .padding(Insets::new(20., 0., 8., 0.))

@@ -30,7 +30,7 @@ fn top(app: News) -> impl Piece {
     ))
     .spacing(0.)
     .align(HAlign::Leading)
-    .padding(16.)
+    .padded()
     .grow(Dimension::Width)
     .background(Color::CLEAR)
     .on_tap(move || app.opened.set(Some(LEAD)))
@@ -56,7 +56,7 @@ fn compact(app: News, post: Post, history: bool) -> impl Piece {
         .decorative()
         .frame(40., 40.)
         .corner_radius(4.)
-        .padding(16.);
+        .padded();
     let titles = column((
         history.then(|| txt(str::home_post_based_on_history(), Type::Small)),
         heading(story.title.as_str(), Type::Section).grow(Dimension::Width),
@@ -79,7 +79,7 @@ fn compact(app: News, post: Post, history: bool) -> impl Piece {
     let action = if history {
         icon(v::more_vert, muted(), str::cd_more_actions(), feedback).any()
     } else {
-        bookmark(app, post).any()
+        bookmark(app, post).padding(Insets::symmetric(6., 2.)).any()
     };
     column((
         row((thumbnail, titles, action))
@@ -102,7 +102,7 @@ fn tile(app: News, post: Post) -> impl Piece {
         ))
         .spacing(0.)
         .align(HAlign::Leading)
-        .padding(16.)
+        .padded()
         .grow(Dimension::Width),
     ))
     .spacing(0.)
@@ -118,12 +118,12 @@ fn carousel(app: News) -> impl Piece {
         .into_iter()
         .collect::<Vec<_>>();
     column((
-        txt(str::home_popular_section_title(), Type::Title).padding(16.),
+        txt(str::home_popular_section_title(), Type::Title).padded(),
         scroll(
             row(cards)
                 .align(VAlign::Top)
                 .spacing(8.)
-                .padding(Insets::new(0., 16., 0., 16.)),
+                .padding(Insets::symmetric(16., 0.)),
         )
         .horizontal()
         .grow(Dimension::Width),
@@ -148,7 +148,7 @@ fn search(app: News) -> impl Piece {
         })
         .focused(focused)
         .grow(Dimension::Width)
-        .padding(Insets::new(0., 16., 0., 16.))
+        .padding(Insets::symmetric(16., 0.))
 }
 fn posts(app: News, wide: bool) -> impl Piece {
     let mut sections = Vec::new();
@@ -217,8 +217,7 @@ pub(super) fn page(app: News, wide: bool) -> impl Piece {
                         .on_tap(move || app.refresh())
                         .a11y(|a| a.role(Role::Button).label(str::retry())),
                 ))
-                .align(VAlign::Center)
-                .height(48.)
+                .min_height(48.)
                 .padding(Insets::new(0., 16., 0., 8.))
                 .background(inverse(surface_color()))
                 .corner_radius(4.)

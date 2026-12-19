@@ -16,6 +16,9 @@ day launch -t ios-uikit --ios-simulator "$IOS_UDID" --day-src "$DAY_CHECKOUT" --
 
 ## Implementation
 
+- [Typography](src/style.rs) uses [semantic fonts](https://daybrite.dev/docs/reference/text)
+  for senders, subjects and previews. The same presets apply in the inbox
+  and the conversation. The system text size determines the line heights.
 - [State](src/lib.rs) tracks selection, search, conversation, Back and
   window size. [Navigation](src/navigation.rs) uses icon-only destinations
   and Reply's thresholds for the bar, rail and drawer. A typed selection drives

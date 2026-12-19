@@ -8,7 +8,6 @@ fn destination(state: Inbox, tab: Tab, layout: Navigation) -> impl Piece {
         ui::glyph(tab.icon(), ui::muted(), 24.),
         (layout == Navigation::Drawer).then(|| ui::action(tab.title(), ui::text())),
     ))
-    .align(VAlign::Center)
     .spacing(12.);
     let content = if layout == Navigation::Drawer {
         pill.padding(Insets::new(16., 24., 16., 24.))
@@ -27,13 +26,12 @@ fn destination(state: Inbox, tab: Tab, layout: Navigation) -> impl Piece {
                 Color::CLEAR.into()
             }
         })
-        .corner_radius(28.);
+        .corner_radius(Corner::CAPSULE);
     let target = if layout == Navigation::Bar {
         row((spacer(), item, spacer()))
             .spacing(0.)
-            .align(VAlign::Center)
             .grow(Dimension::Width)
-            .padding(Insets::new(24., 0., 24., 0.))
+            .padding(Insets::symmetric(0., Space::XL.points()))
             .any()
     } else {
         item.any()
@@ -55,8 +53,7 @@ fn sidebar(state: Inbox, mode: Navigation, modal: bool) -> impl Piece {
         row((
             label(move || str::app_title().format().to_uppercase())
                 .color(ui::primary())
-                .font(Font::System(16.))
-                .weight(FontWeight::Medium),
+                .font(Font::Headline),
             spacer(),
             modal.then(|| {
                 ui::glyph(vectors::menu_open, ui::muted(), 24.)
@@ -65,7 +62,7 @@ fn sidebar(state: Inbox, mode: Navigation, modal: bool) -> impl Piece {
                     .a11y(|a| a.role(Role::Button).label(str::close_drawer()))
             }),
         ))
-        .padding(16.)
+        .padded()
         .grow(Dimension::Width)
         .any()
     } else {
@@ -83,8 +80,7 @@ fn sidebar(state: Inbox, mode: Navigation, modal: bool) -> impl Piece {
             ui::action(str::compose(), ui::fab_text()),
             spacer(),
         ))
-        .align(VAlign::Center)
-        .padding(16.)
+        .padded()
         .grow(Dimension::Width)
         .background(ui::fab())
         .corner_radius(24.)
@@ -99,14 +95,14 @@ fn sidebar(state: Inbox, mode: Navigation, modal: bool) -> impl Piece {
             .collect::<Vec<_>>(),
     )
     .spacing(if drawer { 0. } else { 4. });
-    // Center the destinations in the entire sidebar, leaving space for the header
-    // if the window is too short for the groups to fit separately.
+    // Split the spare height around the links. The header occupies the top
+    // share and can grow past it if a larger text setting needs more room.
     column((
-        column((heading, action)).spacing(12.),
-        spacer(),
+        column((heading, action, spacer()))
+            .spacing(Space::M)
+            .grow(Dimension::Height),
         links,
         spacer(),
-        spacer().height(if drawer { 124. } else { 116. }),
     ))
     .spacing(0.)
     .padding(if drawer { 16. } else { 12. })
@@ -121,7 +117,6 @@ fn compose(extended: bool) -> impl Piece {
         ui::glyph(vectors::edit, ui::fab_text(), 24.),
         extended.then(|| ui::action(str::compose(), ui::fab_text())),
     ))
-    .align(VAlign::Center)
     .spacing(12.)
     .padding(Insets::new(16., 16., 16., if extended { 20. } else { 16. }))
     .background(ui::fab())
@@ -139,15 +134,15 @@ fn content(state: Inbox, layout: Layout) -> impl Piece {
                 return column((
                     spacer(),
                     label(str::empty_screen_title())
-                        .font(Font::System(22.))
+                        .font(Font::Title2)
                         .color(ui::primary()),
                     label(str::empty_screen_subtitle())
-                        .font(Font::System(12.))
+                        .font(Font::Caption)
                         .color(ui::outline())
                         .align(TextAlign::Center),
                     spacer(),
                 ))
-                .padding(16.)
+                .padded()
                 .grow(Dimension::Both)
                 .any();
             }
@@ -172,7 +167,7 @@ fn content(state: Inbox, layout: Layout) -> impl Piece {
                                     move || state.scroll.at_start() || state.scroll.backward(),
                                     |extended| compose(*extended),
                                 )
-                                .padding(16.)
+                                .padded()
                             },
                         ),
                     )
@@ -195,9 +190,7 @@ pub(super) fn page(state: Inbox, layout: Layout) -> impl Piece {
                 .into_iter()
                 .collect::<Vec<_>>())
             .spacing(0.)
-            .align(VAlign::Center)
             .grow(Dimension::Width)
-            .height(80.)
             .background(ui::container()),
         ))
         .spacing(0.)

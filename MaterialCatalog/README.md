@@ -6,13 +6,13 @@ Compare [Jetpack Compose](JetpackCompose/) and [Day](Day/) across 42 categories 
 
 Open **Buttons → Medium Button With Icon**. Both examples show a pencil followed by “Label”. The [catalog generator](catalog.py) reads the label and icon from [AndroidX’s buttons](JetpackCompose/upstream/samples/ButtonSamples.kt) and [toggle buttons](JetpackCompose/upstream/samples/ToggleButtonSamples.kt). Their ordinary tap actions are empty in the reference. Toggle buttons change selection.
 
-![Medium Button With Icon in Compose and Day on the Galaxy Z Fold5](screenshots/button.png)
+![Medium Button With Icon in Compose and Day on the Android 16 emulator](screenshots/button.png)
 
 The [Day button examples](Day/src/demos/buttons.rs) use native controls. For the four Android buttons with explicit pencil and label sizes, the app supplies the button’s content and dimensions. UIKit uses its own title and edit symbol. These examples remain Partial because standard Day buttons lack the corresponding size presets.
 
 Open **Sliders → Steps Slider** and drag each thumb to 70. Both controls snap to multiples of ten. Android’s Compose slider draws the intermediate ticks. The Day example rounds the bound value on the step grid.
 
-![Stepped sliders in Compose and Day on the unfolded Galaxy Z Fold5](screenshots/steps.png)
+![Stepped sliders in Compose and Day in Android split screen](screenshots/steps.png)
 
 **Jetpack Compose** · [SliderSamples.kt](JetpackCompose/upstream/samples/SliderSamples.kt)
 
@@ -23,7 +23,7 @@ val sliderState = rememberSliderState(
 )
 ```
 
-**Day** · [demos.rs](Day/src/demos.rs)
+**Day** · [demos.rs](Day/src/demos.rs#L360-L363)
 
 ```rust
 let mut control = slider(value).range(bounds);
@@ -34,7 +34,7 @@ if id.contains("Steps") || id.contains("Vertical") {
 
 Open **Range Slider** in the same category. The Compose example has two independently draggable thumbs. Day’s `.range()` sets the bounds for one thumb. The Day page identifies the missing behavior and leaves out the control.
 
-![Compose range slider and the corresponding Day gap on the Fold](screenshots/range.png)
+![The Compose range slider beside Day’s explanation of the missing control](screenshots/range.png)
 
 ## Browse the catalog
 
@@ -44,9 +44,16 @@ Search by category, example title or AndroidX function name. On Day, search for 
 
 Day uses a [native navigation stack](Day/src/lib.rs) with two levels of destinations. Selecting a row pushes a category, then an example. UIKit supplies the list disclosure indicators, title bar and Back control. Previous and Next replace the example at the top of the stack, so Back returns directly to the list.
 
-![The Day catalog on an iPad mini 4](screenshots/ipad-index.png)
+![The Day catalog on the iPad mini (5th generation) simulator running iPadOS 17.5](screenshots/ipad-index.png)
 
-[Buttons on iPad](screenshots/ipad-section.png) · [A live button on iPad](screenshots/ipad-detail.png)
+<details>
+<summary>See the Buttons list and the Medium Button With Icon example on iPad</summary>
+
+![The Buttons list in Day on iPad](screenshots/ipad-section.png)
+
+![Medium Button With Icon in Day on iPad](screenshots/ipad-detail.png)
+
+</details>
 
 ## How to read coverage
 

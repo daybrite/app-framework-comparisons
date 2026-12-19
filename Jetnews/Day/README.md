@@ -37,7 +37,7 @@ with a local test key. The CLI prints the build path.
   gesture on the compact toolbar.
 - [Typography and color](src/style.rs) use the reference's type scale and
   bundled Montserrat faces. The Android implementation reads semantic
-  wallpaper colors when available. An Android-only [tweak](https://daybrite.dev/docs/reference/tweaks) applies balanced line breaks to headlines.
+  wallpaper colors when available. [Material text presets](https://daybrite.dev/docs/reference/text) keep the full line height of the original theme. The heading helper uses `.balanced()` for Android headlines.
 
 Day mounts the feed and each article in scroll views. Compose uses lazy lists.
 The comparison covers the in-app feed, reader and interests screens. The Kotlin

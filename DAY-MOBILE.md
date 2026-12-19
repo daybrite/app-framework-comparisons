@@ -9,9 +9,9 @@ The four samples produced twelve release builds. The SwiftUI apps run on iOS, th
 | [Landmarks](Landmarks/) | [SwiftUI](Landmarks/SwiftUI/) | 891 | 5.86 MiB | — |
 | [Landmarks](Landmarks/) | [Day](Landmarks/Day/) | 967 | 15.42 MiB | 14.88 MiB |
 | [Reply](Reply/) | [Jetpack Compose](Reply/JetpackCompose/) | 2,535 | — | 3.41 MiB |
-| [Reply](Reply/) | [Day](Reply/Day/) | 921 | 8.88 MiB | 9.14 MiB |
+| [Reply](Reply/) | [Day](Reply/Day/) | 886 | 8.88 MiB | 9.14 MiB |
 | [Jetnews](Jetnews/) | [Jetpack Compose](Jetnews/JetpackCompose/) | 5,070 | — | 3.84 MiB |
-| [Jetnews](Jetnews/) | [Day](Jetnews/Day/) | 1,201 | 10.51 MiB | 9.86 MiB |
+| [Jetnews](Jetnews/) | [Day](Jetnews/Day/) | 1,179 | 10.51 MiB | 9.86 MiB |
 | [Scrumdinger](Scrumdinger/) | [SwiftUI](Scrumdinger/SwiftUI/) | 911 | 1.48 MiB | — |
 | [Scrumdinger](Scrumdinger/) | [Day](Scrumdinger/Day/) | 951 | 9.14 MiB | 9.29 MiB |
 
@@ -26,6 +26,8 @@ We rebuilt the eight Day packages on December 15, 2026 using a local development
 - **Simulators and emulators** supplied the screenshots. The size measurements come from separate release builds. The captures show the original reference apps and Day on both platforms. The operating system, keyboard, map service and available window size can all affect the result.
 
 ## Source counts
+
+We recounted the Day sources for Reply and Jetnews on December 18 after the Android layout changes. The package sizes above are from the earlier release builds.
 
 [The measurement script](scripts/measure.py) uses cloc 2.12 to count physical lines of application code. It excludes blank lines, comment-only lines, generated output, manifests, build tooling, test sources and previews. It counts imports and data declarations in application source. Bundled photos, JSON and translation files contribute to the package size only.
 
