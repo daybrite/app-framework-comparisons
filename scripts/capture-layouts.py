@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Capture paired startup or live layout screens on a dedicated, booted Simulator or emulator.
 
-Build both variants with scripts/compare first. Each run uses a new output directory.
+Build the selected variants with scripts/compare first. Each run uses a new output directory.
 The devices must be disposable. Packages are installed, launched and left installed.
 """
 import argparse
@@ -35,7 +35,7 @@ def sequences(apps, settings, live):
             yield value, apps.items(), True, True
 
 
-def iphone(serial, out, pause, live):
+def iphone(serial, out, pause, live, day_only):
     sim = ("xcrun", "simctl")
     ui = (*sim, "ui", serial)
     initial = run(*ui, "content_size").lower()
@@ -44,7 +44,7 @@ def iphone(serial, out, pause, live):
         raise RuntimeError("Boot and unlock a dedicated iOS simulator first")
     apps = {}
     for sample in ("Landmarks", "Scrumdinger"):
-        for variant in ("SwiftUI", "Day"):
+        for variant in (("Day",) if day_only else ("SwiftUI", "Day")):
             build = ROOT / sample / variant / "build"
             if variant == "Day":
                 product = max(build.glob("day/day-src/*/ios-uikit/Debug-iphonesimulator/*.app"),
@@ -82,7 +82,7 @@ def iphone(serial, out, pause, live):
         run(*ui, "appearance", appearance)
 
 
-def android(serial, out, pause, live):
+def android(serial, out, pause, live, day_only):
     if not re.fullmatch(r"emulator-\d+", serial):
         raise ValueError("Use a dedicated Android emulator")
     adb = ("adb", "-s", serial)
@@ -116,7 +116,7 @@ def android(serial, out, pause, live):
     baseline = int(densities[-1])
     apps = {}
     for sample in ("Reply", "Jetnews"):
-        for variant in ("JetpackCompose", "Day"):
+        for variant in (("Day",) if day_only else ("JetpackCompose", "Day")):
             build = ROOT / sample / variant
             apk = build / ("build/android" if variant == "Day" else "") / "app/build/outputs/apk/debug/app-debug.apk"
             run(*adb, "install", "-r", apk)
@@ -166,10 +166,12 @@ if __name__ == "__main__":
     parser.add_argument("platform", choices=["ios", "android"])
     parser.add_argument("device", help="Simulator UDID or emulator serial")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--day-only", action="store_true",
+                        help="capture only Day for regression checks against an earlier build")
     parser.add_argument("--live", action="store_true",
                         help="change settings while each app runs, then return to default")
     parser.add_argument("--pause", type=float, default=3, help="seconds to settle after each launch")
     args = parser.parse_args()
     args.output.mkdir(parents=True)
-    (iphone if args.platform == "ios" else android)(args.device, args.output, args.pause, args.live)
+    (iphone if args.platform == "ios" else android)(args.device, args.output, args.pause, args.live, args.day_only)
 

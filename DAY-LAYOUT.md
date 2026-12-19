@@ -91,3 +91,25 @@ These files stay under `build/`. The screenshots used by this site remain separa
 Day's [layout tests](https://github.com/daybrite/day/tree/main/apps/conformance#layout-comparisons)
 measure the text and spacing of a small fixture against SwiftUI and Jetpack Compose.
 The full screens here also show list reuse, navigation bars, images and controls.
+
+## Comparing two Day builds
+
+To check a framework change against an earlier capture, add `--day-only` to either
+command above. This skips installation and launch of the reference apps, so a fresh
+simulator needs no SwiftData setup. Build the Day apps again after changing the
+framework. Use separate output directories and compare files with the same names,
+device model, system version, and appearance.
+
+- **Scrumdinger** uses the toolkit's standard content padding. Check the labels and
+  icons together as the card grows. In the editor, compare the shape of the grouped
+  section and the alignment of its rows within the same iOS version.
+- **Landmarks** uses the same padding around the featured content. Check where the
+  captions wrap and how much room the gallery gives them.
+- **Reply** reserves the same leading space for the magnifier and the back button.
+  Focus the search field and dismiss it. The text should stay at the same horizontal
+  position. The app still chooses the bar's background and outer margins.
+- **Jetnews** uses standard padding for headlines and story rows. Compare the first
+  headline, the first bookmark and the start of the next story at each setting.
+
+See [Day's layout guide](https://daybrite.dev/docs/reference/size-classes) for the
+difference between automatic spacing and an explicit gap.
